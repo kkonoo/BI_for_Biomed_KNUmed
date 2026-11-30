@@ -61,6 +61,6 @@ c.plot([0.1, 9.4], [2.0, 2.0], color=LINE, lw=0.8)
 c.text(0.1, 1.3, "probability that each S/T/Y carries the phosphate:\nnone reaches 0.75 → site uncertain", ha="left",
        va="center", fontsize=8.6, color=TEXT2, linespacing=1.2)
 title(c, "(c) Which residue?", "one phosphopeptide, three candidate sites")
-header(axes[0], "Proteomics · phosphorylation", "A phosphosite is enriched, normalised, and localised — each step can mislead",
+header(axes[0], "Proteomics · phosphorylation", "A phosphosite is enriched, normalized, and localised — each step can mislead",
        dy=40, x1=3.75)
 fig.savefig(OUT + "phospho.png"); print("ok m16 phospho")

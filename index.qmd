@@ -101,7 +101,7 @@ editor: visual
 
 1.  What RNA-seq Is 🧬 — how it works; abundance, not synthesis; not protein; a snapshot
 2.  Before You Sequence ⚙️ — poly(A) vs rRNA depletion, strandedness, read length and long reads, replicates, study design
-3.  Pre-processing 🔢 — the pipeline, QC by step, alignment and quantification, normalisation, EDA (VST, PCA, batch effects)
+3.  Pre-processing 🔢 — the pipeline, QC by step, alignment and quantification, normalization, EDA (VST, PCA, batch effects)
 4.  Analysis: Testing for Differential Expression 📊 — regression, DESeq2's negative binomial GLM, shrinkage, the design matrix, volcano and MA plots
 5.  Downstream Analysis 🧠 — ORA vs GSEA and the three commonest misuses
 6.  Beyond Differential Expression 🌐 — WGCNA, deconvolution, splicing, eQTLs
@@ -135,7 +135,7 @@ editor: visual
 > **mRNA and protein correlate at r ≈ 0.4. So what did RNA-seq tell you?**
 
 1.  Why Measure Proteins 💪 — where the other 80% of protein variance comes from
-2.  Mass Spectrometry ⚗️ — principle (MS1, MS2, DDA vs DIA, LFQ/TMT/SILAC, sample handling); pre-processing (pipeline, QC by step, FDR, protein inference, normalisation, missing values)
+2.  Mass Spectrometry ⚗️ — principle (MS1, MS2, DDA vs DIA, LFQ/TMT/SILAC, sample handling); pre-processing (pipeline, QC by step, FDR, protein inference, normalization, missing values)
 3.  Affinity Assays 🩸 — principle (dynamic range, Olink/SomaScan); pre-processing (NPX/RFU, plates, LOD)
 4.  Statistical Analysis 📊 — limma and MSstats, batches and design
 5.  Downstream Analysis 🧠 — the enrichment background, phosphorylation and signalling, pQTLs and drug targets

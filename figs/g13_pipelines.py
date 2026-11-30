@@ -143,7 +143,7 @@ three_band("hic_pipeline.png", "Pipeline · Hi-C", "Hi-C: from read pairs to a c
          ("Align each end separately", "bwa mem -SP · chimeric reads split\nat the junction", None),
          ("Parse and filter pairs", "duplicates · self-ligation · dangling ends\nsame-fragment pairs\npairtools / HiC-Pro / Juicer", "pairs"),
          ("Bin into a matrix", "contacts per pair of bins\nbin size from 5 kb to 1 Mb", ".hic/.cool"),
-         ("Balance the matrix", "ICE / KR normalisation", None)],
+         ("Balance the matrix", "ICE / KR normalization", None)],
     qc=[("Valid-pair fraction", "read pairs that are real ligation products"),
         ("Cis / trans ratio", "contacts within vs between chromosomes"),
         ("Long-range cis (> 20 kb)", "share of informative distant contacts"),
@@ -168,7 +168,7 @@ def methylation(name="methylation_pipeline.png", W=11.5):
     ar = [("Scanner output", "two-colour intensity per probe", "IDAT"),
           ("Detection p-value", "drop failed probes and samples", None),
           ("Background + dye-bias correction", "Noob", None),
-          ("Normalise", "BMIQ / functional normalisation", None),
+          ("Normalize", "BMIQ / functional normalization", None),
           ("Filter probes", "SNP-affected · cross-reactive · sex chromosomes\nminfi / SeSAMe", None)]
     qc = [("Bisulfite conversion", "non-CpG methylation, λ spike-in\narray: bisulfite control probes"),
           ("Coverage / detection p", "reads per CpG (sequencing)\ndetection p-value (array)"),

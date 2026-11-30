@@ -56,7 +56,7 @@ olink = [("Read-out", "DNA tags read by qPCR (Ct)\nor by sequencing (counts)", "
 soma = [("Read-out", "fluorescence of each aptamer\non an array", "RFU"),
         ("Hybridisation controls", "spiked-in controls correct each\nsample's array signal", None),
         ("Within and between plates", "median signal per plate; calibrator\nsamples line the plates up", None),
-        ("Reference normalisation", "ANML to a reference population,\nthen log₂", "log₂ RFU")]
+        ("Reference normalization", "ANML to a reference population,\nthen log₂", "log₂ RFU")]
 qc = [("Control flags", "Olink: incubation / detection controls\nSomaScan: scale factors out of range"),
       ("Below LOD", "share of samples under each assay's\nlimit of detection"),
       ("Plate effect", "medians and PCA by plate"),

@@ -16,7 +16,7 @@ By the end of this chapter you should be able to:
 -   Explain how RNA-seq works, and say what it measures — and what it does not
 -   Choose between poly(A) selection and rRNA depletion for a given question
 -   Spot a problem sample from its QC metrics
--   Explain why raw counts cannot be compared directly, and what normalisation corrects
+-   Explain why raw counts cannot be compared directly, and what normalization corrects
 -   Use VST and PCA to look at the samples before testing, and recognise a batch effect
 -   Explain why count data needs a negative binomial model, not a t-test, and read a DESeq2 design formula
 -   Read a volcano plot and an MA plot
@@ -198,7 +198,7 @@ Before samples leave the bench (🔗 [W1 §5.3](w1_intro.qmd#w1-s5-3)):
 
 # 3. Pre-processing 🔢 {#w4-s3}
 
-> 🔑 **Core idea** — check the samples (QC) → assign reads to genes to build the count matrix → normalise → look at the samples as a whole before testing (EDA)
+> 🔑 **Core idea** — check the samples (QC) → assign reads to genes to build the count matrix → normalize → look at the samples as a whole before testing (EDA)
 
 ![An example bulk RNA-seq pipeline from our lab: FastQC → TrimGalore → salmon → tximport → DESeq2. QC metrics are checked at each step (§3.1), then the statistical test (§4) leads into downstream analysis (§5).](/assets/img/w4/rnaseq_pipeline.png){fig-align="center"}
 
@@ -307,7 +307,7 @@ Before samples leave the bench (🔗 [W1 §5.3](w1_intro.qmd#w1-s5-3)):
 
 ## 3) Normalization {#w4-s3-3}
 
--   A raw count reflects sequencing depth, gene length and library composition, not only biology → normalise before comparing samples
+-   A raw count reflects sequencing depth, gene length and library composition, not only biology → normalize before comparing samples
 
 ### ① Depth, gene length and composition {#w4-s3-3-1}
 
@@ -323,7 +323,7 @@ A count depends on three things that have nothing to do with biology:
 
 -   **Sequencing measures proportions, not absolute amounts** — the total is fixed by how many reads you bought
 -   One gene (or a handful) becomes enormously abundant in one condition → takes a larger share of the library → **every other gene's proportion falls, though nothing happened to it**
--   ⚠️ Simple depth normalisation (CPM) cannot fix this — depth is not what changed
+-   ⚠️ Simple depth normalization (CPM) cannot fix this — depth is not what changed
 -   ✅ **TMM** (edgeR) and **RLE** (DESeq2) also correct composition → the standard for differential expression
 
 ::: {.callout-note collapse="true" icon=false}
@@ -351,13 +351,13 @@ Both assume **the majority of genes do not change**. Usually safe
 
 ### ③ Expression units {#w4-s3-3-3}
 
--   **Raw counts** → input to DESeq2 / edgeR — do not pre-normalise
+-   **Raw counts** → input to DESeq2 / edgeR — do not pre-normalize
 -   **TPM** → reporting expression levels, heatmaps
 -   **TMM / RLE** → differential expression — the standard
--   ⚠️ **Never feed normalised values (TPM, CPM) into DESeq2 or edgeR**
+-   ⚠️ **Never feed normalized values (TPM, CPM) into DESeq2 or edgeR**
 
 ::: {.callout-important collapse="true"}
-## Never feed normalised values into DESeq2 or edgeR
+## Never feed normalized values into DESeq2 or edgeR
 
 -   These tools model **raw counts** and estimate their own size factors internally
 -   Handing them TPM or CPM breaks the variance model
@@ -371,7 +371,7 @@ A common and quiet error
 
 | Method | Corrects | Comparable | Use for |
 |------------------|------------------|------------------|------------------|
-| **Raw counts** | nothing | — | **Input to DESeq2 / edgeR** — do not pre-normalise |
+| **Raw counts** | nothing | — | **Input to DESeq2 / edgeR** — do not pre-normalize |
 | **CPM** | depth | between samples | Filtering low-expression genes |
 | **RPKM / FPKM** | depth + length | within a sample only | Legacy; avoid for comparisons |
 | **TPM** | depth + length | within and (loosely) between | Reporting expression levels, heatmaps |
@@ -396,7 +396,7 @@ A common and quiet error
 
 -   **VST** `vst()` — fast. The default for larger datasets (roughly 30+ samples)
 -   **rlog** `rlog()` — a little better with few samples and very different depths between them. Slower
--   Both return values on the log₂ scale → for highly expressed genes, almost the same as log₂ normalised counts
+-   Both return values on the log₂ scale → for highly expressed genes, almost the same as log₂ normalized counts
 -   `blind = TRUE` (the default) — transforms without knowing the design → suits QC. For experiments with very large group differences, use `blind = FALSE`
 
 ``` r
@@ -619,7 +619,7 @@ For human tissue with real between-individual variability, three replicates are 
 
 ``` r
 library(DESeq2)
-dds <- DESeqDataSetFromMatrix(countData = counts,    # raw counts (not normalised)
+dds <- DESeqDataSetFromMatrix(countData = counts,    # raw counts (not normalized)
                               colData   = coldata,   # sample table
                               design    = ~ batch + condition)
 dds$condition <- relevel(dds$condition, ref = "control")
@@ -812,7 +812,7 @@ res <- results(dds, contrast = c("condition", "case", "control"))
 -   QC step by step: raw reads (FastQC) → alignment (mapping rate, rRNA share, gene-body coverage) → count matrix. Compare with the other samples in the same experiment
 -   Pseudo-alignment is fast and accurate for quantification; spliced alignment when read position matters
 -   Raw counts are biased by depth, gene length and **composition** → TMM / RLE correct composition = the standard for DE
--   ⚠️ **Never feed normalised values into DESeq2 or edgeR**
+-   ⚠️ **Never feed normalized values into DESeq2 or edgeR**
 -   Before testing, look at the samples with VST or rlog + PCA. Handle a batch effect in the design formula, not by altering the counts
 -   DESeq2 = a negative binomial GLM. Counts are overdispersed → a negative binomial model is required. Shrinkage across genes makes small-n analysis possible
 -   ⚠️ n = 3 is a convention. Depth saturates around 20–30 M reads; replicates do not
@@ -833,7 +833,7 @@ res <- results(dds, contrast = c("condition", "case", "control"))
 | Gene-body coverage | How reads spread along transcripts from 5′ to 3′; a 3′ pile-up = degraded RNA |
 | Library size | Total reads for a sample |
 | Composition effect | One gene's rise lowering every other proportion |
-| CPM / TPM / FPKM | Depth- and length-normalised expression units |
+| CPM / TPM / FPKM | Depth- and length-normalized expression units |
 | TMM / RLE | Composition-aware size factors (edgeR / DESeq2) |
 | VST / rlog | DESeq2 transformations that even out the spread across expression levels; for plots and EDA only |
 | Batch effect | A systematic difference from processing day or batch, not biology |

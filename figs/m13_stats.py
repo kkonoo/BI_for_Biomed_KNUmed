@@ -4,11 +4,11 @@ from scipy import stats
 rng = np.random.default_rng(13)
 
 # Statistics for proteomics: (a) with n = 3 per group a protein's variance is a noisy guess, so limma shrinks it
-# toward the typical value; (b) what that buys (simulated). Median normalisation is drawn in p3_norm.py.
+# toward the typical value; (b) what that buys (simulated). Median normalization is drawn in p3_norm.py.
 fig, axes = plt.subplots(1, 2, figsize=(7.0, 4.2), gridspec_kw={"wspace": 0.3, "width_ratios": [1, 0.8]})
 DARK = "#5E6670"; GREYF = "#B8BEC7"
 
-# random draws kept from the former normalisation panel, so the simulation below is unchanged
+# random draws kept from the former normalization panel, so the simulation below is unchanged
 base = rng.normal(23, 2, 1500); rng.normal(0, 0.35, (1500, 8))
 
 # (b)/(c) 3 vs 3, 3,000 proteins, 10% truly change

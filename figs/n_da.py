@@ -36,7 +36,7 @@ def methods(S, rng, alpha=0.05):
     out["proportions + Wilcoxon"] = bh(p1) < alpha
     # 2 proportions, Wilcoxon without FDR correction (as LEfSe's default)
     out["proportions, no FDR\n(LEfSe-style)"] = p1 < alpha
-    # 3 median-of-ratios size factors + t-test on log counts (DESeq2-style normalisation)
+    # 3 median-of-ratios size factors + t-test on log counts (DESeq2-style normalization)
     pos = np.where(C > 0, C, np.nan)
     gmean = np.exp(np.nanmean(np.log(pos), 0))
     sf = np.nanmedian(pos / gmean, 1)

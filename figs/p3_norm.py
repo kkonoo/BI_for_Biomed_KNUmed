@@ -3,7 +3,7 @@ import os
 rng = np.random.default_rng(13)
 OUT = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "assets", "img", "w6") + "/"
 
-# Normalisation of protein intensities (simulated): (a) raw intensities are extremely skewed;
+# Normalization of protein intensities (simulated): (a) raw intensities are extremely skewed;
 # (b) on the log2 scale they are roughly symmetric and a fold change is a fixed distance;
 # (c) samples loaded with different amounts shift as a whole; median centring lines them up.
 fig, axes = plt.subplots(1, 3, figsize=(10.4, 4.1), gridspec_kw={"wspace": 0.34, "width_ratios": [1, 1, 1.25]})
@@ -54,8 +54,8 @@ for M, x0, col in ((D, 0, GREYF), (Dn, 9, DARK)):
 c.set_xticks([3.5, 12.5]); c.set_xticklabels(["before", "after"], fontsize=9.5, color=TEXT)
 c.tick_params(axis="x", length=0)
 c.set_ylabel("log₂ intensity", color=TEXT2, fontsize=9)
-style(c, "(c) Median normalisation", "8 samples; red line = median")
+style(c, "(c) Median normalization", "8 samples; red line = median")
 c.tick_params(axis="x", length=0)
 
-header(a, "Proteomics · normalisation", "Log-transform, then line the samples up", dy=40, x1=3.55)
+header(a, "Proteomics · normalization", "Log-transform, then line the samples up", dy=40, x1=3.55)
 fig.savefig(OUT + "prot_norm.png"); print("ok p3 norm")

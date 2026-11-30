@@ -4,7 +4,7 @@ rng = np.random.default_rng(10)
 OUT = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "assets", "img", "w6") + "/"
 
 # Affinity pre-processing, three ideas (simulated / illustrative):
-# (a) plates shift as a whole; normalising between plates lines them up;
+# (a) plates shift as a whole; normalizing between plates lines them up;
 # (b) a low-abundance protein: many samples fall below the assay's limit of detection (LOD);
 # (c) NPX is relative: each assay has its own scale, so compare a protein between groups, not proteins with each other.
 fig, axes = plt.subplots(1, 3, figsize=(10.6, 4.1), gridspec_kw={"wspace": 0.34, "width_ratios": [1.25, 1, 0.9]})

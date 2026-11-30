@@ -53,7 +53,7 @@ ax = axes[1]
 ax.scatter(mu[order], lfc[order], s=5, c=col[order], alpha=0.75, lw=0)
 ax.set_xscale("log"); ax.axhline(0, color=TEXT2, lw=1)
 ax.set_ylim(-6, 6); ax.set_xlim(0.3, 2e5)
-ax.set_xlabel("mean normalised count (expression)", color=TEXT2, fontsize=9)
+ax.set_xlabel("mean normalized count (expression)", color=TEXT2, fontsize=9)
 ax.set_ylabel("log₂ fold change", color=TEXT2, fontsize=9)
 ax.annotate("low counts: huge fold changes,\nbut too noisy to be significant", (1.2, -3.0), (40, -5.0),
             fontsize=8.8, color=TEXT2, ha="left", va="center", linespacing=1.35,

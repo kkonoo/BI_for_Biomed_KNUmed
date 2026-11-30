@@ -235,9 +235,9 @@ Many proteomics errors start at the bench, not in the software:
 
 ![The proteomics workflow. The search engine matches MS2 spectra against a protein database, control the error rate, group peptides into proteins and quantify them (pre-processing) → ① QC → ② statistical test.](/assets/img/w6/proteomics_pipeline.png){fig-align="center"}
 
--   The flow: match MS2 spectra to peptides in a database → group peptides into proteins → one value per protein per sample → normalise so that samples can be compared
+-   The flow: match MS2 spectra to peptides in a database → group peptides into proteins → one value per protein per sample → normalize so that samples can be compared
 -   The search engine (MaxQuant, FragPipe, DIA-NN, Spectronaut) runs steps 2–5 in one go → its output is a **protein × sample intensity matrix**
--   ⚠️ Every matrix carries the decisions made along the way: the FDR threshold ([②](#w6-s2-2-2)), how shared peptides were assigned ([③](#w6-s2-2-3)), how peptides were summarised ([④](#w6-s2-2-4)), how samples were normalised ([⑤](#w6-s2-2-5)) and how missing values were handled ([⑥](#w6-s2-2-6))
+-   ⚠️ The final output can change quite a lot with the choices made in between: the FDR threshold ([②](#w6-s2-2-2)), how shared peptides were assigned ([③](#w6-s2-2-3)), how peptides were summarised ([④](#w6-s2-2-4)), how samples were normalized ([⑤](#w6-s2-2-5)) and how missing values were handled ([⑥](#w6-s2-2-6))
 
 ### ① QC {#w6-s2-2-1}
 
@@ -273,13 +273,16 @@ Check each step with its own metrics:
 
 -   **The question** — how do you know a peptide–spectrum match is real?
 -   **The trick** — also search the spectra against a **decoy** database of reversed or shuffled sequences → any decoy match is false by definition → the decoy hit rate estimates the false discovery rate (FDR)
--   Convention: **1% FDR**
+-   💡 Decoys match targets in size and amino-acid make-up → a wrong match is as likely to land on a decoy as on a target → **the number of decoy hits above a score threshold ≈ the number of wrong target hits above it**
+-   Convention: **1% FDR** — the threshold is set where this ratio reaches 1%
 -   ⚠️ 1% FDR at the *peptide* level ≠ 1% FDR at the *protein* level
 
-![Simulated data](/assets/img/w6/target_decoy.png){fig-align="center"}
+![(a) Reading a real peptide backwards gives a decoy — same amino acids and mass, but in no real protein. (b) Every spectrum is searched against targets and decoys together → wrong matches split evenly between them. (c) Sort the hits by score and count the decoys above the threshold → an estimate of how many target hits are wrong (illustrative numbers).](/assets/img/w6/target_decoy_idea.png){fig-align="center"}
 
 ::: {.callout-note collapse="true" icon=false}
 ## 🔍 Going further — why protein-level error is larger
+
+![(a) Score distributions at real scale. Wrong matches pile up at low scores and the decoys trace the same shape → 149 decoys ÷ 14,937 targets above the threshold ≈ 1%. (b) 1% at the peptide level grows at the protein level (simulated).](/assets/img/w6/target_decoy.png){fig-align="center"}
 
 -   The FDR among target hits is estimated from the rate of decoy hits **above a score threshold**
 -   Protein-level error **accumulates**
@@ -319,17 +322,22 @@ Check each step with its own metrics:
 ### ⑤ Normalization {#w6-s2-2-5}
 
 -   Raw intensities are extremely skewed → **log₂-transform**: the distribution becomes roughly symmetric, and a doubling is +1 anywhere on the scale
--   Samples differ in how much material was loaded → every protein in a sample shifts together → **median centring** of log intensities lines the samples up (quantile normalisation is the stronger alternative)
+-   Samples differ in how much material was loaded → every protein in a sample shifts together → **median centring** of log intensities lines the samples up (quantile normalization is the stronger alternative)
 -   Intensities are **continuous, not counts** → the negative binomial machinery of RNA-seq (🔗 [W4 §4.3](w4_transcriptomics.qmd#w4-s4-3)) does not apply
 -   ⚠️ The same assumption as TMM and RLE — **most proteins do not change**. One dominant protein, or very different sample types, distorts everything (🔗 [W4 §3.3②](w4_transcriptomics.qmd#w4-s3-3-2))
--   TMT — normalise within each set, then align sets through a common reference channel ([§4.3](#w6-s4-3))
+-   TMT — normalize within each set, then align sets through a common reference channel ([§4.3](#w6-s4-3))
 
 ![(a) Raw intensities: a few abundant proteins stretch the axis and squash the rest near zero. (b) On the log₂ scale the distribution is roughly symmetric. (c) Samples loaded with different amounts shift as a whole; median centring lines them up (simulated).](/assets/img/w6/prot_norm.png){fig-align="center"}
 
+-   **Quantile normalization** — sort each sample's values by size → average the values at each rank across samples → put that average back at each rank → every sample ends up with **exactly the same distribution**
+-   ⚠️ Median centring matches only the medians. Quantile normalization assumes the whole distribution is the same → if the sample types really differ, it erases that difference too
+
+![Top: a toy matrix of 4 proteins × 3 samples. Colour = rank within a sample → the order is kept, only the values change. Bottom: median centring lines up only the medians; quantile normalization makes every distribution identical (simulated).](/assets/img/w6/quantile_norm.png){fig-align="center"}
+
 ### ⑥ Missing values {#w6-s2-2-6}
 
--   A proteomics matrix commonly has **20–50% missing entries** — shocking to RNA-seq analysts, normal to proteomics analysts
--   **The difference** — sequencing counts a zero; MS simply fails to record anything
+-   A proteomics matrix commonly has **20–50% missing entries**
+-   **The difference from RNA-seq** — bulk RNA-seq counts molecules one by one and is sensitive enough to catch very small amounts → a 0 ≈ absent (it may have been missed, but rarely). MS detects nothing below a certain signal → an empty value cannot tell "not detected" from "truly absent"
 -   💡 Usually a missing value means "too little to detect" → filling them in carelessly inflates fold changes and manufactures false positives
 
 ![Left: missingness depends on abundance. Right: what happens when you ignore that and fill in the missing values (simulated).](/assets/img/w6/missing_values.png){fig-align="center"}
@@ -449,12 +457,12 @@ An Olink or SomaScan readout is a **binding signal** → binding can be affected
 ### ② Normalization: NPX and RFU {#w6-s3-2-2}
 
 -   **Olink NPX** (normalized protein expression) — each sample corrected by its extension control → plates lined up with an inter-plate control → a log₂ scale. **1 NPX higher ≈ twice as much**
--   **SomaScan RFU** (relative fluorescence units) — hybridisation-control correction → median correction within each plate → calibrator samples line up the plates → ANML (normalisation to a reference population) → log₂-transform before analysis
+-   **SomaScan RFU** (relative fluorescence units) — hybridisation-control correction → median correction within each plate → calibrator samples line up the plates → ANML (normalization to a reference population) → log₂-transform before analysis
 -   If samples were randomised across plates, the plate medians can also be lined up directly (figure below, a)
 -   ⚠️ Both are **relative units** → meaningful only when comparing the same protein between groups, not one protein with another (figure below, c)
--   ⚠️ Values from different batches or projects cannot simply be pooled → line them up with **bridge samples** run in both (bridge normalisation)
+-   ⚠️ Values from different batches or projects cannot simply be pooled → line them up with **bridge samples** run in both (bridge normalization)
 
-![(a) Each plate shifts as a whole → normalising between plates lines them up. (b) For a low-abundance protein, over a third of samples sit below the LOD — they still get a number, but it is mostly background noise. (c) Each assay has its own NPX scale, so proteins cannot be compared with each other: a difference of 9 vs. 3 does not mean 64-fold (simulated).](/assets/img/w6/affinity_qc.png){fig-align="center"}
+![(a) Each plate shifts as a whole → normalizing between plates lines them up. (b) For a low-abundance protein, over a third of samples sit below the LOD — they still get a number, but it is mostly background noise. (c) Each assay has its own NPX scale, so proteins cannot be compared with each other: a difference of 9 vs. 3 does not mean 64-fold (simulated).](/assets/img/w6/affinity_qc.png){fig-align="center"}
 
 ### ③ Limit of detection (LOD) {#w6-s3-2-3}
 
@@ -471,7 +479,7 @@ An Olink or SomaScan readout is a **binding signal** → binding can be affected
 ## 1) Differences from RNA-seq {#w6-s4-1}
 
 -   **① Continuous values** — log₂ intensities (MS) and NPX or log₂ RFU (affinity) are roughly normal → a linear model (t-test family), not the negative binomial ([§2.2⑤](#w6-s2-2-5))
--   **② Fewer features** — typically **3,000–9,000 proteins**, not 20,000 genes → FDR correction still essential, but the burden is lighter
+-   **② Fewer features** — typically **3,000–9,000 proteins**, not 20,000 genes
 -   **③ Small n, high variability** → `limma` (moderated t-statistic) and **MSstats** are the standard tools
 
 ::: {.callout-note collapse="true" icon=false}
@@ -609,7 +617,7 @@ a genetically validated, druggable target (🔗 W2 §6.3)
 -   Bottom-up MS measures **peptides** and infers proteins. MS1 gives each intact peptide's mass and amount; MS2 gives its sequence from the fragment masses
 -   DDA sends only the most intense peptides to MS2 → misses things stochastically. DIA sends every peptide → far less missingness. Targeted MS is for validation
 -   LFQ, TMT and SILAC differ in how samples are told apart and *when* they are combined. ⚠️ TMT compresses ratios, and its batches must be randomised
--   MS pre-processing = database search → target–decoy FDR → protein groups → protein values → log₂ and normalisation. Check QC **step by step**, against the other runs
+-   MS pre-processing = database search → target–decoy FDR → protein groups → protein values → log₂ and normalization. Check QC **step by step**, against the other runs
 -   ⚠️ **Protein inference is genuinely ambiguous** → check unique peptide counts and whether your protein is a group
 -   ⚠️ Missing values in MS are mostly MNAR → filter before you impute, and check that hits survive without imputation
 -   Plasma spans \>10 orders of magnitude; the top 20 proteins are \~99% of the mass. ⚠️ Affinity platforms (Olink, SomaScan) measure **binding** → cross-reactivity and epitope-altering variants matter
@@ -617,6 +625,34 @@ a genetically validated, druggable target (🔗 W2 §6.3)
 -   Statistics = RNA-seq logic, adapted to continuous values and small n → `limma`, MSstats. Put batch (TMT set, plate) in the design
 -   ⚠️ The enrichment background = the detected proteins (MS) or the panel (affinity), not the whole genome
 -   pQTLs complete the chain from GWAS hit to genetically validated drug target
+
+------------------------------------------------------------------------
+
+# ✏️ Quiz {#w6-quiz}
+
+In a DDA plasma proteomics dataset, protein X is detected in 9 of 10 patients but only 3 of 10 controls. How should the missing values be handled to compare the two groups?
+
+![log₂ intensity of protein X. × = a sample with no value (not detected) (simulated).](/assets/img/w6/quiz_missing.png){fig-align="center"}
+
+-   **A.** A t-test on the detected values only (3 controls vs. 9 patients)
+-   **B.** Fill the missing values with 0, then a t-test
+-   **C.** Fill the missing values with this protein's mean, then a t-test
+-   **D.** Fill the missing values with values a little below the detection limit, then a t-test
+
+::: {.callout-tip collapse="true"}
+## Answer and explanation
+
+**Answer: D**
+
+-   Most missing controls were **too low to detect** (MNAR, [§2.2⑥](#w6-s2-2-6)) → the missingness itself says "low"
+-   **A** — the 3 controls left are only the ones above the detection limit → the control mean is too high → the difference is **underestimated** (figure below, b: 2.0 vs. a true 3.1)
+-   **B** — 0 on the log₂ scale = an intensity of 1 → over a million times below the detection limit (\~2²¹) → the difference is absurdly **inflated** (14.6)
+-   **C** — most missing values are in the controls → the controls get filled with a high mean → the difference is **erased** (0.9)
+-   **D** — treats the missing values as low → closest to the truth (2.6)
+-   ⚠️ D is not perfect either: the one missing patient was missed by chance in DDA (MAR) → filling it low is wrong. So also report the detection rates (3/10 vs. 9/10), and check that the conclusion holds without imputation
+
+![(a) The hidden true values (open circles). Seven controls sat below the detection limit; one patient was high but missed by chance. (b) The log₂ fold change each option gives, against the truth (simulated).](/assets/img/w6/quiz_missing_answer.png){fig-align="center"}
+:::
 
 ------------------------------------------------------------------------
 

@@ -55,7 +55,7 @@ pre = [("Instrument output", "one LC–MS/MS run per sample\n(per set of samples
        ("Target–decoy FDR", "keep matches at 1% FDR — for PSMs,\npeptides and proteins", None),
        ("Protein inference", "peptides → protein groups", "groups"),
        ("Quantify proteins", "peptide intensities → one value per protein\nMaxLFQ (label-free) · reporter ions (TMT)", None),
-       ("Log₂, normalise, filter", "median centring · keep proteins seen in\n≥ 70% of a group · impute only if needed", "matrix")]
+       ("Log₂, normalize, filter", "median centring · keep proteins seen in\n≥ 70% of a group · impute only if needed", "matrix")]
 qc = [("LC–MS run", "total ion current · retention-time\ndrift · mass error"),
       ("Identification", "PSMs, peptides and proteins per run ·\nmissed cleavages (= digestion)"),
       ("Contaminants", "keratins, trypsin; blood proteins\nin a tissue sample"),

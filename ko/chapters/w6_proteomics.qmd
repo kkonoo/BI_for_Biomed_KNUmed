@@ -237,7 +237,7 @@ mRNA와 단백질 사이에서 양 — 또는 활성 — 을 바꾸는 단계:
 
 -   흐름: MS2 spectrum을 database와 맞춰 peptide 찾기 → peptide를 단백질로 묶기 → 시료마다 단백질 값 하나 계산 → 시료 사이를 비교할 수 있게 정규화
 -   Search engine(MaxQuant, FragPipe, DIA-NN, Spectronaut)이 2–5단계를 한 번에 수행 → 출력 = **단백질 × 시료 intensity 행렬**
--   ⚠️ 모든 행렬에는 그 과정에서 내린 결정이 담김: FDR 기준([②](#w6-s2-2-2)), shared peptide 처리([③](#w6-s2-2-3)), peptide 요약 방식([④](#w6-s2-2-4)), 시료 정규화([⑤](#w6-s2-2-5)), 결측값 처리([⑥](#w6-s2-2-6))
+-   ⚠️ 중간 step에 따라 최종 output이 꽤 달라질 수 있음: FDR 기준([②](#w6-s2-2-2)), shared peptide 처리([③](#w6-s2-2-3)), peptide 요약 방식([④](#w6-s2-2-4)), 시료 정규화([⑤](#w6-s2-2-5)), 결측값 처리([⑥](#w6-s2-2-6))
 
 ### ① QC {#w6-s2-2-1}
 
@@ -273,13 +273,16 @@ mRNA와 단백질 사이에서 양 — 또는 활성 — 을 바꾸는 단계:
 
 -   **질문** — peptide–spectrum match가 진짜인지 어떻게 아나?
 -   **방법** — 같은 spectrum을 역순 또는 뒤섞은 서열로 만든 **decoy** database에도 검색 → decoy match는 정의상 거짓 → decoy hit 비율로 FDR(false discovery rate) 추정
--   관례: **1% FDR**
+-   💡 Decoy는 target과 크기·아미노산 구성이 같음 → 틀린 match는 target과 decoy에 같은 확률로 떨어짐 → **score threshold 위의 decoy hit 수 ≈ 그 위 target hit 중 틀린 것의 수**
+-   관례: **1% FDR** — 이 비율이 1%가 되도록 threshold를 정함
 -   ⚠️ *Peptide* 수준 1% FDR ≠ *단백질* 수준 1% FDR
 
-![시뮬레이션한 자료](/assets/img/w6/target_decoy.png){fig-align="center"}
+![(a) 진짜 peptide 서열을 거꾸로 읽어 decoy를 만듦 — 아미노산과 질량은 같지만 실제 단백질에는 없는 서열. (b) 모든 spectrum을 target과 decoy에 함께 검색 → 틀린 match는 양쪽에 반반씩. (c) Score 순으로 줄 세워 threshold 위의 decoy 수를 셈 → target 중 틀린 것의 수를 추정 (예시 수치)](/assets/img/w6/target_decoy_idea.png){fig-align="center"}
 
 ::: {.callout-note collapse="true" icon=false}
 ## 🔍 더 알아보기 — 단백질 수준 오류가 더 큰 이유
+
+![(a) 실제 규모의 score 분포. 틀린 match는 낮은 score에 몰리고 decoy 분포가 그 모양을 그대로 따라감 → threshold 위 decoy 149개 ÷ target 14,937개 ≈ 1%. (b) Peptide 수준 1%가 단백질 수준에서는 더 커짐 (시뮬레이션)](/assets/img/w6/target_decoy.png){fig-align="center"}
 
 -   Target hit의 FDR = 특정 score threshold **이상**에서 나온 decoy hit의 비율로 추정
 -   단백질 수준에서는 오류가 **누적**
@@ -326,10 +329,15 @@ mRNA와 단백질 사이에서 양 — 또는 활성 — 을 바꾸는 단계:
 
 ![(a) 원래 intensity: 소수의 풍부한 단백질이 축을 늘려 나머지가 0 근처에 몰림. (b) log₂ 척도에서는 분포가 대략 대칭. (c) 넣은 양이 다른 시료는 통째로 이동, median centering으로 맞춤 (시뮬레이션)](/assets/img/w6/prot_norm.png){fig-align="center"}
 
+-   **Quantile normalization** — 시료마다 값을 크기 순으로 줄 세움 → 같은 순위의 값을 시료 사이에서 평균 → 그 평균을 원래 순위 자리에 돌려놓음 → 모든 시료의 분포가 **완전히 같아짐**
+-   ⚠️ Median centering은 중앙값만 맞춤. Quantile normalization은 분포 전체가 같다고 가정 → 시료 종류가 크게 달라 분포가 진짜로 다르면 그 차이까지 지움
+
+![위: 단백질 4개 × 시료 3개 예시. 색 = 시료 안에서의 순위 → 순서는 그대로, 값만 바뀜. 아래: median centering은 중앙값만 맞추고, quantile normalization은 분포 전체를 똑같이 만듦 (시뮬레이션)](/assets/img/w6/quantile_norm.png){fig-align="center"}
+
 ### ⑥ 결측값 {#w6-s2-2-6}
 
--   단백체 matrix에는 흔히 **20–50%의 결측값** — RNA-seq 분석가는 놀라지만 단백체 분석가에게는 정상
--   **차이** — sequencing은 0을 셈, MS는 아무것도 기록하지 못함
+-   단백체 matrix에는 흔히 **20–50%의 결측값**
+-   **RNA-seq과의 차이** — bulk RNA-seq은 분자를 하나씩 세고 아주 적은 양도 잡힐 만큼 민감 → 0 ≈ 없음(놓쳤을 수도 있지만 드묾). MS는 일정 신호 아래는 아예 검출되지 않음 → 빈 값이 "검출 못 함"인지 "정말 없음"인지 구분할 수 없음
 -   💡 결측값 = 대개 "너무 적어서 검출 못 함" → 결측값을 함부로 채우면 fold change가 부풀려지고 위양성이 만들어짐
 
 ![왼쪽: 결측 여부는 존재량에 따라 달라짐. 오른쪽: 이를 무시하고 결측값을 채웠을 때의 결과 (시뮬레이션)](/assets/img/w6/missing_values.png){fig-align="center"}
@@ -471,7 +479,7 @@ Olink·SomaScan의 출력 = **결합 신호** → 농도 이외의 요인도 결
 ## 1) RNA-seq과의 차이 {#w6-s4-1}
 
 -   **① 연속형 값** — log₂ intensity(MS)와 NPX·log₂ RFU(affinity)는 대략 정규분포 → negative binomial이 아니라 선형 model(t-test 계열) ([§2.2⑤](#w6-s2-2-5))
--   **② 더 적은 feature** — 보통 유전자 20,000개가 아니라 **단백질 3,000–9,000개** → FDR 보정은 여전히 필수, 다중검정 부담은 더 작음
+-   **② 더 적은 feature** — 보통 유전자 20,000개가 아니라 **단백질 3,000–9,000개**
 -   **③ 작은 n과 큰 변이** → `limma`(moderated t-statistic)와 **MSstats**가 표준 도구
 
 ::: {.callout-note collapse="true" icon=false}
@@ -617,6 +625,34 @@ Mendelian rand. (W2) → 그 단백질이 질병에 인과적으로 영향을 �
 -   통계 = RNA-seq과 같은 논리, 연속형 값과 작은 n에 맞춰 조정 → `limma`, MSstats. Batch(TMT set, plate)는 설계에 포함
 -   ⚠️ Enrichment의 background = 검출된 단백질(MS) 또는 panel(affinity), 유전체 전체가 아님
 -   pQTL = GWAS hit에서 유전적으로 검증된 약물 표적으로 이어지는 사슬의 완성
+
+------------------------------------------------------------------------
+
+# ✏️ 퀴즈 {#w6-quiz}
+
+DDA로 측정한 혈장 단백체 자료에서, 단백질 X는 환자 10명 중 9명, 대조군 10명 중 3명에서만 검출됨. 두 집단을 비교하려면 결측값을 어떻게 다뤄야 할까?
+
+![단백질 X의 log₂ intensity. × = 값이 없는(검출되지 않은) 시료 (시뮬레이션)](/assets/img/w6/quiz_missing.png){fig-align="center"}
+
+-   **A.** 검출된 값만으로 t-test (대조군 3명 vs 환자 9명)
+-   **B.** 결측을 0으로 채운 뒤 t-test
+-   **C.** 결측을 이 단백질의 평균값으로 채운 뒤 t-test
+-   **D.** 결측을 검출한계보다 조금 낮은 값으로 채운 뒤 t-test
+
+::: {.callout-tip collapse="true"}
+## 정답과 해설
+
+**정답: D**
+
+-   대조군의 결측은 대부분 **너무 적어서 검출 못 한 것**(MNAR, [§2.2⑥](#w6-s2-2-6)) → 결측 자체가 "적다"는 정보
+-   **A** — 대조군에 남은 3명 = 검출한계를 넘은 높은 값만 남은 것 → 대조군 평균이 실제보다 높음 → 차이를 **과소평가** (아래 그림 b: 2.0, 실제 3.1)
+-   **B** — log₂ 척도의 0 = intensity 1 → 검출한계(약 2²¹)보다 백만 배 이상 낮은 값 → 차이가 터무니없이 **부풀려짐** (14.6)
+-   **C** — 결측은 대부분 대조군에 있음 → 대조군을 높은 평균값으로 채움 → 차이를 **지움** (0.9)
+-   **D** — 결측을 낮은 값으로 다룸 → 실제에 가장 가까움 (2.6)
+-   ⚠️ D도 완벽하지 않음: 환자 1명의 결측은 DDA가 우연히 놓친 것(MAR) → 낮은 값으로 채우면 오히려 틀림. 그래서 검출 비율(3/10 vs 9/10)도 함께 보고, imputation 없이도 결론이 유지되는지 확인
+
+![(a) 숨어 있던 실제 값(빈 원). 대조군 7명은 검출한계 아래, 환자 1명은 값이 높았지만 우연히 놓침. (b) 선택지마다 얻는 log₂ fold change와 실제 값 (시뮬레이션)](/assets/img/w6/quiz_missing_answer.png){fig-align="center"}
+:::
 
 ------------------------------------------------------------------------
 

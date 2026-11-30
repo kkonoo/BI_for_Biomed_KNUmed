@@ -33,7 +33,7 @@ bx.text(0.02,0.62,"promoters are open in\nalmost every cell type\n→ flat = ass
         transform=bx.transAxes,ha="left",va="top",fontsize=9.5,color=TEXT2,linespacing=1.5)
 bx.set_xticks([-2000,-1000,0,1000,2000])
 bx.set_xlabel("distance from the transcription start site (bp)",color=TEXT2)
-bx.set_ylabel("normalised signal",color=TEXT2)
+bx.set_ylabel("normalized signal",color=TEXT2)
 bx.set_xlim(-2000,2000); bx.set_ylim(0,11.5)
 bx.set_title("TSS enrichment",loc="left",fontsize=12.5,fontweight="semibold",color=TEXT,pad=8)
 

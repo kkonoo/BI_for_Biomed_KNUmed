@@ -70,5 +70,5 @@ for k, (u, fix, use, hl) in enumerate(units):
     t.text(x + 2.25, 0.68, "fixes " + fix, ha="right", va="center", fontsize=8.8, color=TEXT2)
     t.text(x + 0.15, 0.3, use, ha="left", va="center", fontsize=8.8, color=TEXT)
 
-header(a, "Bulk RNA-seq · normalisation", "A raw count is not just biology", dy=40, x1=3.6)
-fig.savefig(OUT + "normalization.png"); print("ok h2 normalisation")
+header(a, "Bulk RNA-seq · normalization", "A raw count is not just biology", dy=40, x1=3.6)
+fig.savefig(OUT + "normalization.png"); print("ok h2 normalization")

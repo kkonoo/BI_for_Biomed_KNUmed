@@ -387,9 +387,9 @@ Cells that burst during dissociation and loading release their mRNA into the sus
 -   💡 **Design beats algorithms** — with sample multiplexing + demultiplexing (§2.2), every between-sample doublet is identified directly
 :::
 
-## 2) Normalisation and dimensionality reduction {#w5-s4-2}
+## 2) Normalization and dimensionality reduction {#w5-s4-2}
 
--   Each cell yields a different total amount of RNA → **normalisation** evens this out
+-   Each cell yields a different total amount of RNA → **normalization** evens this out
 -   Keep \~2,000 highly variable genes → **PCA** summarises them into a few dozen axes
 -   Each PC = a group of genes that move together (a program) → every later step runs on these summaries
 
@@ -400,14 +400,14 @@ Cells that burst during dissociation and loading release their mRNA into the sus
 
 | Step | What it does | Why |
 |------------|--------------------------|----------------------------------|
-| **Normalise** | divide by the cell's total UMIs, × 10,000, then log(1 + x) | capture efficiency differs several-fold between cells for technical reasons; the log tames a few huge values |
+| **Normalize** | divide by the cell's total UMIs, × 10,000, then log(1 + x) | capture efficiency differs several-fold between cells for technical reasons; the log tames a few huge values |
 | **Select HVGs** | keep \~2,000 genes whose variance exceeds what their mean predicts | most genes are flat or noise; HVGs carry the cell-type signal |
 | **Scale** | per gene: subtract the mean, divide by the SD | so a highly expressed gene does not dominate PCA simply by being large |
 | **PCA** | 2,000 HVGs → 10–50 principal components | below |
 
 -   **Denoising** — single genes are noisy; correlated programs are stable. Top PCs carry biology, later ones mostly noise
 -   ✅ **Check what drives the top PCs.** If PC1 tracks total UMIs or mito %, your main axis of variation is technical → back to QC
--   ⚠️ Several versions of the same matrix now exist: raw counts, log-normalised, scaled (+ batch-corrected later) → tests use raw counts (§5)
+-   ⚠️ Several versions of the same matrix now exist: raw counts, log-normalized, scaled (+ batch-corrected later) → tests use raw counts (§5)
 :::
 
 **Try it** — [PCA and SVD: low-rank approximation ↗](https://kkonoo.github.io/edu_sims/sims/pca-svd/?lang=en){target="_blank"}
@@ -622,7 +622,7 @@ Unit of replication = the donor → **the number of donors is your n** (§2.2)
 
 -   Benchmarks consistently find pseudobulk controls false positives far better than per-cell tests
 -   **Mixed models** with a donor random effect are a reasonable alternative — more power retained, more computation
--   Pseudobulk starts from raw counts → never feed it normalised or batch-corrected values
+-   Pseudobulk starts from raw counts → never feed it normalized or batch-corrected values
 :::
 
 ## 3) Differential abundance {#w5-s5-3}
@@ -827,7 +827,7 @@ CellPhoneDB, CellChat, NicheNet score ligand–receptor pairs co-expressed betwe
 | Share of zeros | over 90% | 95–99% |
 | Cell QC | total UMIs, genes detected, mito % | fragments, TSS enrichment, fraction of reads in peaks (FRiP), nucleosome signal |
 | Doublets | scDblFinder, DoubletFinder | counting loci covered by 3+ reads (AMULET), scDblFinder |
-| Normalisation + reduction | log-normalisation → PCA | TF-IDF → SVD (= **LSI**) |
+| Normalization + reduction | log-normalization → PCA | TF-IDF → SVD (= **LSI**) |
 | Naming cell types | marker gene expression | **gene activity scores**, mapping to an scRNA-seq reference, TF motifs |
 | Tools | Seurat, Scanpy | Signac, ArchR, SnapATAC2 |
 

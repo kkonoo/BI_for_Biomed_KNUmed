@@ -1,7 +1,7 @@
 from gallery import *
 rng = np.random.default_rng(23)
 
-# Normalise → highly variable genes → scale → PCA, computed on simulated UMI counts (5 cell types, 3,000 genes)
+# Normalize → highly variable genes → scale → PCA, computed on simulated UMI counts (5 cell types, 3,000 genes)
 nc, ng, nt = 400, 3000, 5
 typ = rng.integers(0, nt, nc)
 base = np.exp(rng.normal(-1.3, 1.5, ng))
@@ -29,14 +29,14 @@ def deco(ax, t, sub):
     ax.tick_params(colors=TEXT2, labelsize=8.4)
     ax.set_title(t, loc="left", fontsize=12.3, fontweight="semibold", color=TEXT, pad=22)
     ax.text(0, 1.03, sub, transform=ax.transAxes, fontsize=9, color=TEXT2)
-# ① normalise
+# ① normalize
 a = axes[0]; k = rng.choice(nc, 8, replace=False)
 a.bar(np.arange(8) - 0.2, tot[k], width=0.4, color=GREYF, label="raw")
-a.bar(np.arange(8) + 0.2, np.full(8, 1e4), width=0.4, color=CRIMSON, label="normalised")
+a.bar(np.arange(8) + 0.2, np.full(8, 1e4), width=0.4, color=CRIMSON, label="normalized")
 a.set_xticks([]); a.set_xlabel("8 cells", color=TEXT2, fontsize=9); a.set_ylabel("total UMI", color=TEXT2, fontsize=9)
 a.legend(frameon=False, fontsize=7.6, loc="upper right", labelcolor=TEXT2, handlelength=0.8, bbox_to_anchor=(1.05, 1.02))
 a.set_ylim(0, 1.45e4)
-deco(a, "① Normalise", "÷ cell total × 10⁴, log(1+x)")
+deco(a, "① Normalize", "÷ cell total × 10⁴, log(1+x)")
 a.text(0, -0.25, f"raw totals differ {tot[k].max() / tot[k].min():.1f}×,\nfor technical reasons", transform=a.transAxes,
        fontsize=8.8, color=TEXT2, va="top", linespacing=1.2)
 # ② HVG
@@ -70,6 +70,6 @@ d.text(0, -0.25, f"{ismk.sum()} of 10 are marker genes\nof one cell type (red)",
        color=TEXT2, va="top", linespacing=1.2)
 fig.text(0.08, 0.008, "Graph, clustering and UMAP all run on 10–50 PCs.  Tests go back to the raw counts (§5).",
          fontsize=8.8, color=TEXT)
-header(axes[0], "Single-cell RNA-seq · normalisation and PCA", "From 20,000 noisy genes to a few dozen stable axes",
+header(axes[0], "Single-cell RNA-seq · normalization and PCA", "From 20,000 noisy genes to a few dozen stable axes",
        dy=40, x1=2.3)
 fig.savefig(OUT + "norm_pca.png"); print("ok k23 norm pca", ev[:6].round(3), ismk.sum())

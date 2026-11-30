@@ -414,9 +414,9 @@ All use the same principle, proximity ligation. The difference = **which contact
 
 ## 2) Pre-processing and analysis {#w3-s4-2}
 
-![The Hi-C workflow. Align the two read ends separately → bin valid pairs into a matrix → normalise → ① QC → ② statistical tests (compartments, TADs, loops).](/assets/img/w3/hic_pipeline.png){fig-align="center"}
+![The Hi-C workflow. Align the two read ends separately → bin valid pairs into a matrix → normalize → ① QC → ② statistical tests (compartments, TADs, loops).](/assets/img/w3/hic_pipeline.png){fig-align="center"}
 
--   The flow: align the two ends of each read separately → keep only valid pairs → group them into bins of a chosen size to make the matrix → normalise (ICE, KR balancing)
+-   The flow: align the two ends of each read separately → keep only valid pairs → group them into bins of a chosen size to make the matrix → normalize (ICE, KR balancing)
 -   ⚠️ **Resolution = bin size**. Sequencing depth sets how small the bins can be. Compartments show up with few reads; kilobase-scale loops need billions of read pairs
 
 ### ① QC {#w3-s4-2-1}

@@ -19,7 +19,7 @@ designs=[("Correctable: each batch = 5 case + 5 control",
          ("Not analysable: batch 1 = case, batch 2 = control",
           np.repeat([0,1],10),np.repeat([1,0],10))]
 notes=["PC1 = batch — bigger than the disease effect.\nBut case and control sit in both batches,\nso the disease shows up on PC2 → correctable",
-       "Two clean groups — but colour (disease) and\nshape (batch) coincide perfectly.\nDisease or batch? No method can tell"]
+       "Two clean groups — but color (disease) and\nshape (batch) coincide perfectly.\nDisease or batch? No method can tell"]
 
 fig,axes=plt.subplots(1,2,figsize=(11.6,4.9),gridspec_kw={"wspace":0.22})
 for ax,(title,batch,case),note,nc in zip(axes,designs,notes,["#2E5E4E","#8A3A33"]):

@@ -203,7 +203,7 @@ execute:
 -   Barcode가 붙는 쪽 끝 = 읽히는 쪽 끝
 -   ✅ **3′** — 공개 atlas 대부분. ✅ **5′** — 종양면역, 자가면역, 백신 반응처럼 clonotype이 필요할 때
 -   ⚠️ 유전자 count만 보면 둘은 대체로 비슷. 하지만 **한 비교 안에서 섞어 쓰기 x** — 3′/5′ 시료가 섞인 연구 = 설계 단계의 batch effect
--   💡 고정·FFPE 시료: probe 기반 kit(10x Flex) — poly(A) tail을 잡는 대신 probe를 hybridise
+-   💡 고정·FFPE 시료: probe 기반 kit(10x Flex) — poly(A) tail을 잡는 대신 probe를 hybridize
 :::
 
 ## 4) Sparsity와 dropout {#w5-s3-4}
@@ -823,7 +823,7 @@ CellPhoneDB, CellChat, NicheNet = cluster 쌍 사이에서 함께 발현되는 l
 |   | scRNA-seq | snATAC-seq |
 |------------|--------------------------|----------------------------------|
 | 열 (feature) | 유전자 | peak (또는 genome을 일정 간격으로 자른 tile) |
-| 값 | UMI count (0, 1, 2, … 수백) | 거의 0/1 → 흔히 0/1로 바꿔서(binarise) 사용 |
+| 값 | UMI count (0, 1, 2, … 수백) | 거의 0/1 → 흔히 0/1로 바꿔서(binarize) 사용 |
 | 0의 비율 | 90% 이상 | 95–99% |
 | 세포 QC | 총 UMI, 유전자 수, mito % | fragment 수, TSS enrichment, peak 안 read 비율(FRiP), nucleosome signal |
 | Doublet | scDblFinder, DoubletFinder | read가 3개 이상 겹친 위치 세기(AMULET), scDblFinder |

@@ -37,6 +37,6 @@ ax.text(0.985,0.965,
 ax.set_xticks([1e-3,1e-2,1e-1,0.5]); ax.set_xticklabels(["0.1%","1%","10%","50%"])
 ax.set_yticks([1,2,5,10,50]); ax.set_yticklabels(["1.0","2","5","10","50"])
 ax.set_title("Allelic architecture: which study design finds which variants",loc="left")
-fig.text(0.5,-0.02,"Grey curves are approximate. Anything plotting below a curve cannot be detected at that sample size.",
+fig.text(0.5,-0.02,"Gray curves are approximate. Anything plotting below a curve cannot be detected at that sample size.",
          ha="center",fontsize=9,color="#666")
 fig.savefig(OUT+"allelic_architecture.png"); print("ok")

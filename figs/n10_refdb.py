@@ -43,7 +43,7 @@ for y, t, c, wt in res:
 ax.text(X0, 0.18, "Reference genomes come mostly from cultured bacteria and Western cohorts.", ha="left", va="center",
         fontsize=8.6, color=TEXT2)
 
-X1 = 6.0; ptitle(X1, "(b) Same organism, new name", "grey = older name, black = current name")
+X1 = 6.0; ptitle(X1, "(b) Same organism, new name", "gray = older name, black = current name")
 pairs = [("Firmicutes", "Bacillota"), ("Clostridium difficile", "Clostridioides difficile"),
          ("Lactobacillus plantarum", "Lactiplantibacillus plantarum"),
          ("Bacteroides vulgatus", "Phocaeicola vulgatus"), ("Eubacterium rectale", "Agathobacter rectalis")]

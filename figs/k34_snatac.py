@@ -28,7 +28,7 @@ for k, (v, lab) in enumerate(((0, "0"), (0.55, "1"), (1.0, "2"))):
     a.text(lx + 0.5, y0 + 2.2 - k * 0.5 + s / 2, lab + (" read" if lab == "1" else " reads"), va="center",
            fontsize=8.6, color=TEXT2)
 a.text(0.4, 0.75, "Each locus has only two copies per cell → counts are nearly binary.\n"
-       "Analysed as open vs. closed: LSI instead of PCA (ArchR, Signac)", ha="left", va="center",
+       "Analyzed as open vs. closed: LSI instead of PCA (ArchR, Signac)", ha="left", va="center",
        fontsize=8.6, color=TEXT, linespacing=1.35)
 a.set_title("(a) A very sparse, nearly binary matrix", loc="left", fontsize=12.3, fontweight="semibold", color=TEXT,
             pad=24)

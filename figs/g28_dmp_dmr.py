@@ -36,12 +36,12 @@ def draw(ax, case_mean, hl, title, sub, lab):
 dmp = base.copy(); dmp[6] = 0.72
 draw(axes[0], dmp, (6, 6), "DMP · one position", "a single CpG differs between groups", "DMP")
 dmr = base.copy(); dmr[3:10] = np.clip(dmr[3:10] + np.array([0.12, 0.22, 0.27, 0.28, 0.26, 0.2, 0.1]), 0, 1)
-draw(axes[1], dmr, (3, 9), "DMR · a region", "neighbouring CpGs shift together", "DMR")
+draw(axes[1], dmr, (3, 9), "DMR · a region", "neighboring CpGs shift together", "DMR")
 
 axes[0].text(-0.4, -0.3, "tested one CpG at a time (limma on M values)\n"
-             "⚠ one hit while its neighbours do not move\n   → check the probe (SNP, cross-reactive)",
+             "⚠ one hit while its neighbors do not move\n   → check the probe (SNP, cross-reactive)",
              ha="left", va="top", fontsize=9, color=TEXT2, linespacing=1.45, transform=axes[0].transData)
-axes[1].text(-0.4, -0.3, "DMRcate, bumphunter, dmrseq join neighbours\n"
+axes[1].text(-0.4, -0.3, "DMRcate, bumphunter, dmrseq join neighbors\n"
              "✓ a run of consistent CpGs is hard to get by\n   chance or from one bad probe → more reliable",
              ha="left", va="top", fontsize=9, color=TEXT2, linespacing=1.45, transform=axes[1].transData)
 # legend

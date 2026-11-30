@@ -7,7 +7,7 @@ ax = fig.add_axes([0, 0, 1, (H - 0.8) / H]); ax.set_xlim(0, W); ax.set_ylim(0, H
 DARK = "#5E6670"; GREYF = "#B8BEC7"
 steps = [("1  Artifact", "cases were extracted,\nstored or sequenced\ndifferently",
           "same protocol and batch\nfor both groups; blanks;\nequal depth", True),
-         ("2  Confounding", "cases eat less fibre\nor take different\ndrugs",
+         ("2  Confounding", "cases eat less fiber\nor take different\ndrugs",
           "record diet and drugs;\nadjust or match; study\nuntreated patients", True),
          ("3  Reverse causation", "inflammation adds oxygen;\nstrict anaerobes such as\nFaecalibacterium decline",
           "sample people before\nthe disease starts", True),

@@ -46,7 +46,7 @@ for k, (lab, c, r) in enumerate(drops):
 ax.annotate("", (6.05, 1.9), (5.75, 1.9), arrowprops=dict(arrowstyle="-|>", color=LINE, lw=1.1, mutation_scale=9))
 
 # (c) what you measure
-ptitle(6.25, "(c) What you measure", "grey = own RNA · red = soup")
+ptitle(6.25, "(c) What you measure", "gray = own RNA · red = soup")
 genes = ["CD3E", "IL7R", "ALB", "APOA1"]
 own = [np.array([0.8, 0.6, 0, 0]), np.array([0, 0, 0.95, 0.75]), np.zeros(4)]
 soup = np.array([0, 0, 0.22, 0.16])

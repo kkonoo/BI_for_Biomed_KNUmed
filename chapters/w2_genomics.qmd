@@ -18,7 +18,7 @@ By the end of this chapter you should be able to:
 -   Read a Manhattan plot, a QQ plot, and a regional association plot
 -   ⚠️ Explain why a GWAS hit is a *region*, not a variant (LD) — and why the nearest gene is often the wrong gene
 -   Interpret a polygenic risk score honestly, including what it cannot do
--   Recognise when a genetic result is being oversold
+-   Recognize when a genetic result is being oversold
 :::
 
 > 🤔 **Motivating question**\
@@ -127,7 +127,7 @@ A negative exome result says nothing about:
 -   **Common** = minor allele frequency (MAF) above 1–5% / **Rare** = below
 -   **Frequency and effect size are inversely related** — strongly harmful variants are removed by selection. So this one number, frequency, determines almost everything about study design
 
-![Allelic architecture. The three labelled regions require completely different study designs; a study designed for one is nearly blind to the others.](/assets/img/w2/allelic_architecture.png){fig-align="center"}
+![Allelic architecture. The three labeled regions require completely different study designs; a study designed for one is nearly blind to the others.](/assets/img/w2/allelic_architecture.png){fig-align="center"}
 
 💡 **Reference resource** — the standard is [gnomAD](https://gnomad.broadinstitute.org/): allele frequencies from \~810,000 people (730,000 exomes + 76,000 genomes), by ancestry → "is this variant rare?" always needs *in which population*. For Korean frequencies: KRGDB, Korea4K and others (Going further below)
 
@@ -211,11 +211,11 @@ A SNP has two alleles. Papers and files name them differently because **each nam
 ## 3) Germline vs. somatic {#w2-s1-3}
 
 -   **Germline** — inherited; present in every cell
--   **Somatic** — acquired during life; present in only a subset of cells (e.g. a tumour)
--   ⚠️ Tumour sequencing needs far greater depth **and** a matched normal sample from the same person
+-   **Somatic** — acquired during life; present in only a subset of cells (e.g. a tumor)
+-   ⚠️ Tumor sequencing needs far greater depth **and** a matched normal sample from the same person
 
 ::: {.callout-note collapse="true" icon=false}
-## 🔍 Going further — side by side, and why tumours need depth
+## 🔍 Going further — side by side, and why tumors need depth
 
 |   | Germline | Somatic |
 |------------------------|------------------------|------------------------|
@@ -248,7 +248,7 @@ A SNP has two alleles. Papers and files name them differently because **each nam
 **Then why don't they show up when blood DNA is sequenced?**
 
 -   A somatic variant sits in one cell (or a small clone) → mix DNA from millions of cells and its allele fraction ≈ 0 → only germline variants appear, at 0.5 or 1.0
--   Only a clone that has expanded a lot becomes visible: **tumours**, **clonal hematopoiesis** (blood-cell clones expanding with age; \~10% of people over 70) → can be mistaken for germline variants in biobank WGS from blood
+-   Only a clone that has expanded a lot becomes visible: **tumors**, **clonal hematopoiesis** (blood-cell clones expanding with age; \~10% of people over 70) → can be mistaken for germline variants in biobank WGS from blood
 :::
 
 ------------------------------------------------------------------------
@@ -299,8 +299,8 @@ An array measures only pre-selected sites → cannot discover anything new. Stil
 ### ① WGS/WES — GATK Best Practices {#w2-s2-2-1}
 
 -   The standard order set out by the Broad Institute's **GATK**: align → clean up the reads → call per sample → joint genotyping across the cohort → filter
--   **Joint calling** — analyses all samples together rather than one at a time
--   **Filtering** — callers produce far more candidates than are real → this is the step that involves the most judgement
+-   **Joint calling** — analyzes all samples together rather than one at a time
+-   **Filtering** — callers produce far more candidates than are real → this is the step that involves the most judgment
 -   ⚠️ Different filter settings → meaningfully different variant sets from identical data
 -   WES = the same pipeline, restricted to the capture regions (a BED file)
 
@@ -319,7 +319,7 @@ An array measures only pre-selected sites → cannot discover anything new. Stil
 -   **Filtering metrics** — coverage, strand balance, mapping quality, position within the read. E.g. SNP hard filters remove calls with QD < 2, FS > 60 or MQ < 40
 -   **Other callers** — DeepVariant (reads the read pileup as an image and calls with deep learning), DRAGEN (hardware-accelerated, common in clinical labs) → results differ slightly even from the same BAM
 -   **Sample QC** is needed too — contamination, mismatch with recorded sex, relatives and duplicate samples
--   **Tumours** — a separate pipeline from germline calling: Mutect2 compares tumour–normal pairs (🔗 [§1.3](#w2-s1-3))
+-   **Tumors** — a separate pipeline from germline calling: Mutect2 compares tumor–normal pairs (🔗 [§1.3](#w2-s1-3))
 :::
 
 ### ② SNP arrays {#w2-s2-2-2}
@@ -371,7 +371,7 @@ An array measures only pre-selected sites → cannot discover anything new. Stil
 
 ## 4) Imputation {#w2-s2-4}
 
--   Nearby variants are inherited together in blocks (LD, [§3.2](#w2-s3-2)) → measuring one tells you a lot about its neighbours
+-   Nearby variants are inherited together in blocks (LD, [§3.2](#w2-s3-2)) → measuring one tells you a lot about its neighbors
 -   **Imputation** = genotypes at 500,000 array sites + a reference panel of densely sequenced genomes → statistically infer genotypes at tens of millions of unmeasured sites
 -   ⚠️ An imputed genotype is a **prediction**, not a measurement
 
@@ -418,13 +418,13 @@ The instructor's 23andMe result — one saliva sample and a SNP array (\~600,000
 ![The instructor's 23andMe ancestry composition. Ancestry leaves enough signal in the genome to separate Korea from Japan within East Asia.](/assets/img/w2/23andme_ancestry.png){fig-align="center" width="45%"}
 
 -   → Ancestry is written **all over** the genome: populations differ slightly in allele frequency at a great many variants
--   💡 "Japanese 3.9%" ≠ a Japanese ancestor. Neighbouring populations share many haplotypes → some stretches of this genome look more like the Japanese samples of the reference panel. The answer depends on **which reference panel it was compared with** (🔗 [§1.2](#w2-s1-2))
+-   💡 "Japanese 3.9%" ≠ a Japanese ancestor. Neighboring populations share many haplotypes → some stretches of this genome look more like the Japanese samples of the reference panel. The answer depends on **which reference panel it was compared with** (🔗 [§1.2](#w2-s1-2))
 
 🔗 [W1 §4.3](w1_intro.qmd#w1-s4-3)'s confounding problem, in its classic genetic form:
 
 -   Cases and controls differ in ancestry → **every variant whose frequency differs between those ancestries shows an association** — with no causal relationship at all
 -   ⚠️ The signal is strong enough to separate populations as close as Korea and Japan → when a study mixes populations, **ancestry** can show up before any disease signal
--   ✅ Standard defence: include the top \~10 genotype PCs as covariates (② below), **or** use a mixed model that accounts for genetic relatedness directly
+-   ✅ Standard defense: include the top \~10 genotype PCs as covariates (② below), **or** use a mixed model that accounts for genetic relatedness directly
 -   ⚠️ Neither is perfect — residual structure (especially fine-scale structure within a country) remains a live problem
 
 ### ② PCA on genotypes {#w2-s3-2-2}
@@ -436,11 +436,11 @@ The instructor's 23andMe result — one saliva sample and a SNP array (\~600,000
 ![Left: genotype PCA separates continental ancestries without being told about them. Right: what happens when ancestry is not balanced between cases and controls.](/assets/img/w2/pca_population.png){fig-align="center"}
 
 ::: {.callout-note collapse="true" icon=false}
-## 🔍 Going further — what PCA does (without the maths)
+## 🔍 Going further — what PCA does (without the math)
 
 -   **Starting point** = a people × SNPs table (values 0/1/2). Hundreds of thousands of columns → far too many to compare people at a glance
 -   **PCA** = finds the **direction that pulls people apart the most** and makes it the first axis (PC1), then the next-largest direction that does not overlap with it (PC2), and so on → hundreds of thousands of numbers become two or three coordinates per person
--   **Analogy** — height, weight and shoe size move together → one axis, "body size", summarises most of them. PCA finds such axes in the data automatically
+-   **Analogy** — height, weight and shoe size move together → one axis, "body size", summarizes most of them. PCA finds such axes in the data automatically
 -   **Why ancestry lands on the first axis** — each SNP differs only slightly between populations, but hundreds of thousands differ slightly in the same direction → added up, ancestry is the largest difference between people
 -   **Reading the plot** — one point = one person / closer = more similar genotypes / the % in an axis label = that axis's share of all the differences / the axis values themselves have no unit or meaning
 -   ⚠️ PCA does not know the labels (ancestry, disease, batch) → it finds **whatever the largest difference is**. If the experimental batch is largest, PC1 is batch (🔗 the figure in [W1 §4.3](w1_intro.qmd#w1-s4-3))
@@ -451,8 +451,8 @@ The instructor's 23andMe result — one saliva sample and a SNP array (\~600,000
 ## Linkage disequilibrium — the genome's block structure, different in every ancestry
 
 -   **LD** = alleles at nearby loci travel together non-randomly — the footprint of chromosomes being inherited in segments, broken up gradually by recombination
--   ✅ Makes GWAS possible: genotype 500,000 sites → effectively survey millions, because each measured variant tags its neighbours (imputation works the same way, [§2.4](#w2-s2-4))
--   ⚠️ Makes GWAS hard to interpret: a signal appears → **every variant in the block shows it** → the statistic cannot tell the causal one from its correlated neighbours ([§4](#w2-s4))
+-   ✅ Makes GWAS possible: genotype 500,000 sites → effectively survey millions, because each measured variant tags its neighbors (imputation works the same way, [§2.4](#w2-s2-4))
+-   ⚠️ Makes GWAS hard to interpret: a signal appears → **every variant in the block shows it** → the statistic cannot tell the causal one from its correlated neighbors ([§4](#w2-s4))
 -   🗺️ **Block length differs by ancestry** — African-ancestry populations are older, so more recombination has accumulated → short blocks / populations that left Africa (European, East Asian, …) have longer ones → tag SNPs found in one population, and scores built on them, do not transfer as they are
 :::
 
@@ -534,9 +534,9 @@ $$
 
 ### ① Manhattan plot {#w2-s3-4-1}
 
-![Each point is one variant. Points cluster into towers because neighbouring variants are correlated, not because many independent variants are associated.](/assets/img/w2/manhattan.png){fig-align="center"}
+![Each point is one variant. Points cluster into towers because neighboring variants are correlated, not because many independent variants are associated.](/assets/img/w2/manhattan.png){fig-align="center"}
 
--   Each point = one variant. Neighbouring variants are correlated → a real signal forms a **tower**
+-   Each point = one variant. Neighboring variants are correlated → a real signal forms a **tower**
 -   ✅ **Are there towers, and how wide are they?** A genuine signal has a shoulder of supporting variants
 -   ⚠️ Isolated single points above the line = usually artifacts, not findings
 
@@ -574,7 +574,7 @@ $$
 ## 🔍 Going further — what λ measures, and what inflates it
 
 -   λ = median observed test statistic (χ²) ÷ its expected value under the null (\~0.455)
--   λ \> 1.1 → unmodelled population structure, cryptic relatedness, or technical batch effects
+-   λ \> 1.1 → unmodeled population structure, cryptic relatedness, or technical batch effects
 :::
 
 ::: {.callout-tip collapse="true"}
@@ -594,7 +594,7 @@ A Manhattan plot but no QQ plot is worth noticing:
 
 ## 1) The lead SNP is usually not causal {#w2-s4-1}
 
-![A single GWAS "hit" at higher resolution. Colour encodes LD (r²) with the lead SNP.](/assets/img/w2/locus_ld.png){fig-align="center"}
+![A single GWAS "hit" at higher resolution. Color encodes LD (r²) with the lead SNP.](/assets/img/w2/locus_ld.png){fig-align="center"}
 
 -   **Lead SNP** — the variant with the smallest p-value = the top of the tower
 -   = the one that happened to be best measured and best tagged, **not necessarily the cause**
@@ -612,8 +612,8 @@ A Manhattan plot but no QQ plot is worth noticing:
 ## 🔍 Going further — how large is a credible set?
 
 -   Formally: the posterior probability that each variant is causal, given the association statistics and the local LD structure
--   **Favourable case** (strong signal, weak local LD, diverse cohort) → 1–5 variants
--   **Unfavourable case** → hundreds. Itself informative: *this locus is not resolvable with current data*
+-   **Favorable case** (strong signal, weak local LD, diverse cohort) → 1–5 variants
+-   **Unfavorable case** → hundreds. Itself informative: *this locus is not resolvable with current data*
 -   **Cross-ancestry fine-mapping** helps substantially — LD patterns differ between populations, so the intersection is narrower
 :::
 
@@ -736,7 +736,7 @@ Enhancers routinely skip over intervening genes to reach their target
 **Assumptions and limits of twin and family studies**
 
 -   **Equal environments** — if MZ twins are treated more alike than DZ twins (same clothes, same friends), that share is counted as genetic → overestimate
--   **Ascertainment bias** — families with patients are more likely to enrol
+-   **Ascertainment bias** — families with patients are more likely to enroll
 -   MZ twins are not perfectly identical — somatic mutations, X inactivation, epigenetic differences; and adults share less of their environment
 :::
 
@@ -846,22 +846,22 @@ The causes are cumulative:
 
 # 6. Genomics in the Clinic 🏥 {#w2-s6}
 
-> 🔑 **Core idea** — genetics reaches the clinic in three ways: reading tumour genomes, testing causation with genotype as an instrument (Mendelian randomization), and picking drug targets that are causal for the disease
+> 🔑 **Core idea** — genetics reaches the clinic in three ways: reading tumor genomes, testing causation with genotype as an instrument (Mendelian randomization), and picking drug targets that are causal for the disease
 
 ## 1) Cancer genomics in brief {#w2-s6-1}
 
 Cancer is a **somatic** genetic disease → different questions:
 
--   **Driver vs. passenger** — a tumour genome carries thousands of mutations; a handful drive proliferation, the rest are bystanders
+-   **Driver vs. passenger** — a tumor genome carries thousands of mutations; a handful drive proliferation, the rest are bystanders
 -   **Mutational signatures** — different mutagenic processes (UV, tobacco, …) leave characteristic patterns
--   **TMB and MSI** (tumour mutational burden, microsatellite instability) — biomarkers that predict response to immune checkpoint blockade
+-   **TMB and MSI** (tumor mutational burden, microsatellite instability) — biomarkers that predict response to immune checkpoint blockade
 
 ::: {.callout-note collapse="true" icon=false}
 ## 🔍 Going further — how each is used
 
 -   **Drivers** — distinguishing them is a statistical problem: drivers recur across patients more often than the background mutation rate predicts
--   **Signatures** — UV, tobacco, APOBEC, mismatch repair deficiency. Decomposing a tumour's spectrum into [COSMIC signatures](https://cancer.sanger.ac.uk/signatures/) can reveal aetiology and sometimes a therapeutic vulnerability
--   **TMB and MSI** — both index how many neoantigens a tumour presents; both predict checkpoint-blockade response well enough to have supported tissue-agnostic regulatory approvals
+-   **Signatures** — UV, tobacco, APOBEC, mismatch repair deficiency. Decomposing a tumor's spectrum into [COSMIC signatures](https://cancer.sanger.ac.uk/signatures/) can reveal etiology and sometimes a therapeutic vulnerability
+-   **TMB and MSI** — both index how many neoantigens a tumor presents; both predict checkpoint-blockade response well enough to have supported tissue-agnostic regulatory approvals
 :::
 
 ## 2) Mendelian randomization in one page {#w2-s6-2}
@@ -947,7 +947,7 @@ Cancer is a **somatic** genetic disease → different questions:
 | Genotype calling (arrays) | Assigning genotypes from clusters of fluorescence intensity (AA · AB · BB) |
 | Phasing | Assigning alleles to each of a person's two chromosomes — the input to imputation |
 | Reference panel | Densely sequenced genomes used for imputation (1000 Genomes, HRC, TOPMed) |
-| PCA | Summarises a people × SNPs table in a few coordinates along the axes that separate people most |
+| PCA | Summarizes a people × SNPs table in a few coordinates along the axes that separate people most |
 | Summary statistics | Per-variant effect size, SE and p-value — the input to meta-analysis and later analyses |
 | Meta-analysis | Combining cohorts' summary statistics as a precision-weighted average |
 | Genomic inflation (λ) | Median test statistic ÷ its null expectation |
@@ -963,7 +963,7 @@ Cancer is a **somatic** genetic disease → different questions:
 | Portability | How well a PRS keeps its accuracy in another ancestry |
 | Mendelian randomization | Using genotype as an instrument for causal inference |
 | Pleiotropy | One variant affecting many traits |
-| Driver / passenger | Mutations that drive tumour proliferation / bystanders |
+| Driver / passenger | Mutations that drive tumor proliferation / bystanders |
 | Mutational signature | Characteristic mutation pattern left by a mutagenic process (UV, tobacco, APOBEC…) |
 :::
 

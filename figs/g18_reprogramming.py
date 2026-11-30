@@ -42,7 +42,7 @@ ax.text(10.5,0.17,"oocyte: during\noocyte growth",color=TEXT,fontsize=9.5,ha="le
 ax.text(10.75,0.6,"imprints reset\nby sex",color=IMP,fontsize=9,ha="left",va="center",fontweight="semibold")
 
 # stage axis
-stages=[(0,"gametes /\nfertilisation"),(0.9,"zygote"),(2.45,"blastocyst"),(3.6,"implantation"),
+stages=[(0,"gametes /\nfertilization"),(0.9,"zygote"),(2.45,"blastocyst"),(3.6,"implantation"),
         (4.85,"epiblast /\nsomatic"),(6.0,"PGCs\nspecified"),(7.15,"migrating\nPGCs"),(8.2,"gonad"),
         (9.6,"gameto-\ngenesis"),(11.0,"gametes")]
 for x,t in stages:

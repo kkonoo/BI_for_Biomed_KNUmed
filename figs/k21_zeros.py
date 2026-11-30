@@ -42,6 +42,6 @@ for sp in c.spines.values(): sp.set_visible(False)
 c.set_xlabel("40 genes", color=TEXT2, fontsize=9); c.set_ylabel("30 cells", color=TEXT2, fontsize=9)
 c.set_title(f"(c) {100 * (M == 0).mean():.0f}% of entries are 0", loc="left", fontsize=12.3, fontweight="semibold",
             color=TEXT, pad=22)
-c.text(0, 1.03, "grey = 0, red = detected", transform=c.transAxes, fontsize=9, color=TEXT2)
+c.text(0, 1.03, "gray = 0, red = detected", transform=c.transAxes, fontsize=9, color=TEXT2)
 header(a, "Single-cell RNA-seq · sparsity", "Most zeros mean 'not caught', not 'not expressed'", dy=40, x1=3.55)
 fig.savefig(OUT + "sparsity.png"); print("ok k21 zeros", (M == 0).mean())

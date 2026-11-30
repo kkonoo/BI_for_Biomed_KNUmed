@@ -35,7 +35,7 @@ a.text(0.1, 19.75, "missing: too faint to see", fontsize=8.2, color=CRIMSON, va=
 a.set_xticks(x); a.set_xticklabels(["C1", "C2", "C3", "T1", "T2", "T3"])
 a.set_xlim(-0.4, 6.6); a.set_ylim(19.2, 28.2)
 a.set_ylabel("log₂ intensity", color=TEXT2, fontsize=9)
-a.text(-0.3, 27.45, "height = how well each peptide ionises,\nnot how much protein there is", fontsize=8.3,
+a.text(-0.3, 27.45, "height = how well each peptide ionizes,\nnot how much protein there is", fontsize=8.3,
        color=CRIMSON, ha="left", va="center")
 style(a, "(a) Five peptides of one protein", "C = control, T = treated; they rise together")
 a.spines["bottom"].set_bounds(-0.4, 5.4)

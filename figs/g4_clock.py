@@ -11,7 +11,7 @@ lim=[15,92]; ax.plot(lim,lim,color=TEXT2,ls=(0,(4,3)),lw=1.1)
 ax.scatter(age,pred,s=15,color="#C9CED6",lw=0)
 ax.set_xlim(lim); ax.set_ylim(lim)
 ax.set_xlabel("chronological age (years)",color=TEXT2); ax.set_ylabel("predicted (epigenetic) age",color=TEXT2)
-ax.text(0.97,0.04,"r = 0.96 · median error ≈ 3–4 years\nresidual = predicted − actual\n→ the quantity clock studies analyse",
+ax.text(0.97,0.04,"r = 0.96 · median error ≈ 3–4 years\nresidual = predicted − actual\n→ the quantity clock studies analyze",
         transform=ax.transAxes,ha="right",va="bottom",fontsize=9.5,color=TEXT2,linespacing=1.45)
 i=np.argmax(pred-age); j=np.argmin(pred-age)
 for k,c,lab,dx,ha in [(i,CRIMSON,"age acceleration\npredicted > actual",-10,"right"),
@@ -26,8 +26,8 @@ ax.set_title("An epigenetic clock",loc="left",fontsize=12.5,fontweight="semibold
 # (b) clock generations: what they were trained on → how well they track health
 bx=axes[1]
 gens=["1st gen\nHorvath, Hannum","2nd gen\nPhenoAge, GrimAge","3rd gen\nDunedinPACE"]
-trained=["chronological age","age + clinical biomarkers,\nmortality","rate of ageing\nover time"]
-bx.text(0.33,0.30,"→ penalised, by design,\n   for tracking biological ageing",va="top",fontsize=9,color=CRIMSON,linespacing=1.3)
+trained=["chronological age","age + clinical biomarkers,\nmortality","rate of aging\nover time"]
+bx.text(0.33,0.30,"→ penalized, by design,\n   for tracking biological aging",va="top",fontsize=9,color=CRIMSON,linespacing=1.3)
 val=[0.30,0.68,0.72]
 cols=["#C9CED6",tint(0.45),CRIMSON]
 bx.barh(range(3),val,color=cols,height=0.5,edgecolor="white")

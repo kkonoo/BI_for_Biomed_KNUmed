@@ -25,7 +25,7 @@ a.set_xlim(-0.6, 7.6); a.set_ylim(-0.6, 5.6)
 for sp in ("left", "bottom"): a.spines[sp].set_visible(False)
 a.tick_params(length=0)
 a.set_title("(a) Marker-based", loc="left", fontsize=12.3, fontweight="semibold", color=TEXT, pad=22)
-a.text(0, 1.03, "dot size = % of cells expressing; colour = mean level", transform=a.transAxes, fontsize=8.8, color=TEXT2)
+a.text(0, 1.03, "dot size = % of cells expressing; color = mean level", transform=a.transAxes, fontsize=8.8, color=TEXT2)
 a.text(0, -0.15, "✓ transparent   ✕ circular: you find the types you looked for", transform=a.transAxes, fontsize=8.6,
        color=TEXT)
 
@@ -43,9 +43,9 @@ b.text(-0.95, 0.35, "query T cells:\nlabel transferred ✓", ha="left", va="top"
 b.set_xlim(-2.6, 2.6); b.set_ylim(-2.6, 2.3); b.set_xticks([]); b.set_yticks([])
 for sp in b.spines.values(): sp.set_visible(True); sp.set_color("#E3E6EB")
 b.set_title("(b) Reference-based", loc="left", fontsize=12.3, fontweight="semibold", color=TEXT, pad=22)
-b.text(0, 1.03, "map your cells (▲) onto a labelled atlas (•)", transform=b.transAxes, fontsize=8.8, color=TEXT2)
+b.text(0, 1.03, "map your cells (▲) onto a labeled atlas (•)", transform=b.transAxes, fontsize=8.8, color=TEXT2)
 b.text(0, -0.08, "✓ fast, consistent   ✕ inherits the atlas's names and gaps", transform=b.transAxes, fontsize=8.6,
        color=TEXT, va="top")
-fig.text(0.08, -0.06, "Use both. Where they disagree, you have either a new population or an artefact.", fontsize=8.9, color=TEXT2)
+fig.text(0.08, -0.06, "Use both. Where they disagree, you have either a new population or an artifact.", fontsize=8.9, color=TEXT2)
 header(a, "Single-cell RNA-seq · annotation", "Naming clusters: from markers, or from a reference", dy=40, x1=2.2)
 fig.savefig(OUT + "annotation.png"); print("ok k26 annotation")

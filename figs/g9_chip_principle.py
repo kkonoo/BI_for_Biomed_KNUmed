@@ -94,7 +94,7 @@ ax.text(4*CW+0.1,YB-0.95,"IgG control: same steps with a",ha="left",va="center",
 ax.text(4*CW+0.1,YB-1.22,"non-specific antibody",ha="left",va="center",fontsize=8.8,color=TEXT2)
 
 ax.plot([0,W],[-0.55,-0.55],color="#E3E6EB",lw=0.9)
-ax.text(0.02,-0.7,"Without a matched input or IgG control, enrichment cannot be told apart from fragmentation and copy-number artefacts. Schematic.",
+ax.text(0.02,-0.7,"Without a matched input or IgG control, enrichment cannot be told apart from fragmentation and copy-number artifacts. Schematic.",
         ha="left",va="top",fontsize=9.5,color=TEXT)
 header(ax,"ChIP-seq · chromatin immunoprecipitation","An antibody pulls out the DNA that carries one mark",dy=4)
 fig.savefig(OUT+"chip_principle.png"); print("ok g9 chip principle")

@@ -54,7 +54,7 @@ ax.set_xscale("log"); ax.set_yscale("log")
 ax.set_xlim(1, 1e5); ax.set_ylim(3e-3, 30)
 ax.set_xlabel("mean count", color=TEXT2, fontsize=9)
 ax.set_ylabel("dispersion α", color=TEXT2, fontsize=9)
-ax.text(1.4, 0.0065, "grey = one gene alone (n = 3: noisy)\npink = pulled toward the trend (used)\nline = trend fitted from all genes",
+ax.text(1.4, 0.0065, "gray = one gene alone (n = 3: noisy)\npink = pulled toward the trend (used)\nline = trend fitted from all genes",
         ha="left", va="bottom", fontsize=8.8, color=TEXT2, linespacing=1.45)
 ax.text(mu[k] * 1.35, raw[k], "one gene", ha="left", va="center", fontsize=8.8, color=TEXT)
 style(ax, "Borrowing from all genes", "why DESeq2 / edgeR work with n = 3")

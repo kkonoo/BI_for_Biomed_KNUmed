@@ -76,7 +76,7 @@ for j, (M, nm) in enumerate(mats):
         a.text(-0.2, 0.5, "low", ha="right", va="center", fontsize=8, color=TEXT2)
     a.text(R / 2, -0.8, "10 runs →", ha="center", va="top", fontsize=8.5, color=TEXT2)
 fig.text(0.02, 0.51, f"Which peptides are measured in 10 runs?  (simulated, {P} peptides sorted by abundance;"
-         "  grey = measured, red = missing, pale = not on the list)", fontsize=9.5, color=TEXT, fontweight="semibold")
+         "  gray = measured, red = missing, pale = not on the list)", fontsize=9.5, color=TEXT, fontweight="semibold")
 header(top0, "Proteomics · acquisition", "DDA picks by chance; DIA fragments everything", dy=34, x1=3.35)
 fig.savefig(OUT + "dda_vs_dia.png")
 print("ok m3", round(100 * (1 - dda.mean())), round(100 * (1 - dia.mean())), round(100 * (1 - tgt[targets].mean())))

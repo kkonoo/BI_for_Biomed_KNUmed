@@ -40,13 +40,13 @@ lab(a, 1300, 190, "← debris + platelets,\n    small cells", TEXT, "left")
 lab(b, 600, 38, "broken cells:\nhigh mito, few genes", DARK)
 lab(b, 2300, 24, "mito-rich cells\n(cardiomyocytes)", CRIMSON, "center")
 a.set_title("(a) Gene-count cutoffs", loc="left", fontsize=12.3, fontweight="semibold", color=TEXT, pad=22)
-a.text(0, 1.03, "each line removes an artefact and a real cell type", transform=a.transAxes, fontsize=9, color=TEXT2)
+a.text(0, 1.03, "each line removes an artifact and a real cell type", transform=a.transAxes, fontsize=9, color=TEXT2)
 b.set_title("(b) Mito % cutoff", loc="left", fontsize=12.3, fontweight="semibold", color=TEXT, pad=22)
 b.text(0, 1.03, "read it together with the gene count", transform=b.transAxes, fontsize=9, color=TEXT2)
 # legend
 from matplotlib.lines import Line2D
 hs = [Line2D([], [], marker="o", ls="", color=c, ms=6) for c in (GREYF, DARK, CRIMSON)]
-fig.legend(hs, ["ordinary cells", "artefacts (should go)", "real cells the cutoff also removes"], loc="lower center",
+fig.legend(hs, ["ordinary cells", "artifacts (should go)", "real cells the cutoff also removes"], loc="lower center",
            ncol=3, frameon=False, fontsize=8.8, bbox_to_anchor=(0.5, -0.07), labelcolor=TEXT, handletextpad=0.3)
 header(a, "Single-cell RNA-seq · QC", "Every QC threshold also deletes a real population", dy=40, x1=2.22)
 fig.savefig(OUT + "qc_thresholds.png"); print("ok k2 qc")

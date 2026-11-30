@@ -61,8 +61,8 @@ b.text(-2.2, 1.35, "T cells", ha="center", fontsize=8.6, color=TEXT2); b.text(2.
 b.set_xlim(-4.2, 4.2); b.set_ylim(-3.4, 3.4); b.set_xticks([]); b.set_yticks([])
 for sp in ("left", "bottom"): b.spines[sp].set_color(LINE)
 b.set_xlabel("PC space", color=TEXT2, fontsize=8.8)
-b.set_title("② Embed together, count neighbours", loc="left", fontsize=12.3, fontweight="semibold", color=TEXT, pad=22)
-b.text(0, 1.03, f"pANN = share of artificial doublets among k = {k} neighbours", transform=b.transAxes, fontsize=9, color=TEXT2)
+b.set_title("② Embed together, count neighbors", loc="left", fontsize=12.3, fontweight="semibold", color=TEXT, pad=22)
+b.text(0, 1.03, f"pANN = share of artificial doublets among k = {k} neighbors", transform=b.transAxes, fontsize=9, color=TEXT2)
 from matplotlib.lines import Line2D
 b.legend([Line2D([], [], marker="o", ls="", color=CRIMSON, ms=4.5),
           Line2D([], [], marker="D", ls="", mfc="none", mec=tint(0.6), ms=4.5)],

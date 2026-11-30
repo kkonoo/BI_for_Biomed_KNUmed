@@ -41,7 +41,7 @@ for k, (title, ctrl, dis, what, means, hl) in enumerate(cases):
     ax.text(x0, 1.13, means, ha="left", va="top", fontsize=9, color=CRIMSON if hl else TEXT2,
             linespacing=1.25)
 # legend
-ax.text(0.15, 0.55, "colour = expression of gene X in that cell", ha="left", va="center", fontsize=8.5,
+ax.text(0.15, 0.55, "color = expression of gene X in that cell", ha="left", va="center", fontsize=8.5,
         color=TEXT2)
 for i, v in enumerate(np.linspace(0, 6, 7)):
     ax.scatter([3.0 + i * 0.16], [0.55], s=70, color=col(v), lw=0, zorder=3)

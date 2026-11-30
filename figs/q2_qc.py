@@ -34,7 +34,7 @@ a.set_ylim(0, 105); a.set_xlim(-0.25, 4.45)
 a.set_ylabel("% of input reads kept", color=TEXT2, fontsize=9)
 tidy(a)
 a.set_title("(a) 16S: reads kept at each step", loc="left", fontsize=12.3, fontweight="semibold", color=TEXT, pad=22)
-a.text(0, 1.03, "8 libraries through DADA2; grey = typical", transform=a.transAxes, fontsize=9, color=TEXT2)
+a.text(0, 1.03, "8 libraries through DADA2; gray = typical", transform=a.transAxes, fontsize=9, color=TEXT2)
 
 # (b) host reads --------------------------------------------------------------------------------
 b = axes[1]

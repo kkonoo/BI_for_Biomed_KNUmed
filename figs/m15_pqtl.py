@@ -38,7 +38,7 @@ a.text(0, 1.03, "simulated; one dot = one variant–protein association", transf
 # (b) chain
 b = fig.add_subplot(gs[1]); b.set_xlim(0, 10); b.set_ylim(0, 10); b.axis("off")
 steps = [("GWAS hit", "a locus is linked to disease", "W2"), ("pQTL", "the same locus changes a protein's level", "W6"),
-         ("colocalisation", "one shared causal variant?", ""), ("Mendelian randomisation", "does the protein cause the disease?", "W2"),
+         ("colocalization", "one shared causal variant?", ""), ("Mendelian randomization", "does the protein cause the disease?", "W2"),
          ("drug target", "with genetic support", "")]
 for k, (h, d, w) in enumerate(steps):
     y = 9.0 - k * 2.0

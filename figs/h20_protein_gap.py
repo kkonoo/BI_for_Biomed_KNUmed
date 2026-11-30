@@ -7,7 +7,7 @@ ax = fig.add_axes([0, 0, 1, (H - 1.0) / H]); ax.set_xlim(0, W); ax.set_ylim(0, H
 BG = "#F8F9FA"; DARK = "#5E6670"; GREYF = "#C3C8D0"
 cards = [("Translation efficiency", "proteins made per mRNA"),
          ("Protein half-life", "minutes for some, weeks for others"),
-         ("Post-translational control", "modification, cleavage, localisation")]
+         ("Post-translational control", "modification, cleavage, localization")]
 CW, GAP, TOP, CH = 3.08, 0.2, H - 1.12, 2.62
 X0 = [0.08 + k * (CW + GAP) for k in range(3)]
 for k, (name, sub) in enumerate(cards):

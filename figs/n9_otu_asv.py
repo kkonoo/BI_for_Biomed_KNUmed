@@ -29,7 +29,7 @@ n_otu = len(cents)
 fig, (ax, side) = plt.subplots(1, 2, figsize=(9.8, 4.4), gridspec_kw={"width_ratios": [1.9, 1], "wspace": 0.12})
 DARK = "#5E6670"; GREYF = "#B8BEC7"
 ax.axvspan(-0.5, 7.5, color=FAINT, lw=0, zorder=0)
-ax.text(5.0, 40, "one 97% OTU\n(≤ 7 differences\nfrom its centre)", ha="center", va="center", fontsize=8.6,
+ax.text(5.0, 40, "one 97% OTU\n(≤ 7 differences\nfrom its center)", ha="center", va="center", fontsize=8.6,
         color=TEXT2, linespacing=1.15)
 x = dA + rng.uniform(-0.25, 0.25, len(dA))
 y = counts * np.exp(rng.uniform(-0.12, 0.12, len(counts)))
@@ -47,7 +47,7 @@ ax.set_xticks(range(0, 18, 2)); ax.set_yticks([1, 10, 100, 1000]); ax.set_ytickl
 for sp in ("top", "right"): ax.spines[sp].set_visible(False)
 for sp in ("left", "bottom"): ax.spines[sp].set_color(LINE)
 ax.tick_params(colors=TEXT2, labelsize=8.6)
-ax.text(11.3, 9, "grey = reads with\nsequencing errors:\neach version seen\nonly a few times", ha="left", va="center",
+ax.text(11.3, 9, "gray = reads with\nsequencing errors:\neach version seen\nonly a few times", ha="left", va="center",
         fontsize=8.4, color=TEXT2, linespacing=1.15)
 ax.set_title("One sample, three real sequences", loc="left", fontsize=12.3, fontweight="semibold", color=TEXT, pad=22)
 ax.text(0, 1.03, f"simulated: {nreads:,} reads, 0.4% error per base, {len(uniq):,} distinct sequences",

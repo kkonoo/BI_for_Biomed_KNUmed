@@ -14,7 +14,7 @@ plt.rcParams.update({"font.family":["Pretendard","DejaVu Sans"],
 CRIMSON="#B0283C"; TEXT="#262626"; TEXT2="#666666"; LINE="#C9CED6"; FAINT="#F2F3F5"
 
 def tint(a):
-    """Crimson at opacity a (0–1) over white, as a solid colour."""
+    """Crimson at opacity a (0–1) over white, as a solid color."""
     c=np.array([0xB0,0x28,0x3C]); w=np.array([255,255,255])
     return "#%02X%02X%02X"%tuple((w+(c-w)*a).round().astype(int))
 

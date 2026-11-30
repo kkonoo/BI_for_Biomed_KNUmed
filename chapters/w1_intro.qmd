@@ -128,9 +128,9 @@ The errors live in the stages too — and they are **not equally dangerous**:
 ::: {.callout-note collapse="true" icon=false}
 ## 🔍 Going further — chain termination
 
-Chain termination with fluorescently labelled ddNTPs
+Chain termination with fluorescently labeled ddNTPs
 
-![Sanger sequencing. A ddNTP lacks the 3′-OH needed for the next phosphodiester bond, so incorporation terminates the chain. A ladder of fragments of every length, each labelled by its terminal base, reads out the sequence.](/assets/img/w1/sanger_seq.png){fig-align="center"}
+![Sanger sequencing. A ddNTP lacks the 3′-OH needed for the next phosphodiester bond, so incorporation terminates the chain. A ladder of fragments of every length, each labeled by its terminal base, reads out the sequence.](/assets/img/w1/sanger_seq.png){fig-align="center"}
 :::
 
 ### ② Short-read sequencing (Illumina) {#w1-s2-1-2}
@@ -492,7 +492,7 @@ Not all deposited data is usable. Check before committing a semester to a GEO ac
 
 -   ✅ **Sample size** — n \> 30 per group for most bulk questions. Small studies are underpowered no matter how clean
 -   ✅ **Metadata** — age, sex, batch, tissue, treatment. A matrix without covariates cannot be corrected for confounding
--   ⚠️ **Batch design** — all cases in one batch and all controls in another → cannot be analysed
+-   ⚠️ **Batch design** — all cases in one batch and all controls in another → cannot be analyzed
 
 ::: {.callout-note collapse="true" icon=false}
 ## 🔍 Going further — two more checks: design and raw data
@@ -544,7 +544,7 @@ Hypothesis testing = asking how unusual your data would be if there were no diff
 ::: {.callout-note collapse="true" icon=false}
 ## 🔍 Going further — Bonferroni vs. FDR
 
-| Method | Controls | Behaviour | Use when |
+| Method | Controls | Behavior | Use when |
 |------------------|------------------|------------------|------------------|
 | **Bonferroni** | Family-wise error rate — P(≥1 false positive) | Very conservative | You need near-certainty about every hit (e.g. GWAS, 🔗 W2) |
 | **Benjamini–Hochberg (FDR)** | Expected *proportion* of false positives among hits | Much more permissive | Screening / discovery (e.g. RNA-seq, 🔗 W4) |
@@ -578,11 +578,11 @@ Not analysable:  Batch 1 = 10 cases
                    no statistical method can separate them
 ```
 
-⚠️ The second case → cannot be analysed. It has to be redesigned
+⚠️ The second case → cannot be analyzed. It has to be redesigned
 
 In RNA-seq this is usually checked with **PCA** — a 2D map summarizing the expression of tens of thousands of genes. One point = one sample; closer = more similar expression (🔗 W5)
 
-![Two simulated experiments with the same batch and disease effects — only the design differs. Left: PC1 (the largest source of variation) = batch → the batch difference is bigger than the disease difference. But both batches contain cases and controls, so the disease separates on PC2 → correctable by including batch in the model. Right: two clean groups, but colour (disease) and shape (batch) coincide perfectly → no way to tell a disease difference from a batch difference](/assets/img/w1/batch_pca.png){fig-align="center"}
+![Two simulated experiments with the same batch and disease effects — only the design differs. Left: PC1 (the largest source of variation) = batch → the batch difference is bigger than the disease difference. But both batches contain cases and controls, so the disease separates on PC2 → correctable by including batch in the model. Right: two clean groups, but color (disease) and shape (batch) coincide perfectly → no way to tell a disease difference from a batch difference](/assets/img/w1/batch_pca.png){fig-align="center"}
 
 ::: {.callout-important collapse="true"}
 ## Randomize your sample layout
@@ -596,7 +596,7 @@ Costs nothing. Prevents the single most common unrecoverable error in omics stud
 ::: {.callout-note collapse="true" icon=false}
 ## 🔍 Going further — why no method can rescue confounding
 
-In the case that cannot be analysed:
+In the case that cannot be analyzed:
 
 -   every method that removes the batch effect also removes your signal
 -   every method that preserves the signal preserves the artifact

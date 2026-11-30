@@ -17,11 +17,11 @@ By the end of this chapter you should be able to:
 -   Choose between poly(A) selection and rRNA depletion for a given question
 -   Spot a problem sample from its QC metrics
 -   Explain why raw counts cannot be compared directly, and what normalization corrects
--   Use VST and PCA to look at the samples before testing, and recognise a batch effect
+-   Use VST and PCA to look at the samples before testing, and recognize a batch effect
 -   Explain why count data needs a negative binomial model, not a t-test, and read a DESeq2 design formula
 -   Read a volcano plot and an MA plot
 -   Tell ORA from GSEA, and name the commonest misuses of enrichment analysis
--   ⚠️ Recognise when a "differential expression" result is really a change in cell composition
+-   ⚠️ Recognize when a "differential expression" result is really a change in cell composition
 :::
 
 > 🤔 **Motivating question**\
@@ -70,16 +70,16 @@ By the end of this chapter you should be able to:
 If the distinction matters to your hypothesis, you need a different assay:
 
 -   **Nascent transcription** — GRO-seq, TT-seq
-    -   Label only the RNA made in the last few minutes (BrU, 4sU) → pull out the labelled RNA and sequence it
+    -   Label only the RNA made in the last few minutes (BrU, 4sU) → pull out the labeled RNA and sequence it
     -   → measures the **rate of synthesis**, not the accumulated level
 
 ![Catch only new RNA. Gene A (transcription ×2) and gene B (half-life ×2), identical in RNA-seq, differ in nascent RNA.](/assets/img/w4/nascent_rna.png){fig-align="center"}
 
--   **Metabolic labelling** — SLAM-seq
+-   **Metabolic labeling** — SLAM-seq
     -   Label new RNA with 4sU → after a chemical treatment, that position reads as C instead of T
     -   → new and old RNA are told apart inside one library, without a pull-down. Measured over time, this estimates **synthesis and decay (half-life)** separately
 
-![A read with a T-to-C change = RNA made after labelling began. If the share of new RNA rises fast with labelling time, the RNA has a short half-life.](/assets/img/w4/slam_seq.png){fig-align="center"}
+![A read with a T-to-C change = RNA made after labeling began. If the share of new RNA rises fast with labeling time, the RNA has a short half-life.](/assets/img/w4/slam_seq.png){fig-align="center"}
 
 -   **Translation** — ribosome profiling (Ribo-seq)
     -   Stop ribosomes where they sit on the mRNA → digest the RNA no ribosome covers → sequence only the \~30 nt fragments that were covered (footprints)
@@ -182,7 +182,7 @@ If the distinction matters to your hypothesis, you need a different assay:
 
 Before samples leave the bench (🔗 [W1 §5.3](w1_intro.qmd#w1-s5-3)):
 
--   **Randomise across batches** — all cases in batch 1 and all controls in batch 2 → unrecoverable. Only when they are mixed can the analysis separate batch out ([§3.4②](#w4-s3-4-2), [§4.4](#w4-s4-4))
+-   **Randomize across batches** — all cases in batch 1 and all controls in batch 2 → unrecoverable. Only when they are mixed can the analysis separate batch out ([§3.4②](#w4-s3-4-2), [§4.4](#w4-s4-4))
 -   **Record RIN** (RNA quality) and everything else you might adjust for — age, sex, tissue site, time of collection
 -   **Decide n before you start** ([§4.3④](#w4-s4-3-4)), and **keep the design balanced**
 
@@ -227,7 +227,7 @@ Before samples leave the bench (🔗 [W1 §5.3](w1_intro.qmd#w1-s5-3)):
 ### ③ Count matrix {#w4-s3-1-3}
 
 -   **Library size** (a sample's total count) and **genes detected** → be suspicious of a sample with far fewer than the others
--   Check that a handful of genes do not take most of the counts (e.g. haemoglobin genes in whole blood)
+-   Check that a handful of genes do not take most of the counts (e.g. hemoglobin genes in whole blood)
 -   The shape of the samples as a whole → EDA ([§3.4](#w4-s3-4))
 
 ::: {.callout-note collapse="true" icon=false}
@@ -293,10 +293,10 @@ Before samples leave the bench (🔗 [W1 §5.3](w1_intro.qmd#w1-s5-3)):
 
 ### ④ Multi-mapping reads {#w4-s3-2-4}
 
--   Some reads map equally well to several places — paralogues, repeats, pseudogenes
+-   Some reads map equally well to several places — paralogs, repeats, pseudogenes
 -   ⚠️ How they are handled = one of the invisible decisions baked into any count matrix you download from GEO (🔗 [W1 §2.2④](w1_intro.qmd#w1-s2-2-4))
 
-![A read that fits two near-identical places (gene A and its paralogue A′) equally well. Dropping it under-counts gene families; splitting it adds uncertainty.](/assets/img/w4/multimapping.png){fig-align="center"}
+![A read that fits two near-identical places (gene A and its paralog A′) equally well. Dropping it under-counts gene families; splitting it adds uncertainty.](/assets/img/w4/multimapping.png){fig-align="center"}
 
 ::: {.callout-note collapse="true" icon=false}
 ## 🔍 Going further — discard or distribute?
@@ -408,12 +408,12 @@ dist(t(assay(vsd)))                                  # sample-to-sample distance
 
 ### ② PCA and batch effects {#w4-s3-4-2}
 
--   **PCA** — summarises the variation of thousands of genes as a few axes that best separate the samples (🔗 [W2 §3.2②](w2_genomics.qmd#w2-s3-2-2))
+-   **PCA** — summarizes the variation of thousands of genes as a few axes that best separate the samples (🔗 [W2 §3.2②](w2_genomics.qmd#w2-s3-2-2))
 -   ✅ What you hope to see — the groups separate on PC1, and replicates of a group sit together
 -   ⚠️ **Batch effect** — the samples split by processing day, library batch or sequencing run, not by biology (🔗 [§2.5](#w4-s2-5), [W1 §4.3](w1_intro.qmd#w1-s4-3))
 -   What to do — do not alter the counts; put batch **in the design formula** → the model takes out batch's share ([§4.2②](#w4-s4-2-2), [§4.4](#w4-s4-4))
 
-![(a) What you hope to see: condition drives PC1. (b) A batch effect: processing day drives PC1 and condition is pushed to PC2. Colour = condition, fill = batch.](/assets/img/w4/eda_pca.png){fig-align="center"}
+![(a) What you hope to see: condition drives PC1. (b) A batch effect: processing day drives PC1 and condition is pushed to PC2. Color = condition, fill = batch.](/assets/img/w4/eda_pca.png){fig-align="center"}
 
 ::: {.callout-warning collapse="true"}
 ## Batch-removed values are for plots only
@@ -512,7 +512,7 @@ $$
 ### ② Mean model: GLM {#w4-s4-3-2}
 
 -   The mean is a straight line on the **log scale** → effects become fold changes (β₁ = 1 means a doubling), and the predicted mean can never be negative
--   = a **generalised linear model (GLM)**: the frame of linear regression + a distribution suited to counts (negative binomial, ③) + a log scale
+-   = a **generalized linear model (GLM)**: the frame of linear regression + a distribution suited to counts (negative binomial, ③) + a log scale
 -   Each sample's size factor ([§3.3](#w4-s3-3)) enters the model as a depth correction → which is why the input is raw counts
 
 ::: {.callout-note collapse="true" icon=false}
@@ -633,7 +633,7 @@ res <- results(dds, contrast = c("condition", "case", "control"))
 
 | Situation | Example | Design formula |
 |------------------------|------------------------|------------------------|
-| **Paired samples** | Tumour vs. normal from the same patient, before vs. after treatment | `~ patient + treatment` |
+| **Paired samples** | Tumor vs. normal from the same patient, before vs. after treatment | `~ patient + treatment` |
 | **Interaction** | Does drug response differ by disease subtype? | `~ subtype + drug + subtype:drug` |
 | **Time course** | Several time points | `~ time`, tested with LRT |
 | **Random effects** | Several tissues from one person | Not possible in DESeq2 → limma-voom |
@@ -704,8 +704,8 @@ res <- results(dds, contrast = c("condition", "case", "control"))
 | Resource | Content | Caution |
 |------------------------|------------------------|------------------------|
 | **GO** | Biological process, molecular function, cellular component | Highly redundant; terms nested at wildly different specificity |
-| **KEGG** | Curated metabolic and signalling pathways | Manually curated but slow to update |
-| **Reactome** | Detailed, hierarchical reaction-level pathways | Deeper than KEGG, more complex to summarise |
+| **KEGG** | Curated metabolic and signaling pathways | Manually curated but slow to update |
+| **Reactome** | Detailed, hierarchical reaction-level pathways | Deeper than KEGG, more complex to summarize |
 | **MSigDB Hallmark** | 50 refined, non-redundant gene sets | 💡 The best starting point — designed to reduce redundancy |
 :::
 

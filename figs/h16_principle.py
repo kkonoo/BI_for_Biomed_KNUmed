@@ -39,7 +39,7 @@ for i in range(7):
     xx = x + 0.15 + rng.uniform(0, 0.55); yy = TOP - 0.88 - i * 0.13
     ax.plot([xx, xx + rng.uniform(0.7, 0.95)], [yy, yy], color=GREYF, lw=2.4, solid_capstyle="butt")
 mrna(x + 0.15, TOP - 1.8, L=0.85); mrna(x + 0.3, TOP - 1.96, L=0.7)
-ax.text(x + 0.14, TOP - CH + 0.42, "grey = rRNA", ha="left", va="center", fontsize=8, color=TEXT2)
+ax.text(x + 0.14, TOP - CH + 0.42, "gray = rRNA", ha="left", va="center", fontsize=8, color=TEXT2)
 ax.text(x + 0.14, TOP - CH + 0.2, "dark = mRNA + poly(A) tail", ha="left", va="center", fontsize=8, color=TEXT)
 
 # 2 — oligo-dT bead captures tails; rRNA washed away

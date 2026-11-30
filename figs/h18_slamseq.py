@@ -64,12 +64,12 @@ for k, col, lab in ((7.0, CRIMSON, "short half-life"), (1.2, GREYF, "long half-l
             lab, ha="left", va="center", fontsize=8.2, color=CRIMSON if k > 2 else TEXT2,
             fontweight="semibold" if k > 2 else "normal")
 ax.text(px0 - 0.08, (py0 + py1) / 2, "% new", ha="right", va="center", fontsize=8, color=TEXT2, rotation=90)
-ax.text(px1, py0 - 0.14, "hours of labelling", ha="right", va="center", fontsize=8, color=TEXT2)
+ax.text(px1, py0 - 0.14, "hours of labeling", ha="right", va="center", fontsize=8, color=TEXT2)
 
 bx0, bx1, by = 0.08, W - 0.08, 0.12
 ax.add_patch(mp.FancyBboxPatch((bx0, by), bx1 - bx0, 0.46, boxstyle="round,pad=0,rounding_size=0.08",
                                fc=CRIMSON, ec="none"))
 ax.text((bx0 + bx1) / 2, by + 0.23, "T>C marks split each gene's reads into new and old RNA → synthesis and decay, separately",
         ha="center", va="center", fontsize=10.3, fontweight="bold", color="white")
-header(ax, "Beyond RNA-seq · metabolic labelling (SLAM-seq)", "Tell new RNA from old RNA inside one library")
+header(ax, "Beyond RNA-seq · metabolic labeling (SLAM-seq)", "Tell new RNA from old RNA inside one library")
 fig.savefig(OUT + "slam_seq.png"); print("ok h18 slam-seq")

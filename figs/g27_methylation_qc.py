@@ -109,7 +109,7 @@ d1 = d.inset_axes([0.0, 0.3, w, 0.62]); style(d1)
 d1.scatter(rng.normal(0.25, 0.03, 12), rng.normal(0.9, 0.05, 12), s=12, color=DARK, lw=0)    # male
 d1.scatter(rng.normal(0.45, 0.03, 12), rng.normal(0.1, 0.05, 12), s=12, color=tint(0.45), lw=0)  # female
 d1.scatter([0.25], [0.88], s=40, facecolor="none", edgecolor=CRIMSON, lw=1.6)
-d1.text(0.27, 0.7, "labelled F\nbut looks M", ha="left", va="top", fontsize=7.8, color=CRIMSON, linespacing=1.2)
+d1.text(0.27, 0.7, "labeled F\nbut looks M", ha="left", va="top", fontsize=7.8, color=CRIMSON, linespacing=1.2)
 d1.set_xlim(0.15, 0.55); d1.set_ylim(-0.1, 1.15); d1.set_xticks([]); d1.set_yticks([])
 d1.set_xlabel("chrX mean β", color=TEXT2, fontsize=8.5); d1.set_ylabel("chrY signal", color=TEXT2, fontsize=8.5)
 d1.set_title("sex check", fontsize=9.5, color=TEXT, fontweight="semibold", loc="left", pad=4)

@@ -42,6 +42,6 @@ ax.text(1.55 + TW / 2 + 0.3, BASE + TH * 0.4 - 0.32, "← RNA-seq\n    reads thi
 ax.text(W / 2 + 1.6, 0.42, "A and B end at the same level → RNA-seq cannot tell them apart", ha="center",
         va="center", fontsize=9.6, color=CRIMSON, fontweight="semibold")
 ax.text(0.1, 0.06, "level = synthesis ÷ decay.  To measure the two separately: nascent RNA (GRO-seq, TT-seq) "
-        "or metabolic labelling (SLAM-seq)", ha="left", va="center", fontsize=8.8, color=TEXT2)
+        "or metabolic labeling (SLAM-seq)", ha="left", va="center", fontsize=8.8, color=TEXT2)
 header(ax, "Bulk RNA-seq · what it measures", "A count is a water level, not a flow", dy=0, x1=1)
 fig.savefig(OUT + "steady_state.png"); print("ok h8 steady state")

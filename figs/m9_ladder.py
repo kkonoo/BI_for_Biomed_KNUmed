@@ -64,7 +64,7 @@ for sp in ("left", "top", "right"): s.spines[sp].set_visible(False)
 s.spines["bottom"].set_color(LINE); s.tick_params(colors=TEXT2, labelsize=8.3)
 s.text(100, 134, "gaps between y ions = one amino acid each →\nread right to left: …V N E V T E…", ha="left",
        va="top", fontsize=8.8, color=TEXT, linespacing=1.25)
-s.text(1100, 100, "red = y ions (C-terminal pieces)\ngrey = b ions (N-terminal pieces)\nintensities illustrative",
+s.text(1100, 100, "red = y ions (C-terminal pieces)\ngray = b ions (N-terminal pieces)\nintensities illustrative",
        ha="right", va="top", fontsize=8.4, color=TEXT2, linespacing=1.3)
 header(t, "Proteomics · MS2 spectrum", "The sequence is in the gaps between fragment peaks", dy=8, x1=1)
 fig.savefig(OUT + "ms2_ladder.png")

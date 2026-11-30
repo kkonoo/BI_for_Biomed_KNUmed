@@ -34,7 +34,7 @@ a.set_xlabel(f"PCoA 1 ({expl[0]:.0%})", color=TEXT2, fontsize=9); a.set_ylabel(f
 a.text(0.03, 0.97, f"PERMANOVA\np = 0.001\nR² = {R2_all:.3f}", transform=a.transAxes, ha="left", va="top",
        fontsize=9.5, color=CRIMSON, fontweight="semibold", linespacing=1.2)
 a.set_title("(a) 800 people", loc="left", fontsize=12.3, fontweight="semibold", color=TEXT, pad=22)
-a.text(0, 1.03, "grey = controls, red = cases (simulated)", transform=a.transAxes, fontsize=9, color=TEXT2)
+a.text(0, 1.03, "gray = controls, red = cases (simulated)", transform=a.transAxes, fontsize=9, color=TEXT2)
 
 N = 2 * np.array(sizes)
 b1 = fig.add_subplot(gs[0, 1]); b2 = fig.add_subplot(gs[1, 1], sharex=b1)

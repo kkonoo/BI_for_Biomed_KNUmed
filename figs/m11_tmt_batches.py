@@ -31,9 +31,9 @@ def grid(ax, batches, title, sub):
     ax.text(0, 1.03, sub, transform=ax.transAxes, fontsize=9, color=TEXT2)
 
 a = fig.add_subplot(gs[0]); grid(a, conf, "(a) Confounded", "patients in sets 1–3, controls in 3–5")
-b = fig.add_subplot(gs[1]); grid(b, bal, "(b) Randomised + reference", "each set: a mix of both, plus one shared channel")
+b = fig.add_subplot(gs[1]); grid(b, bal, "(b) Randomized + reference", "each set: a mix of both, plus one shared channel")
 b.text(0.5, -0.45, "dark = the same reference sample in every set", ha="left", va="center", fontsize=8.3, color=TEXT2)
-a.text(0, -0.45, "red = patient   grey = control", ha="left", va="center", fontsize=8.3, color=TEXT2)
+a.text(0, -0.45, "red = patient   gray = control", ha="left", va="center", fontsize=8.3, color=TEXT2)
 
 # (c) simulation: 2,000 proteins, batch effects sd 0.5, sample sd 0.3, no group difference
 NP = 2000

@@ -29,7 +29,7 @@ ax.set_xticks(ticks); ax.set_xticklabels([str(i+1) for i in range(22)],fontsize=
 ax.set_xlim(-2000,pos0); ax.set_ylim(0,34)
 ax.set_xlabel("Chromosome"); ax.set_ylabel(r"$-\log_{10}(p)$")
 ax.set_title("Manhattan plot — one point per variant, one column per chromosome",loc="left")
-ax.annotate("a locus, not a variant:\nneighbouring SNPs are\ncorrelated by LD",
+ax.annotate("a locus, not a variant:\nneighboring SNPs are\ncorrelated by LD",
             xy=(ticks[5],27),xytext=(ticks[8]+9000,29.5),fontsize=9.2,color="#444",
             arrowprops=dict(arrowstyle="-|>",color="#888",lw=1.2,connectionstyle="arc3,rad=-0.2"))
 fig.savefig(OUT+"manhattan.png"); print("ok f5")

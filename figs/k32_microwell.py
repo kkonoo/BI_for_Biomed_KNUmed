@@ -12,7 +12,7 @@ YB = 1.3                                         # plate top
 
 
 def plate(x0):
-    """Cross-section of a microwell plate: a grey slab with N open wells; returns the well centres."""
+    """Cross-section of a microwell plate: a gray slab with N open wells; returns the well centers."""
     xs = [x0 + 0.12 + WW / 2 + i * STEP for i in range(N)]
     x1 = xs[-1] + WW / 2 + 0.12
     ax.add_patch(mp.Rectangle((x0, YB - WD - 0.18), x1 - x0, WD + 0.18, fc=PLATE, ec="none", zorder=1))

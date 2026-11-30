@@ -30,7 +30,7 @@ for ax, (P, flip, title, sub, tc) in zip(axes, cases):
     for sp in ax.spines.values(): sp.set_visible(True); sp.set_color("#E3E6EB")
     ax.set_title(title, loc="left", fontsize=11.8, fontweight="semibold", color=tc, pad=22)
     ax.text(0, 1.03, sub, transform=ax.transAxes, fontsize=8.9, color=TEXT2)
-fig.text(0.125, -0.02, "colour = pseudotime (early grey → late red).  Pseudotime is an order, not time: it measures neither rate "
+fig.text(0.125, -0.02, "color = pseudotime (early gray → late red).  Pseudotime is an order, not time: it measures neither rate "
          "nor duration.  Test with a time course or lineage tracing.", fontsize=8.8, color=TEXT2)
 header(axes[0], "Single-cell RNA-seq · trajectories", "A trajectory algorithm returns a trajectory, whether or not one exists",
        dy=40, x1=3.17)

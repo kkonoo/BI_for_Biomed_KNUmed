@@ -37,7 +37,7 @@ for k, (nm, mix, sub) in enumerate(rows):
         a.text(xm, y + 0.38, "mix", ha="center", va="bottom", fontsize=8.5, color=CRIMSON, fontweight="semibold")
         a.text(x1 + 0.12, y, "shared\nfrom here", ha="left", va="center", fontsize=8.3, color=CRIMSON,
                linespacing=1.15)
-a.text(2.2, 0.05, "two samples (pink, grey) · thick red = both go through the same steps together", ha="left",
+a.text(2.2, 0.05, "two samples (pink, gray) · thick red = both go through the same steps together", ha="left",
        va="center", fontsize=8.5, color=TEXT2)
 a.set_title("(a) When are the samples combined?", loc="left", fontsize=12.3, fontweight="semibold", color=TEXT, pad=8)
 

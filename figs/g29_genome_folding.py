@@ -16,7 +16,7 @@ levels = [
     ("DNA", "2 nm", "double helix"),
     ("Nucleosome", "11 nm · ~200 bp", "DNA wound on histones"),
     ("Loop", "10s–100s kb", "held by CTCF + cohesin"),
-    ("TAD", "0.1–1 Mb", "a neighbourhood of loops"),
+    ("TAD", "0.1–1 Mb", "a neighborhood of loops"),
     ("A/B compartment", "several Mb", "active with active"),
     ("Chromosome\nterritory", "a whole chromosome", "its own zone in the nucleus"),
 ]

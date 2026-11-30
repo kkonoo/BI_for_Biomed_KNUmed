@@ -65,7 +65,7 @@ fx.axhline(1,color=LINE,lw=0.9,ls=(0,(3,2)))
 fx.annotate("footprint",(0,0.55),(42,0.55),ha="left",va="center",fontsize=9.5,color=CRIMSON,
             fontweight="semibold",arrowprops=dict(arrowstyle="-|>",color=CRIMSON,lw=1,mutation_scale=9))
 fx.set_xlim(-100,100); fx.set_ylim(0.3,2.05)
-fx.set_xlabel("distance from motif centre (bp)",color=TEXT2,fontsize=9.5)
+fx.set_xlabel("distance from motif center (bp)",color=TEXT2,fontsize=9.5)
 fx.set_ylabel("Tn5 insertions\n(relative)",color=TEXT2,fontsize=9.5)
 fx.tick_params(colors=TEXT2,labelsize=9); fx.set_yticks([0.5,1,1.5,2])
 for s in ("left","bottom"): fx.spines[s].set_color(LINE)

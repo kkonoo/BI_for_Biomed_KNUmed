@@ -24,7 +24,7 @@ box(5.25, 1.85, 4.45, 1.75, ec=CRIMSON)
 ax.text(5.45, 3.38, "What the figure says", ha="left", va="center", fontsize=11, fontweight="semibold", color=CRIMSON)
 cell(6.15, 2.5, "macrophage", "TNF", DARK); cell(8.85, 2.5, "T cell", "TNFRSF1A", GREYF)
 ax.annotate("", (8.4, 2.5), (6.6, 2.5), arrowprops=dict(arrowstyle="-|>", color=CRIMSON, lw=2.6, mutation_scale=16))
-ax.text(7.5, 2.68, "TNF signalling", ha="center", va="bottom", fontsize=8.8, color=CRIMSON, fontweight="semibold")
+ax.text(7.5, 2.68, "TNF signaling", ha="center", va="bottom", fontsize=8.8, color=CRIMSON, fontweight="semibold")
 ax.text(7.5, 2.3, "p < 0.001", ha="center", va="top", fontsize=8.8, color=CRIMSON, fontweight="semibold")
 # three gaps
 gaps = [("① Never adjacent?", "dissociation threw away\nall spatial information", "→ spatial data (§7.1)"),

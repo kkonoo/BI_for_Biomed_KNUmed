@@ -75,7 +75,7 @@ execute:
 
 ![신생 RNA만 잡아 읽기. RNA-seq에서 같아 보이던 유전자 A(전사 ×2)와 B(반감기 ×2)가 신생 RNA에서는 구분됨](/assets/img/w4/nascent_rna.png){fig-align="center"}
 
--   **대사 표지(metabolic labelling)** — SLAM-seq
+-   **대사 표지(metabolic labeling)** — SLAM-seq
     -   4sU로 새 RNA를 표지 → 화학 처리하면 read에서 그 자리의 T가 C로 읽힘
     -   → 끌어내지 않고 한 library 안에서 새 RNA와 옛 RNA 구분. 시간에 따라 재면 **합성과 분해(반감기)**를 따로 추정
 
@@ -293,10 +293,10 @@ execute:
 
 ### ④ Multi-mapping read {#w4-s3-2-4}
 
--   Paralogue, 반복서열, pseudogene처럼 여러 위치에 똑같이 잘 정렬되는 read 존재
+-   Paralog, 반복서열, pseudogene처럼 여러 위치에 똑같이 잘 정렬되는 read 존재
 -   ⚠️ 이를 어떻게 처리했는지 = GEO에서 내려받는 모든 count matrix 안에 숨어 있는 보이지 않는 결정 중 하나 (🔗 [W1 §2.2④](w1_intro.qmd#w1-s2-2-4))
 
-![서열이 거의 같은 두 곳(유전자 A와 paralogue A′)에 똑같이 잘 맞는 read. 버리면 gene family를 적게 세고, 나누면 불확실성이 생김](/assets/img/w4/multimapping.png){fig-align="center"}
+![서열이 거의 같은 두 곳(유전자 A와 paralog A′)에 똑같이 잘 맞는 read. 버리면 gene family를 적게 세고, 나누면 불확실성이 생김](/assets/img/w4/multimapping.png){fig-align="center"}
 
 ::: {.callout-note collapse="true" icon=false}
 ## 🔍 더 알아보기 — 버릴까, 나눌까

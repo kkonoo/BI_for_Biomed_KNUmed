@@ -31,7 +31,7 @@ def knn(P, k=15):
     return idx[:, 1:]
 
 def snn_edges(idx):
-    """Edges of the kNN graph weighted by the Jaccard overlap of the two neighbour sets (SNN)."""
+    """Edges of the kNN graph weighted by the Jaccard overlap of the two neighbor sets (SNN)."""
     sets = [set(r) for r in idx]; E = {}
     for i, r in enumerate(idx):
         for j in r:

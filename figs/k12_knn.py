@@ -31,22 +31,22 @@ a.scatter(*X[q], s=34, color=CRIMSON, lw=0, zorder=4)
 a.text(0.03, 0.03, "distance = Euclidean on the top PCs\n(Seurat default k = 20)", transform=a.transAxes, fontsize=8.2,
        color=TEXT2, linespacing=1.2)
 # ② kNN graph
-b = axes[1]; base(b, "② Link every cell to its k", "cells = nodes, neighbours = edges")
+b = axes[1]; base(b, "② Link every cell to its k", "cells = nodes, neighbors = edges")
 for (i, j) in E: b.plot(*zip(X[i], X[j]), color=GREYF, lw=0.8, zorder=1)
 b.scatter(X[:, 0], X[:, 1], s=16, color=DARK, lw=0, zorder=2)
 b.text(0.03, 0.03, "dense regions = candidate populations;\nshape is kept (elongated, branched)", transform=b.transAxes,
        fontsize=8.2, color=TEXT2, linespacing=1.2)
 # ③ SNN weights
-c = axes[2]; base(c, "③ Weight by shared neighbours", "SNN: strong if they share most neighbours")
+c = axes[2]; base(c, "③ Weight by shared neighbors", "SNN: strong if they share most neighbors")
 for (i, j), w in E.items():
     weak = w <= 0.2
     c.plot(*zip(X[i], X[j]), color=CRIMSON if weak else DARK, lw=0.6 if weak else 0.4 + 2.6 * w,
            ls=(0, (2, 1.5)) if weak else "-", zorder=1)
 c.scatter(X[:, 0], X[:, 1], s=16, color=DARK, lw=0, zorder=2)
-c.text(0.03, 0.03, "links between dense regions share few\nneighbours → weak (red, dashed)", transform=c.transAxes,
+c.text(0.03, 0.03, "links between dense regions share few\nneighbors → weak (red, dashed)", transform=c.transAxes,
        fontsize=8.2, color=CRIMSON, linespacing=1.2)
 fig.text(0.5, -0.04, "k sets the scale: small k → fine structure, more fragments; large k → smoother graph, small groups absorbed",
          ha="center", fontsize=8.9, color=TEXT2)
-header(axes[0], "Single-cell RNA-seq · neighbour graph", "Clustering and UMAP both start from this graph, not from the genes",
+header(axes[0], "Single-cell RNA-seq · neighbor graph", "Clustering and UMAP both start from this graph, not from the genes",
        dy=40, x1=3.17)
 fig.savefig(OUT + "knn_graph.png"); print("ok k12 knn")

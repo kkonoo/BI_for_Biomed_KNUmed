@@ -25,12 +25,12 @@ a.set_yticks([0, 50, 100]); a.set_yticklabels(["0", "50%", "100%"])
 a.spines["left"].set_bounds(0, 100)
 a.set_xticks([1e1, 1e3, 1e5, 1e7, 1e9, 1e11])
 a.set_xlabel("bacterial cells in the sample", color=TEXT2, fontsize=9)
-bands = [("blood, placenta,\ntumour tissue", 10 ** 0.5, 1e3, CRIMSON), ("skin swab,\nlung lavage", 1e3, 1e6, tint(0.5)),
+bands = [("blood, placenta,\ntumor tissue", 10 ** 0.5, 1e3, CRIMSON), ("skin swab,\nlung lavage", 1e3, 1e6, tint(0.5)),
          ("saliva,\nvaginal swab", 1e7, 1e9, GREYF), ("stool", 10 ** 9.5, 1e11, DARK)]
 for k, (nm, lo, hi, c) in enumerate(bands):
     y = -12 if k % 2 == 0 else -24
     a.plot([lo, hi], [y, y], color=c, lw=5, solid_capstyle="butt")
-lab =[("blood, placenta, tumour", -7.5), ("skin swab, lung lavage", -19.5), ("saliva, vaginal swab", -7.5),
+lab =[("blood, placenta, tumor", -7.5), ("skin swab, lung lavage", -19.5), ("saliva, vaginal swab", -7.5),
        ("stool", -19.5)]
 for (nm, lo, hi, c), (txt, ty) in zip(bands, lab):
     a.text(np.sqrt(lo * hi), ty, txt, ha="center", va="bottom", fontsize=7.8, color=TEXT)

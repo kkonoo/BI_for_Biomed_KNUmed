@@ -70,7 +70,7 @@ c.set_ylabel(f"PCoA 2 ({expl[1]:.0%})", color=TEXT2, fontsize=9)
 ptxt = "p = 0.001" if p <= 0.001 else f"p = {p:.3f}"
 c.text(0.98, 0.03, f"PERMANOVA\n{ptxt}, R² = {R2:.2f}", transform=c.transAxes, ha="right", va="bottom", fontsize=8.6,
        color=CRIMSON, fontweight="semibold", linespacing=1.2, bbox=dict(fc="white", ec="none", pad=1.5))
-style(c, "(c) Beta", "Bray–Curtis; grey = 60 controls, red = 60 cases")
+style(c, "(c) Beta", "Bray–Curtis; gray = 60 controls, red = 60 cases")
 header(a, "Metagenomics · diversity", "Every diversity number depends on a choice — say which one you made",
        dy=40, x1=3.5)
 fig.savefig(OUT + "diversity.png")

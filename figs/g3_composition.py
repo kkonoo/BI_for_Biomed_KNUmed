@@ -23,7 +23,7 @@ ax.text(1.33,1-0.63/2,"63%",ha="left",va="center",fontsize=9.5,color=CRIMSON,fon
 ax.text(-0.33,1-0.53/2,"53%",ha="right",va="center",fontsize=9.5,color=CRIMSON,fontweight="semibold")
 ax.set_xticks([0,1]); ax.set_xticklabels(["Controls","Cases"])
 ax.set_ylabel("cell-type proportion",color=TEXT2); ax.set_ylim(0,1); ax.set_xlim(-0.6,1.6)
-ax.text(0.5,-0.2,"colours as in ②",transform=ax.transAxes,ha="center",fontsize=8.5,color=TEXT2)
+ax.text(0.5,-0.2,"colors as in ②",transform=ax.transAxes,ha="center",fontsize=8.5,color=TEXT2)
 ax.set_title("① Cases have more neutrophils",loc="left",fontsize=12,fontweight="semibold",color=TEXT,pad=8)
 
 # ② methylation of one CpG by cell type

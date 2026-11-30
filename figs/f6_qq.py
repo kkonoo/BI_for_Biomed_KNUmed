@@ -27,7 +27,7 @@ qq(axes[0],p_good,"Well-controlled study",BLUE,
 
 z=rng.normal(0,1.19,N); p_bad=2*norm.sf(np.abs(z))
 qq(axes[1],p_bad,"⚠️  Inflated — something is wrong",RED,
-   "the entire distribution lifts off the\ndiagonal: unmodelled population\nstructure, cryptic relatedness,\nor batch effects")
+   "the entire distribution lifts off the\ndiagonal: unmodeled population\nstructure, cryptic relatedness,\nor batch effects")
 
 fig.suptitle("QQ plots: the first figure to look at in any GWAS",x=0.09,ha="left",
              fontsize=13,fontweight="bold",y=1.02)

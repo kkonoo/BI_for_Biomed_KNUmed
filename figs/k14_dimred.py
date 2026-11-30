@@ -12,8 +12,8 @@ cols = np.array([shade(LINCOL[l], sub.get(n, 0.001)) if n in sub else LINCOL[l] 
 panels = [("PCA", "a linear shadow (PC1, PC2)", P[:, :2],
            ["✓ axes and distances are honest", "✕ sub-types overlap: 2 PCs cannot", "   hold 50 dimensions",
             "→ the input to every later step"]),
-          ("t-SNE", "matches neighbour probabilities", T,
-           ["✓ local neighbours kept", "✕ where each island lands is", "   arbitrary; slow", ""]),
+          ("t-SNE", "matches neighbor probabilities", T,
+           ["✓ local neighbors kept", "✕ where each island lands is", "   arbitrary; slow", ""]),
           ("UMAP", "lays out the kNN graph", U,
            ["✓ tight islands, clear gaps;", "   the path stays a strand; fast", "✕ still a picture, not a", "   measurement"])]
 for ax, (nm, s, E, notes) in zip(axes, panels):

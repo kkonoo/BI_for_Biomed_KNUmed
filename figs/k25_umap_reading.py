@@ -34,7 +34,7 @@ for l, nm in enumerate(["T / NK", "B / plasma", "DC", "mono → mac", "stromal"]
 bm = np.median(U[lin2 == 9], 0)
 a.annotate("✕ a bridge made of\n   40 doublets", bm, xytext=(0.57, 0.6), textcoords="axes fraction", linespacing=1.15, fontsize=8.5,
            color=CRIMSON, fontweight="semibold", arrowprops=dict(arrowstyle="-", color=CRIMSON, lw=0.7))
-a.annotate("✓ one cell (●) and its 15 nearest\n   neighbours in PC space (○)\n   land close together",
+a.annotate("✓ one cell (●) and its 15 nearest\n   neighbors in PC space (○)\n   land close together",
            U[q], xytext=(0.55, 0.22), textcoords="axes fraction", fontsize=8.5, color=TEXT, linespacing=1.15,
            arrowprops=dict(arrowstyle="-", color=TEXT2, lw=0.7))
 a.set_xticks([]); a.set_yticks([])
@@ -55,14 +55,14 @@ def pair(ax, title, sub, labels, v_pc, v_um, note):
     ax.text(0, 1.04, sub, transform=ax.transAxes, fontsize=8.5, color=TEXT2)
     ax.text(0, -0.2, note, transform=ax.transAxes, fontsize=8.2, color=TEXT2, va="top")
 b = fig.add_subplot(gs[0, 1])
-pair(b, "✕ Distances between islands", "grey = in PC space, red = on the UMAP",
+pair(b, "✕ Distances between islands", "gray = in PC space, red = on the UMAP",
      ["T / NK ↔ stromal", "B / plasma ↔ stromal"], [dpc(0, 4), dpc(1, 4)], [dum(0, 4), dum(1, 4)],
-     "distance between centres, each scaled to the larger:\nthe order flips between PC space and the UMAP")
+     "distance between centers, each scaled to the larger:\nthe order flips between PC space and the UMAP")
 c = fig.add_subplot(gs[1, 1])
-pair(c, "✕ Island sizes", "mean distance of cells to their island centre",
+pair(c, "✕ Island sizes", "mean distance of cells to their island center",
      ["T / NK", "DC"], [spc(0), spc(2)], [sum_(0), sum_(2)],
      f"DC: {spc(2) / spc(0):.1f}× the spread of T / NK in PC space, {sum_(2) / sum_(0):.2f}× on the UMAP")
-header(a, "Single-cell RNA-seq · reading a UMAP", "Trust the neighbourhoods; do not measure the map", dy=40, x1=1.85)
+header(a, "Single-cell RNA-seq · reading a UMAP", "Trust the neighborhoods; do not measure the map", dy=40, x1=1.85)
 fig.savefig(OUT + "umap_reading.png")
 print("ok k25", round(keep, 2), round(dpc(0, 4), 1), round(dpc(1, 4), 1), round(dum(0, 4), 1), round(dum(1, 4), 1),
       round(spc(2) / spc(0), 2), round(sum_(2) / sum_(0), 2))

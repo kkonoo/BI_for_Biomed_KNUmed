@@ -22,7 +22,7 @@ a, b, c, d = axes
 for (i, j) in E:
     for ax in (a, b): ax.plot(*zip(lay[i], lay[j]), color="#D5D9DF", lw=0.3, zorder=1)
 a.scatter(lay[:, 0], lay[:, 1], s=5, color="#5E6670", lw=0, zorder=2)
-deco(a, "① Neighbour graph", "who is near whom in PC space")
+deco(a, "① Neighbor graph", "who is near whom in PC space")
 b.scatter(lay[:, 0], lay[:, 1], s=5, c=cc, lw=0, zorder=2)
 deco(b, "② Clustering", "cut the graph into communities", hl=True)
 c.scatter(U[:, 0], U[:, 1], s=5, c=cc, lw=0)

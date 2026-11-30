@@ -52,7 +52,7 @@ ax.text(x0+0.35,4.5,"j",ha="right",va="center",fontsize=11,color=CJ,fontweight="
 
 # ③ biotin fill-in
 ax.text(2*CW-0.1,4.8,"›",ha="center",va="center",fontsize=24,color=LINE)
-head(0,2,3,"Mark the ends","fill in the cut ends with|biotin-labelled nucleotides")
+head(0,2,3,"Mark the ends","fill in the cut ends with|biotin-labeled nucleotides")
 x0=2*CW; prot(x0+1.9,4.75,0.4,0.62)
 seg(x0+1.15,x0+1.85,5.0,CI); seg(x0+1.15,x0+1.85,4.5,CJ)
 seg(x0+1.98,x0+2.6,5.0,CI); seg(x0+1.98,x0+2.6,4.5,CJ)

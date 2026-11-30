@@ -158,7 +158,7 @@ By the end of this chapter you should be able to:
 
 -   Early studies → a distinctive gut microbiome signature in type 2 diabetes
 -   Much of that signature turned out to be an effect of **metformin**, not of diabetes
--   Treatment-naive patients analysed separately → the picture changed substantially
+-   Treatment-naive patients analyzed separately → the picture changed substantially
 
 ![Simulated: a taxon that responds only to metformin looks like a diabetes signature](/assets/img/w7/metformin.png){fig-align="center"}
 
@@ -190,7 +190,7 @@ Age · sex · BMI · bowel movement frequency and stool consistency (Bristol sca
 -   **Stool** → negligible
 -   **Blood, tissue biopsy, placenta** (low biomass) → the sample may contain **fewer bacterial cells than the kit does** → **most of what you sequence came out of the kit**
 
-⚠️ Several high-profile low-biomass findings — including a healthy placental microbiome and some tumour-microbiome results — were later attributed largely to contamination
+⚠️ Several high-profile low-biomass findings — including a healthy placental microbiome and some tumor-microbiome results — were later attributed largely to contamination
 
 ::: {.callout-important collapse="true"}
 ## What a credible low-biomass study does
@@ -263,7 +263,7 @@ Each step has its own check:
 -   Each ASV or read is compared with a reference database to get a name → 16S: a classifier against SILVA or GTDB; shotgun: marker genes (MetaPhlAn) or k-mers (Kraken2)
 -   ⚠️ A read can only be named if something like it is already in the database → results depend on **which database, and which version**
 -   🗺️ **Reference bias** once more (🔗 [W1 §2.3③](w1_intro.qmd#w1-s2-3-3)) — a large fraction of reads in a typical gut metagenome cannot be confidently assigned → **microbial dark matter**
--   Non-Western populations are under-represented in reference collections → their microbiomes are characterised worse
+-   Non-Western populations are under-represented in reference collections → their microbiomes are characterized worse
 -   ⚠️ Taxonomies are actively being revised → **the same organism can carry different names in two papers**
 -   → Comparing across studies: check which database, and which version. Genus names have moved
 
@@ -277,7 +277,7 @@ Each step has its own check:
 | **SILVA**, **Greengenes2** | 16S taxonomy assignment |
 | **GTDB** | Genome-based taxonomy; increasingly the standard, and its names differ from older schemes |
 | **Kraken2 / Bracken** databases | Shotgun read classification — results depend heavily on which database was built |
-| **UHGG**, gene catalogues | Reference genomes and genes from uncultured gut organisms |
+| **UHGG**, gene catalogs | Reference genomes and genes from uncultured gut organisms |
 :::
 
 ## 4) Contaminant removal {#w7-s3-4}
@@ -318,7 +318,7 @@ Rarefaction (subsample all to equal depth)
 
 # 4. Statistical Analysis 📊 {#w7-s4}
 
-> 🔑 **Core idea** — diversity summarises whole communities (within a sample: alpha; between samples: beta), differential abundance tests single taxa. Underneath both: sequencing measures **proportions**, not amounts
+> 🔑 **Core idea** — diversity summarizes whole communities (within a sample: alpha; between samples: beta), differential abundance tests single taxa. Underneath both: sequencing measures **proportions**, not amounts
 
 ![Three of the standard microbiome figures, and what each is actually telling you (simulated)](/assets/img/w7/diversity.png){fig-align="center"}
 
@@ -339,7 +339,7 @@ Rarefaction (subsample all to equal depth)
 ## 2) Beta diversity and PERMANOVA {#w7-s4-2}
 
 -   How different **samples** are from each other — a dissimilarity for every pair; **Bray–Curtis** (abundance-weighted) is the default
--   Visualised by **PCoA** (a map of those distances), tested with **PERMANOVA**
+-   Visualized by **PCoA** (a map of those distances), tested with **PERMANOVA**
 -   ⚠️ Report **R²** (how much of the variation the grouping explains), not only p
 
 ::: {.callout-note collapse="true" icon=false}
@@ -390,7 +390,7 @@ Compositional problems arise because you only measured **proportions**
 ## 4) CLR transformation {#w7-s4-4}
 
 -   Without absolute measurements → work with **ratios** between taxa rather than proportions
--   **CLR (centred log-ratio)** — divide each taxon by the geometric mean of all taxa in that sample, take the log
+-   **CLR (centered log-ratio)** — divide each taxon by the geometric mean of all taxa in that sample, take the log
 -   ✅ Ratios within a sample are unaffected by the total → CLR does not depend on the fixed sum
 -   ⚠️ But each taxon is now compared with the sample's average taxon → a big bloom still shifts every other value a little (right panel of the figure in [§4.3](#w7-s4-3))
 
@@ -430,7 +430,7 @@ A large benchmark across dozens of real datasets found:
 ::: {.callout-note collapse="true" icon=false}
 ## 🔍 Going further — why the methods differ
 
-Normalization, whether compositionality is modelled, zero handling, and how conservative they are:
+Normalization, whether compositionality is modeled, zero handling, and how conservative they are:
 
 | Method | Approach |
 |------------------------------------|------------------------------------|
@@ -452,7 +452,7 @@ Normalization, whether compositionality is modelled, zero handling, and how cons
 
 ## 1) Functional profiling {#w7-s5-1}
 
--   Shotgun reads are matched to genes → genes are summed into pathways (HUMAnN) → a **pathway × sample** table, analysed like the taxa table
+-   Shotgun reads are matched to genes → genes are summed into pathways (HUMAnN) → a **pathway × sample** table, analyzed like the taxa table
 -   💡 **Functional redundancy** — distantly related organisms often carry the same functions → two people with few taxa in common can have nearly the same pathway profile
 -   → For mechanism, *what the community can do* may matter more than *who is there*
 -   ⚠️ A gene being present ≠ the gene being used → expression needs metatranscriptomics, products need metabolomics ([§6](#w7-s6))
@@ -494,8 +494,8 @@ Normalization, whether compositionality is modelled, zero handling, and how cons
 ::: {.callout-note collapse="true" icon=false}
 ## 🔍 Going further — how disease changes the gut
 
--   Inflammation → altered oxygen tension → favours facultative anaerobes such as Enterobacteriaceae
--   Diarrhoea → shortened transit time
+-   Inflammation → altered oxygen tension → favors facultative anaerobes such as Enterobacteriaceae
+-   Diarrhea → shortened transit time
 -   Reduced appetite → changed substrate availability
 :::
 
@@ -504,7 +504,7 @@ Normalization, whether compositionality is modelled, zero handling, and how cons
 What would actually establish it:
 
 -   **Longitudinal sampling** — does the microbiome change *before* disease onset?
--   **Gnotobiotic transfer** — colonise a germ-free mouse with patient microbiota: does the phenotype transfer?
+-   **Gnotobiotic transfer** — colonize a germ-free mouse with patient microbiota: does the phenotype transfer?
 -   **Intervention** — FMT, defined consortia, targeted antibiotics. ✅ FMT for recurrent *C. difficile* — the clear success
 
 ::: {.callout-note collapse="true" icon=false}
@@ -551,7 +551,7 @@ For most microbiome–disease associations in the current literature, **the dire
 
 > 🔑 **Core idea** — whatever the assay, ask the same questions. This checklist pulls the whole course together
 
-The course closes here, because everything in this chapter generalises
+The course closes here, because everything in this chapter generalizes
 
 ::: {.callout-note}
 ## The checklist
@@ -560,7 +560,7 @@ The course closes here, because everything in this chapter generalises
 
 -   What exactly is being compared, and what is the **unit of replication**? ([W1 §5.3](w1_intro.qmd#w1-s5-3), [W5 §5.2](w5_singlecell.qmd#w5-s5-2))
 -   How many biological replicates? Is that plausibly enough? ([W4 §4.3④](w4_transcriptomics.qmd#w4-s4-3-4))
--   Are **batch and condition confounded**? Was randomisation described? ([W1 §4.3](w1_intro.qmd#w1-s4-3))
+-   Are **batch and condition confounded**? Was randomization described? ([W1 §4.3](w1_intro.qmd#w1-s4-3))
 -   What covariates were collected — and which obvious ones were **not**? ([W3 §5.3](w3_epigenomics.qmd#w3-s5-3), [W7 §2.5](#w7-s2-5))
 
 **Measurement**
@@ -630,7 +630,7 @@ Work through that list on a paper in your own field → this course has done its
 | CLR | Log of each taxon divided by the sample geometric mean |
 | Differential abundance | Testing which taxa differ between groups |
 | Functional redundancy | Different taxa carrying the same functions |
-| FMT | Faecal microbiota transplantation |
+| FMT | Fecal microbiota transplantation |
 
 ::: {.callout-note collapse="true" icon=false}
 ## 🔍 Going further — advanced terms
@@ -642,7 +642,7 @@ Work through that list on a paper in your own field → this course has done its
 | Functional profiling | Cataloguing genes and pathways, not just taxa |
 | MAG | Genome assembled from metagenomic reads |
 | Bray–Curtis / UniFrac | Abundance-based / phylogeny-aware distances |
-| Gnotobiotic | Germ-free animals colonised with a defined community |
+| Gnotobiotic | Germ-free animals colonized with a defined community |
 :::
 
 ------------------------------------------------------------------------

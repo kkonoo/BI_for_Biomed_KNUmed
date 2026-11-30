@@ -67,7 +67,7 @@ b.set_xlim(0, 90000); b.set_xticks([0, 20000, 40000, 60000]); b.set_xticklabels(
 b.set_xlabel("reads in the library", color=TEXT2, fontsize=9)
 tidy(b); b.tick_params(axis="y", length=0)
 b.set_title("(b) What rarefying costs", loc="left", fontsize=12.3, fontweight="semibold", color=TEXT, pad=22)
-b.text(0, 1.03, "red = reads kept (8,000 each), grey = discarded", transform=b.transAxes, fontsize=9,
+b.text(0, 1.03, "red = reads kept (8,000 each), gray = discarded", transform=b.transAxes, fontsize=9,
        color=TEXT2)
 header(a, "Metagenomics · sequencing depth", "Richness grows with depth — rarefying evens it out by throwing reads away",
        dy=40, x1=2.1)

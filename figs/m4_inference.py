@@ -27,8 +27,8 @@ for pr, x in prot.items():
 for p, x in pep.items():
     shared = len(owners[p]) > 1
     pill(x, YQ, p, "white", CRIMSON if shared else LINE, CRIMSON if shared else TEXT)
-ax.text(0.1, 0.45, "grey = unique to one protein", ha="left", va="center", fontsize=8.8, color=TEXT2)
-ax.text(0.1, 0.18, "red dashed = shared (paralogues, isoforms)", ha="left", va="center", fontsize=8.8, color=CRIMSON)
+ax.text(0.1, 0.45, "gray = unique to one protein", ha="left", va="center", fontsize=8.8, color=TEXT2)
+ax.text(0.1, 0.18, "red dashed = shared (paralogs, isoforms)", ha="left", va="center", fontsize=8.8, color=CRIMSON)
 ax.text(0.1, H - 1.25, "(a) Peptides map to proteins many-to-many", ha="left", va="center", fontsize=12.3,
         fontweight="semibold", color=TEXT)
 

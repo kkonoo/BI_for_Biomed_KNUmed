@@ -56,7 +56,7 @@ for sp in ("left", "bottom"): b.spines[sp].set_color(LINE)
 b.tick_params(colors=TEXT2, labelsize=8.3); b.tick_params(axis="x", length=0); b.minorticks_off()
 b.set_ylabel("share of reads (median)", color=TEXT2, fontsize=9)
 b.set_title("(b) Samples vs blanks", loc="left", fontsize=12.3, fontweight="semibold", color=TEXT, pad=22)
-b.text(0, 1.03, f"grey = {n} samples, coloured = {nb} blank extractions", transform=b.transAxes, fontsize=9,
+b.text(0, 1.03, f"gray = {n} samples, colored = {nb} blank extractions", transform=b.transAxes, fontsize=9,
        color=TEXT2)
 header(a, "Metagenomics · decontamination", "Kit DNA leaves two fingerprints: it tracks low DNA, and it is in the blanks",
        dy=40, x1=2.25)

@@ -34,7 +34,7 @@ t = fig.add_axes([0.62, 0.12, 0.37, 0.66]); t.axis("off"); t.set_xlim(0, 1); t.s
 t.text(0, 1.0, "What RNA-seq cannot see", ha="left", va="top", fontsize=12, fontweight="semibold", color=TEXT)
 rows = [("translation rate", "how many proteins each mRNA makes"),
         ("protein half-life", "minutes for some, weeks for others"),
-        ("post-translational control", "modification, localisation, cleavage")]
+        ("post-translational control", "modification, localization, cleavage")]
 for k, (h, d) in enumerate(rows):
     y = 0.78 - k * 0.22
     t.scatter([0.02], [y], marker="s", s=22, color=tint(0.55), lw=0)

@@ -39,7 +39,7 @@ def arr(x0, x1):
     top.annotate("", (x1, 1.55), (x0, 1.55), arrowprops=dict(arrowstyle="-|>", color="#9AA1AB", lw=1.2,
                                                              mutation_scale=11))
 
-e0 = table(0.1, X, R, ["S1", "S2", "S3"], list("ABCD"), "Original", "colour = rank within a sample")
+e0 = table(0.1, X, R, ["S1", "S2", "S3"], list("ABCD"), "Original", "color = rank within a sample")
 arr(e0 + 0.15, e0 + 0.75)
 e1 = table(e0 + 0.85, S, [[i] * 3 for i in range(4)], ["S1", "S2", "S3"], ["1st", "2nd", "3rd", "4th"],
            "① Sort each sample", "smallest at the top")
@@ -49,7 +49,7 @@ e2 = table(e1 + 0.85, M[:, None], [[i] for i in range(4)], ["mean"], ["1st", "2n
 top.text(e2 + 0.12, 2.3, "(2 + 1 + 3) ÷ 3", fontsize=8.4, color=TEXT2, va="center")
 top.text(e2 + 0.12, 0.8, "(5 + 6 + 10) ÷ 3", fontsize=8.4, color=TEXT2, va="center")
 arr(e2 + 1.55, e2 + 2.15)
-e3 = table(e2 + 2.25, Q, R, ["S1", "S2", "S3"], list("ABCD"), "③ Put back by rank", "same colours as the original")
+e3 = table(e2 + 2.25, Q, R, ["S1", "S2", "S3"], list("ABCD"), "③ Put back by rank", "same colors as the original")
 top.text(e3, 0.15, "every sample now holds the same values: 2, 3, 5, 7",
          fontsize=9, color=CRIMSON, fontweight="semibold", va="center", ha="right")
 
@@ -68,7 +68,7 @@ cols = ["#B8BEC7", "#8E959F", CRIMSON, "#5E6670"]
 grid = np.linspace(15, 34, 400)
 axs = [fig.add_axes([0.06 + k * 0.32, 0.08, 0.27, 0.28]) for k in range(3)]
 for a, data, t, sub in zip(axs, (samples, centred, quant),
-                           ("(a) Before", "(b) Median centring", "(c) Quantile normalization"),
+                           ("(a) Before", "(b) Median centering", "(c) Quantile normalization"),
                            ("4 samples, 3,000 proteins each", "middles line up, spreads still differ",
                             "every distribution identical")):
     for d, col in zip(data, cols):

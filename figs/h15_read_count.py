@@ -70,7 +70,7 @@ fig.savefig(OUT + "tx_to_gene.png"); plt.close(fig)
 
 # 4 — multi-mapping
 fig, d = new("One read, two equally good places")
-for k, (name, yy) in enumerate((("gene A", 3.9), ("paralogue A′", 2.4))):
+for k, (name, yy) in enumerate((("gene A", 3.9), ("paralog A′", 2.4))):
     d.plot([0.6, 9.4], [yy, yy], color=LINE, lw=1)
     exon(d, 3.0, 7.0, yy, c=EX, h=0.34)
     d.text(0.6, yy + 0.4, name, ha="left", va="center", fontsize=9.7, color=TEXT)

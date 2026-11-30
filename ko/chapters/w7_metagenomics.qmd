@@ -277,7 +277,7 @@ execute:
 | **SILVA**, **Greengenes2** | 16S taxonomy 배정 |
 | **GTDB** | Genome 기반 taxonomy. 점점 표준이 되고 있으며 명칭이 과거 체계와 다름 |
 | **Kraken2 / Bracken** database | Shotgun read 분류. 어떤 database를 구축했는지에 따라 결과가 크게 달라짐 |
-| **UHGG**, gene catalogue | 배양되지 않은 장내 생물의 참조 genome과 유전자 |
+| **UHGG**, gene catalog | 배양되지 않은 장내 생물의 참조 genome과 유전자 |
 :::
 
 ## 4) 오염물 제거 {#w7-s3-4}
@@ -630,7 +630,7 @@ Rarefaction (모든 시료를 같은 깊이로 subsampling)
 | CLR | 각 taxon을 시료의 기하평균으로 나눈 값의 log |
 | Differential abundance | 집단 사이에 다른 taxon을 검정하는 분석 |
 | Functional redundancy | 서로 다른 taxon이 같은 기능을 가지는 현상 |
-| FMT | Faecal microbiota transplantation |
+| FMT | Fecal microbiota transplantation |
 
 ::: {.callout-note collapse="true" icon=false}
 ## 🔍 더 알아보기 — 심화 용어

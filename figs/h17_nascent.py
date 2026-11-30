@@ -49,7 +49,7 @@ for dy in (0.17, -0.02, -0.2):
     ax.plot([x + 1.35, x + 2.07], [cy + dy, cy + dy * 0.4], color=CRIMSON, lw=3, solid_capstyle="butt", zorder=3)
 for i, (xx, yy) in enumerate(((0.25, -0.5), (0.75, -0.66), (1.3, -0.55))):
     ax.plot([x + xx, x + xx + 0.6], [cy + yy, cy + yy], color=GREYF, lw=3, solid_capstyle="butt")
-ax.text(x + 0.25, cy + 0.25, "new RNA\n(labelled)", ha="left", va="center", fontsize=8, color=CRIMSON,
+ax.text(x + 0.25, cy + 0.25, "new RNA\n(labeled)", ha="left", va="center", fontsize=8, color=CRIMSON,
         fontweight="semibold", linespacing=1.2)
 ax.text(x + 2.1, cy - 0.6, "old RNA\nwashed away", ha="left", va="center", fontsize=8, color=TEXT2,
         linespacing=1.2)

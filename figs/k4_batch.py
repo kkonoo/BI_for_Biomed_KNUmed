@@ -37,7 +37,7 @@ for j, (t, E, sub) in enumerate(cols):
             ax.text(0, 1.03, sub, transform=ax.transAxes, fontsize=8.8, color=TEXT2)
 axes[1, 1].annotate("disease-only type", (1.9, -1.4), xytext=(0.5, -2.75), fontsize=8.3, color=CRIMSON,
                     ha="center", arrowprops=dict(arrowstyle="-", color=CRIMSON, lw=0.7))
-axes[1, 2].annotate("merged into a\nneighbouring type", (0.4, -1.4), xytext=(2.2, -2.5), fontsize=8.3, color=CRIMSON,
+axes[1, 2].annotate("merged into a\nneighboring type", (0.4, -1.4), xytext=(2.2, -2.5), fontsize=8.3, color=CRIMSON,
                     ha="center", linespacing=1.1, arrowprops=dict(arrowstyle="-", color=CRIMSON, lw=0.7))
 from matplotlib.lines import Line2D
 h1 = [Line2D([], [], marker="o", ls="", color=c, ms=5) for c in DON]
@@ -45,7 +45,7 @@ h2 = [Line2D([], [], marker="o", ls="", color=c, ms=5) for c in TYP]
 fig.legend(h1 + h2, ["control 1", "control 2", "patient 1", "patient 2", "type A", "type B", "type C",
                      "type D (patients only)"], loc="lower center", ncol=8, frameon=False, fontsize=8,
            bbox_to_anchor=(0.5, 0.0), labelcolor=TEXT, handletextpad=0.1, columnspacing=0.8)
-fig.text(0.5, -0.03, "Both right-hand panels look equally well mixed by donor; only the cell-type colouring shows the loss",
+fig.text(0.5, -0.03, "Both right-hand panels look equally well mixed by donor; only the cell-type coloring shows the loss",
          ha="center", fontsize=9, color=TEXT2)
-header(axes[0, 0], "Single-cell RNA-seq · integration", "Always colour by both: donor and cell type", dy=40, x1=3.12)
+header(axes[0, 0], "Single-cell RNA-seq · integration", "Always color by both: donor and cell type", dy=40, x1=3.12)
 fig.savefig(OUT + "integration_overcorrection.png"); print("ok k4 integration")

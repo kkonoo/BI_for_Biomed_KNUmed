@@ -55,7 +55,7 @@ editor: visual
 4.  Statistics You Cannot Avoid 📊 — p-values, multiple testing, batch effects, power
 5.  Reproducibility and Study Design ♻️ — the conversation to have *before* you sequence
 
-⚠️ **The trap** — batch confounded with condition cannot be fixed by any analysis → randomise the sample layout from the start
+⚠️ **The trap** — batch confounded with condition cannot be fixed by any analysis → randomize the sample layout from the start
 
 ➡️ [Read W1](chapters/w1_intro.qmd)
 :::
@@ -138,7 +138,7 @@ editor: visual
 2.  Mass Spectrometry ⚗️ — principle (MS1, MS2, DDA vs DIA, LFQ/TMT/SILAC, sample handling); pre-processing (pipeline, QC by step, FDR, protein inference, normalization, missing values)
 3.  Affinity Assays 🩸 — principle (dynamic range, Olink/SomaScan); pre-processing (NPX/RFU, plates, LOD)
 4.  Statistical Analysis 📊 — limma and MSstats, batches and design
-5.  Downstream Analysis 🧠 — the enrichment background, phosphorylation and signalling, pQTLs and drug targets
+5.  Downstream Analysis 🧠 — the enrichment background, phosphorylation and signaling, pQTLs and drug targets
 6.  Beyond Abundance 🔭 — AlphaFold, single-cell and spatial proteomics
 
 ⚠️ **The trap** — you never observe a protein directly. Naive imputation → false positives

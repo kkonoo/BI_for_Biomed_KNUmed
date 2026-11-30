@@ -165,7 +165,7 @@ def methylation(name="methylation_pipeline.png", W=11.5):
           ("Bisulfite-aware alignment", "Bismark / bwa-meth: C→T-aware", "BAM"),
           ("Deduplicate", "WGBS only — not RRBS (reads share\nthe same cut sites)", None),
           ("Extract methylation", "methylated / unmethylated reads per CpG", "CpG report")]
-    ar = [("Scanner output", "two-colour intensity per probe", "IDAT"),
+    ar = [("Scanner output", "two-color intensity per probe", "IDAT"),
           ("Detection p-value", "drop failed probes and samples", None),
           ("Background + dye-bias correction", "Noob", None),
           ("Normalize", "BMIQ / functional normalization", None),
@@ -200,7 +200,7 @@ def methylation(name="methylation_pipeline.png", W=11.5):
     # QC | test
     t2 = ym - mh - 0.3
     arrow(ax, (W / 2, ym - mh), (W / 2, t2 + 0.02))
-    y = panel(ax, xs[0], t2, w2, p2, "① QC", "did conversion and hybridisation work?"); checks(ax, xs[0], y, w2, qc)
+    y = panel(ax, xs[0], t2, w2, p2, "① QC", "did conversion and hybridization work?"); checks(ax, xs[0], y, w2, qc)
     y = panel(ax, xs[1], t2, w2, p2, "② Statistical test", "which CpGs differ between groups?")
     steps(ax, xs[1], y, w2, te, n0=6)
     arrow(ax, (xs[0] + w2 + 0.03, t2 - 0.30), (xs[1] - 0.03, t2 - 0.30))

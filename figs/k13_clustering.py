@@ -45,7 +45,7 @@ louv = {**{k: DARK for k in ("l1", "l2", "l3", "r1", "r2", "r3")}, "M": tint(0.5
 leid = {**{k: DARK for k in ("l1", "l2", "l3")}, **{k: MID for k in ("r1", "r2", "r3")}, "M": tint(0.5),
         "o1": tint(0.5), "o2": tint(0.5)}
 ax.text(x0, 2.85, "Louvain", ha="left", va="center", fontsize=9.3, fontweight="bold", color=TEXT)
-mini(1.95, louv, "✕ M moved away:\n  the grey cluster is\n  now two pieces", False)
+mini(1.95, louv, "✕ M moved away:\n  the gray cluster is\n  now two pieces", False)
 ax.text(x0, 1.45, "Leiden", ha="left", va="center", fontsize=9.3, fontweight="bold", color=TEXT)
 mini(0.55, leid, "✓ every cluster\n  is connected", True)
 ax.text(x0, 0.12, "biological conclusions rarely change", ha="left", va="center", fontsize=8.3, color=TEXT2)

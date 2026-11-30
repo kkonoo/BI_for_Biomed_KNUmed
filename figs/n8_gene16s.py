@@ -29,7 +29,7 @@ for k, (nm, s, e, pr) in enumerate(pairs):
     a.annotate("", (e - 60, y), (e, y), arrowprops=dict(arrowstyle="-|>", color=c, lw=2, mutation_scale=9, shrinkA=0,
                                                          shrinkB=0))
     a.text(e + 25, y, f"{nm}  ({pr})", ha="left", va="center", fontsize=8.4, color=TEXT)
-a.text(1560, -1.6, "arrows = primers, which must bind\nconserved stretches (light grey)", ha="right", va="center",
+a.text(1560, -1.6, "arrows = primers, which must bind\nconserved stretches (light gray)", ha="right", va="center",
        fontsize=8.4, color=TEXT2, linespacing=1.2)
 ptitle(a, "(a) The gene and three common primer pairs", "dark = variable regions that tell taxa apart "
        "(E. coli numbering)")

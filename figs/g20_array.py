@@ -25,7 +25,7 @@ def scenario(y,title,sub,target,ext,col,channel):
     base(5.25,y-0.1,ext,col)
     ax.plot([5.25,5.25],[y+0.08,y+0.15],color=LINE,lw=0.8)
     ax.add_patch(mp.RegularPolygon((5.25,y-0.52),5,radius=0.13,fc=col,ec="none",zorder=4))
-    ax.annotate(f"labelled {ext} added → {channel} channel",(5.42,y-0.52),(5.75,y-0.52),fontsize=9.8,
+    ax.annotate(f"labeled {ext} added → {channel} channel",(5.42,y-0.52),(5.75,y-0.52),fontsize=9.8,
                 fontweight="semibold",color=col,ha="left",va="center",
                 arrowprops=dict(arrowstyle="-",color=LINE,lw=0.9))
 
@@ -54,9 +54,9 @@ ax.add_patch(mp.FancyBboxPatch((0.0,-0.95),11.95,1.0,boxstyle="round,pad=0.02,ro
                                fc=FAINT,ec="none"))
 ax.text(0.15,-0.15,"Infinium I (a minority of probes)",ha="left",va="center",fontsize=9.5,fontweight="semibold",color=TEXT)
 ax.text(0.15,-0.58,"two bead types per CpG — an M probe and a U probe whose 3′ base matches C or T.\n"
-        "Only the matching probe is extended; both are read in the same colour channel.",ha="left",va="center",linespacing=1.5,
+        "Only the matching probe is extended; both are read in the same color channel.",ha="left",va="center",linespacing=1.5,
         fontsize=8.8,color=TEXT2)
 ax.set_xlim(-0.1,12.1); ax.set_ylim(-1.05,5.5); ax.axis("off")
 header(ax,"DNA methylation · Illumina Infinium array (EPIC)",
-       "The array reads each CpG as two colours of one extra base",dy=6)
+       "The array reads each CpG as two colors of one extra base",dy=6)
 fig.savefig(OUT+"array_principle.png"); print("ok g20 array")

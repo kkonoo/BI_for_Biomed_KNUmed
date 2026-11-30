@@ -14,12 +14,12 @@ execute:
 이 장을 마치면:
 
 -   mRNA가 단백질의 대리값이 될 수 없는 이유
--   Bottom-up MS 작업 흐름 — peptide를 측정하고 단백질을 추론
--   DDA, DIA, targeted acquisition 구분, LFQ, TMT, SILAC 구분
--   Mass spectrometry와 affinity platform을 각각 언제 쓰는지
--   Spectrum에서 단백질 행렬까지의 pipeline을 따라가고, QC 지표로 문제 run 찾기
+-   Bottom-up MS 작업 흐름, MS1과 MS2가 각각 무엇을 재는지
+-   DDA, DIA, targeted acquisition 구분, LFQ·TMT·SILAC가 시료를 구분하는 방법
+-   MS 자료가 spectrum에서 단백질 행렬이 되는 pipeline을 따라가고, QC 지표로 문제 run 찾기
 -   ⚠️ 단백질 추론 문제와 "protein group"의 의미
--   ⚠️ 단백체 자료에 결측값이 생기는 이유, 단순한 imputation이 위험한 이유
+-   ⚠️ MS 자료에 결측값이 생기는 이유, 단순한 imputation이 위험한 이유
+-   Affinity platform을 언제 쓰는지, 그 자료(NPX, RFU, LOD)를 어떻게 처리하는지
 -   차등 존재량 검정(`limma`, MSstats)의 원리, enrichment의 background가 검출된 단백질이어야 하는 이유
 :::
 
@@ -63,7 +63,7 @@ mRNA와 단백질 사이에서 양 — 또는 활성 — 을 바꾸는 단계:
 -   **단백질 반감기** — 수분~수일 → 안정한 단백질은 적당한 transcript에서도 축적
 -   **번역 후 조절** — 변형(phosphorylation 등), 절단, 세포 내 위치 → 단백질 양 변화 없이도 활성이 달라짐
 
-![mRNA 다음에 오는 세 단계. ribosome이 많이 붙으면 단백질이 많이 생기고, 빨리 분해되면 적게 남고, 인산화되면 같은 양이라도 활성이 바뀜 (🔗 W4 §1.3과 같은 그림)](/assets/img/w6/mrna_to_protein.png){fig-align="center"}
+![mRNA 다음에 오는 세 단계. ribosome이 많이 붙으면 단백질이 많이 생기고, 빨리 분해되면 적게 남고, 인산화되면 같은 양이라도 활성이 바뀜](/assets/img/w6/mrna_to_protein.png){fig-align="center"}
 
 ::: {.callout-note collapse="true" icon=false}
 ## 🔍 더 알아보기 — 세포 내 위치와 복합체 화학양론
@@ -72,31 +72,22 @@ mRNA와 단백질 사이에서 양 — 또는 활성 — 을 바꾸는 단계:
 -   **복합체 화학양론** — 조립되지 않은 subunit은 분해 → 제한적인 partner가 존재량 결정
 :::
 
-::: {.callout-important collapse="true"}
-## 실용적인 원칙
-
-약물 표적, biomarker, 신호전달 사건처럼 결론이 *단백질에 관한 것*이라면
-
-→ **mRNA 근거 = 결과가 아니라 가설**
-:::
-
 ------------------------------------------------------------------------
 
-# 2. 측정 기술: mass spectrometry와 affinity assay ⚗️ {#w6-s2}
+# 2. Mass spectrometry ⚗️ {#w6-s2}
 
-> 🔑 **핵심** — MS는 단백질 전체를 직접 측정하지 않음. 단백질을 peptide로 자르고, peptide와 그 절편의 질량을 잰 뒤, 단백질을 **추론**. Affinity assay는 reagent에 대한 **결합**을 측정함. 따라서 본인의 연구에 맞게 각 기술의 장단점을 고려하여 결정해야 함!
+> 🔑 **핵심** — MS는 단백질 전체를 직접 측정하지 않음. 단백질을 peptide로 자르고, peptide와 그 절편의 질량을 잰 뒤, 단백질을 **추론**
 
--   **Mass spectrometry** — 작동 원리([§2.1](#w6-s2-1)–[§2.2](#w6-s2-2)), 어떤 peptide를 MS2로 보내나([§2.3](#w6-s2-3)), 시료를 어떻게 비교하나([§2.4](#w6-s2-4))
--   **Affinity assay** — 시료가 혈장이고 cohort가 biobank 규모일 때([§2.5](#w6-s2-5))
--   **시료 처리** — 장비를 돌리기 전에 생기는 문제([§2.6](#w6-s2-6))
+## 1) 원리 {#w6-s2-1}
 
-## 1) Bottom-up mass spectrometry {#w6-s2-1}
+### ① Bottom-up mass spectrometry {#w6-s2-1-1}
 
 ![실제 측정값은 peptide와 절편의 질량. Software로 단백질 추론](/assets/img/w6/bottomup_msms.png){fig-align="center"}
 
 -   온전한 단백질은 너무 크고 이질적이라 제대로 측정하기 어려움 → trypsin(lysine·arginine 뒤를 자름)으로 **peptide**로 분해 = **bottom-up** proteomics
 -   Liquid chromatography로 peptide 분리 → 질량 측정(**MS1**) → 깨뜨려 생긴 절편(fragment, 조각)의 질량 측정(**MS2**)
 -   절편 질량의 pattern을 database의 peptide 서열과 대응 → peptide로부터 단백질 **추론**
+-   즉 장비는 질량을 두 번 잼: MS1 → 어떤 질량의 peptide가 얼마나 있나([②](#w6-s2-1-2)), MS2 → 그 peptide의 서열은 무엇인가([③](#w6-s2-1-3))
 
 ::: {.callout-note collapse="true" icon=false}
 ## 🔍 더 알아보기 — 7단계 전체
@@ -117,30 +108,27 @@ mRNA와 단백질 사이에서 양 — 또는 활성 — 을 바꾸는 단계:
 
 -   관찰하는 것 = peptide와 절편의 질량
 -   단백질 정체성 = 이들로부터 도출한 **결론**
--   → 이 결론이 모호할 수 있는 이유는 [§3.3](#w6-s3-3)에서
+-   → 이 결론이 모호할 수 있는 이유는 [§2.2③](#w6-s2-2-3)에서
 :::
 
-## 2) MS1과 MS2 {#w6-s2-2}
+### ② MS1 {#w6-s2-1-2}
 
--   장비는 질량을 두 번 잼: 깨뜨리기 전의 온전한 peptide(**MS1**), 깨뜨린 뒤의 절편(**MS2**)
--   MS1 → 어떤 질량의 peptide가 얼마나 있나. MS2 → 그 peptide의 서열은 무엇인가
-
-### ① MS1 {#w6-s2-2-1}
-
--   LC에서 그 순간 흘러나오는 peptide를 한꺼번에 잼 = **MS1 scan**. 단위는 m/z(질량 ÷ 전하)
+-   LC에서 그 순간 흘러나오는 peptide를 한꺼번에 잼 = **MS1 scan**
+-   결과 = 가로축 m/z(질량 ÷ 전하), 세로축 신호 세기(intensity)인 그래프 = **spectrum**
 -   Peak 하나 = 온전한 peptide 하나(**precursor**). Peak 높이 = 그 순간 흘러나오는 양
--   몇 초마다 MS1을 반복 → 같은 peptide가 retention time을 따라 봉우리를 그림 → 봉우리 면적 = 그 peptide의 양 → label-free 정량(LFQ, [§2.4](#w6-s2-4))의 바탕
+-   몇 초마다 MS1을 반복 → 같은 peptide가 retention time을 따라 봉우리를 그림 → 봉우리 면적 = 그 peptide의 양 → label-free 정량(LFQ, [⑤](#w6-s2-1-5))의 바탕
 -   ⚠️ 질량만으로는 서열을 모름: 아미노산 구성이 같으면 순서가 달라도 질량이 같음 → MS2가 필요
 
-![(a) 한 순간의 MS1 scan. Peak 하나 = 온전한 peptide 하나, 높이 = 그 순간 흘러나오는 양. 빨간 peptide를 골라 MS2로 보냄(②). (b) 같은 peptide를 MS1로 계속 재면 봉우리가 생기고, 그 면적이 peptide의 양 (예시 수치)](/assets/img/w6/ms1_scan.png){fig-align="center"}
+![(a) 한 순간의 MS1 scan. Peak 하나 = 온전한 peptide 하나, 높이 = 그 순간 흘러나오는 양. 빨간 peptide를 골라 MS2로 보냄(③). (b) 같은 peptide를 MS1로 계속 재면 봉우리가 생기고, 그 면적이 peptide의 양 (예시 수치)](/assets/img/w6/ms1_scan.png){fig-align="center"}
 
-### ② MS2 {#w6-s2-2-2}
+### ③ MS2 {#w6-s2-1-3}
 
 -   MS1에서 고른 peptide 하나만 걸러 내서(isolation) 기체 분자와 충돌시킴 → peptide 결합이 끊어지며 **절편**(fragment, 조각)이 생김 = **fragmentation**
 -   같은 peptide 분자가 많음 → 분자마다 다른 자리에서 한 번씩 끊어짐 → 길이가 아미노산 하나씩 다른 절편들이 생김
 -   **길이가 하나 차이 나는 두 절편의 질량 차이 = 그 아미노산 하나의 질량** → 이 차이를 차례로 이어 서열을 읽음
+-   💡 Sanger sequencing(🔗 [W1 §2.1①](w1_intro.qmd#w1-s2-1-1))과 같은 발상: 한 자리씩 길이가 다른 조각을 만들고, 이웃한 조각의 차이로 한 글자씩 읽음. 다른 점 — Sanger는 조각 끝의 형광색이 염기를 알려 주고, MS2는 질량 차이 자체가 아미노산을 알려 줌
 
-![①에서 고른 peptide LVNEVTEFAK(albumin의 tryptic peptide)의 MS2. m/z는 계산값, peak 높이는 예시](/assets/img/w6/ms2_ladder.png){fig-align="center"}
+![②에서 고른 peptide LVNEVTEFAK(albumin의 tryptic peptide)의 MS2 spectrum. m/z는 계산값, peak 높이는 예시](/assets/img/w6/ms2_ladder.png){fig-align="center"}
 
 ::: {.callout-note collapse="true" icon=false}
 ## 🔍 더 알아보기 — b ion·y ion, search engine이 spectrum을 읽는 방식
@@ -151,13 +139,13 @@ mRNA와 단백질 사이에서 양 — 또는 활성 — 을 바꾸는 단계:
 -   💡 실제 search engine은 서열을 *de novo*로 읽지 않음 → database의 모든 peptide에 대해 이론적 spectrum을 생성하고 관측 spectrum과의 일치도를 점수화
 :::
 
-## 3) Acquisition: DDA, DIA, targeted {#w6-s2-3}
+### ④ Acquisition: DDA, DIA, targeted {#w6-s2-1-4}
 
 ![위: MS1에서 어떤 peptide를 MS2로 보낼지 정하는 방법. 아래: 그 결과 run마다 생기는 결측 (시뮬레이션)](/assets/img/w6/dda_vs_dia.png){fig-align="center"}
 
 -   장비는 몇 초마다 MS1 한 번 → MS2 여러 번을 반복. 그 짧은 시간에 MS1의 모든 peptide를 하나씩 MS2로 보낼 수는 없음
 -   → **어떤 peptide를 MS2로 보낼지** 정하는 규칙 = **acquisition 방식** (DDA·DIA의 A = acquisition, 자료 수집)
--   **DDA** — MS1에서 그 순간 신호가 가장 강한 몇 개(top-N)만 → run마다 선택이 달라짐 → 결측값 많음([§3.6](#w6-s3-6))
+-   **DDA** — MS1에서 그 순간 신호가 가장 강한 몇 개(top-N)만 → run마다 선택이 달라짐 → 결측값 많음([§2.2⑥](#w6-s2-2-6))
 -   **DIA** — m/z 구간(window)을 차례로 옮기며 구간 안의 peptide를 전부 함께 깨뜨림 → 결측값 훨씬 적음. 대규모 cohort의 기본 방법이 되는 중
 -   **Targeted (PRM/MRM)** — 미리 정한 목록만 → 특정 panel 검증용
 
@@ -180,7 +168,7 @@ mRNA와 단백질 사이에서 양 — 또는 활성 — 을 바꾸는 단계:
 **DDA의 약점 = 선택이 확률적**
 
 -   Run 1에서 선택된 저존재량 peptide → run 2에서는 그 순간 더 강한 다른 물질 때문에 선택되지 않을 수 있음
--   → 임상 시료 100개를 분석하면 구멍이 가득한 matrix ([§3.6](#w6-s3-6))
+-   → 임상 시료 100개를 분석하면 구멍이 가득한 matrix ([§2.2⑥](#w6-s2-2-6))
 
 **DIA의 해결책** = 모든 peptide를 MS2로 보냄. 대가: spectrum이 훨씬 복잡
 
@@ -188,15 +176,15 @@ mRNA와 단백질 사이에서 양 — 또는 활성 — 을 바꾸는 단계:
 -   → 이 발전으로 DIA가 실용화, 이제 대규모 cohort 연구의 기본 방법이 되는 중
 :::
 
-## 4) 정량: LFQ, TMT, SILAC {#w6-s2-4}
+### ⑤ Quantification: LFQ, TMT, SILAC {#w6-s2-1-5}
 
-![위: 시료를 합치는 시점 → 공유하는 기술적 변이의 범위 결정. 아래: TMT 특이적 artifact](/assets/img/w6/quantification.png){fig-align="center"}
+![세 방법은 시료를 구분하는 방식이 다름. (a) LFQ: 시료마다 따로 측정하고, 같은 peptide의 MS1 봉우리 면적을 비교. (b) TMT: 시료마다 총질량이 같은 tag를 붙여 섞음 → MS1에서는 한 peak이고, MS2에서 떨어져 나온 reporter ion의 높이가 시료별 양. (c) SILAC: 보통/무거운 아미노산으로 키운 세포를 섞음 → MS1에서 같은 peptide가 질량이 조금 다른 한 쌍으로 보이고, 높이 비 = 양의 비 (예시 수치)](/assets/img/w6/quant_methods.png){fig-align="center"}
 
-시료 간 단백질 양을 비교하는 세 가지 방법 — 차이 = **시료를 언제 합치나**:
+시료 간 단백질 양을 비교하는 세 가지 방법 — 차이 = **시료를 어떻게 구분하나, 언제 합치나**:
 
--   **LFQ**(label-free) — 별도 run에서 intensity 비교 → 조직·혈장을 포함한 모든 시료에 적용 가능
--   **TMT** — isobaric chemical tag → 최대 18개 시료를 한 run에. ⚠️ Ratio가 1 방향으로 당겨짐, batch는 무작위화 필요([§4.3](#w6-s4-3))
--   **SILAC** — 세포에 heavy amino acid 공급 → 배양 세포만
+-   **LFQ**(label-free quantification) — 표지 없이 시료마다 따로 run → 같은 peptide의 MS1 봉우리 면적을 run 사이에서 비교. 조직·혈장을 포함한 모든 시료에 적용 가능. ❌ Run 사이 drift, 결측값 많음
+-   **TMT**(tandem mass tag) — 시료마다 다른 tag를 붙이지만 tag의 총질량은 같음(isobaric) → 섞어서 한 run에, 최대 18개 시료. MS2에서 tag가 떨어지며 시료마다 질량이 다른 **reporter ion**이 나옴 → 그 높이 = 시료별 양. ⚠️ Ratio가 1 쪽으로 당겨짐, batch는 무작위화 필요([§4.3](#w6-s4-3))
+-   **SILAC** — 세포를 보통 또는 무거운 동위원소(¹³C, ¹⁵N)가 든 lysine·arginine으로 키운 뒤 섞어서 한 run에 → MS1에서 같은 peptide가 질량이 조금 다른 한 쌍으로 보임 → 높이 비 = 양의 비. 배양 세포만
 
 ::: {.callout-note collapse="true" icon=false}
 ## 🔍 더 알아보기 — LFQ vs TMT vs SILAC
@@ -223,25 +211,182 @@ mRNA와 단백질 사이에서 양 — 또는 활성 — 을 바꾸는 단계:
 **크기** — 실제 8배 변화가 3배 변화로 보고될 수 있음
 
 **해결책** — SPS-MS3 acquisition: 속도와 민감도를 희생하는 대신 대부분 보정
+
+![(a) 시료를 합치는 시점 → 함께 거치는 단계가 많을수록 기술적 변이를 공유. (b, c) TMT ratio compression: 배경 peptide가 모든 channel에 같은 신호를 더해 ratio가 1 쪽으로 줄어듦](/assets/img/w6/quantification.png){fig-align="center"}
 :::
 
-## 5) Affinity assay: Olink와 SomaScan {#w6-s2-5}
+### ⑥ ⚠️ 시료 처리 {#w6-s2-1-6}
 
-### ① Dynamic range 문제 {#w6-s2-5-1}
+단백체학의 많은 오류는 software가 아니라 실험실 단계에서 시작:
+
+-   **Keratin 오염** — 피부·머리카락의 keratin = 단백체학의 고전적인 오염물. 최상위 hit에 keratin → 실험실 단계의 문제 (QC: [§2.2①](#w6-s2-2-1))
+-   **Dynamic range** — 혈장에서 depletion 또는 fractionation을 안 했다면 → **albumin을 측정한 것** ([§3.1①](#w6-s3-1-1))
+-   **보관과 freeze–thaw** — 혈장 proteome은 채혈관, 냉동까지 걸린 시간, freeze–thaw 횟수 같은 전처리 조건에 민감. ⚠️ Biobank 연구에서 집단 간 채취 protocol이 다르면 → **체계적인 교란요인** (affinity assay도 마찬가지)
+-   **Digestion** — 불완전한 tryptic digestion은 시료마다 다름 → 실제 정량 잡음의 원인 (QC: missed cleavage, [§2.2①](#w6-s2-2-1))
+
+![](/assets/img/w6/pitfalls.png){fig-align="center"}
+
+## 2) Pre-processing {#w6-s2-2}
+
+![단백체 분석 작업 흐름. Search engine이 MS2 spectrum을 단백질 database에서 찾고, 오류율을 관리하고, peptide를 단백질로 묶어 정량(pre-processing) → ① QC → ② 통계 검정](/assets/img/w6/proteomics_pipeline.png){fig-align="center"}
+
+-   흐름: MS2 spectrum을 database와 맞춰 peptide 찾기 → peptide를 단백질로 묶기 → 시료마다 단백질 값 하나 계산 → 시료 사이를 비교할 수 있게 정규화
+-   Search engine(MaxQuant, FragPipe, DIA-NN, Spectronaut)이 2–5단계를 한 번에 수행 → 출력 = **단백질 × 시료 intensity 행렬**
+-   ⚠️ 모든 행렬에는 그 과정에서 내린 결정이 담김: FDR 기준([②](#w6-s2-2-2)), shared peptide 처리([③](#w6-s2-2-3)), peptide 요약 방식([④](#w6-s2-2-4)), 시료 정규화([⑤](#w6-s2-2-5)), 결측값 처리([⑥](#w6-s2-2-6))
+
+### ① QC {#w6-s2-2-1}
+
+단계마다 그 단계의 지표로 확인:
+
+-   **LC–MS run** — total ion current(TIC)와 retention time: 모든 run에서 chromatography와 장비가 똑같이 작동했나? Mass error: 장비 보정이 유지되나?
+-   **식별(identification)** — run당 PSM(peptide–spectrum match), peptide, 단백질 수 → 다른 run보다 크게 낮은 run = 문제 run. **Missed cleavage** — trypsin이 K/R를 자르지 못한 peptide의 비율 → digestion 효율
+-   **오염물** — keratin, trypsin 자체, 조직 시료 속 혈액 단백질. 한 시료에서만 높음 → 생물학이 아니라 시료 처리 문제
+-   **정량** — 시료별 결측 비율, **pooled QC 시료**(모든 시료를 섞어 batch 내내 반복 주입)의 CV → 기술적 잡음은 생물학적 변이보다 충분히 작아야 함
+-   **시료 전체 보기** — intensity 분포, 시료 간 상관, PCA (🔗 [W4 §3.4](w4_transcriptomics.qmd#w4-s3-4)) → 이상 시료, batch, run 순서에 따른 drift
+
+![(a) 한 run만 다른 run의 절반 정도 단백질을 식별 → 쓰기 전에 원인부터 찾기. (b) 한 시료만 keratin이 많음 → 생물학이 아니라 시료 처리 문제. (c) 반복 주입한 pooled QC 시료 = 기술적 잡음. 반복 시료 사이의 변이보다 충분히 작아야 함 (예시 수치)](/assets/img/w6/prot_qc.png){fig-align="center"}
+
+::: {.callout-note collapse="true" icon=false}
+## 🔍 더 알아보기 — QC 지표 자세히
+
+| 단계 | 지표 | 알려주는 것 | 경고 신호 |
+|------------------|------------------|------------------|------------------|
+| **LC–MS run** | TIC, retention time | Chromatography가 안정적이었나 | 한 run의 곡선이 밀리거나 크게 낮음 |
+| **LC–MS run** | Mass error (ppm) | 장비 보정 | Batch가 진행되며 0에서 멀어짐 |
+| **식별** | Run당 PSM / peptide / 단백질 수 | Run과 검색이 제대로 되었나 | 다른 run보다 확연히 적음 |
+| **식별** | Missed cleavage | Digestion이 완전했나 | 다른 시료보다 높음 |
+| **오염물** | Keratin, trypsin 비율 | 시료 처리 | 한 시료에서만 높음 |
+| **정량** | 시료별 결측 비율 | 검출 깊이 | 다른 시료보다 훨씬 높음 |
+| **정량** | Pooled QC 시료의 CV | 기술적 재현성 | 반복 시료 사이 CV에 가까움 |
+| **시료 전체 보기** | 상관, PCA | 이상 시료, batch effect | 시료가 run 날짜나 TMT set별로 모임 |
+
+-   어떤 절대 기준보다 **같은 실험의 다른 run과의 비교**가 더 중요
+-   도구: search engine 자체의 report(MaxQuant, DIA-NN), MaxQuant 결과용 PTXQC
+:::
+
+### ② Target–decoy FDR {#w6-s2-2-2}
+
+-   **질문** — peptide–spectrum match가 진짜인지 어떻게 아나?
+-   **방법** — 같은 spectrum을 역순 또는 뒤섞은 서열로 만든 **decoy** database에도 검색 → decoy match는 정의상 거짓 → decoy hit 비율로 FDR(false discovery rate) 추정
+-   관례: **1% FDR**
+-   ⚠️ *Peptide* 수준 1% FDR ≠ *단백질* 수준 1% FDR
+
+![시뮬레이션한 자료](/assets/img/w6/target_decoy.png){fig-align="center"}
+
+::: {.callout-note collapse="true" icon=false}
+## 🔍 더 알아보기 — 단백질 수준 오류가 더 큰 이유
+
+-   Target hit의 FDR = 특정 score threshold **이상**에서 나온 decoy hit의 비율로 추정
+-   단백질 수준에서는 오류가 **누적**
+-   ⚠️ Peptide 하나만으로 식별한 단백질 = 신뢰도 가장 낮음
+:::
+
+### ③ ⚠️ 단백질 추론 (protein inference) {#w6-s2-2-3}
+
+![Peptide는 단백질에 일대일로 대응하지 않음](/assets/img/w6/protein_inference.png){fig-align="center"}
+
+-   관련 단백질(paralogue, isoform, family 구성원) 사이에 **shared** peptide가 많음
+-   Shared peptide만 검출 → 여러 단백질이 자료와 똑같이 잘 맞음
+-   Software는 **protein group**으로 보고 — 구분할 수 없는 단백질 집합 + 대표 이름 하나
+-   ✅ 관심 단백질 → 단백질 특이적인 **unique peptide**가 몇 개나 뒷받침하는지 확인
+
+::: {.callout-warning collapse="true"}
+## Shared peptide와 protein group
+
+⚠️ Group의 대표 accession 하나만 결과표, 그림, 초록에 전달되는 경우가 많음
+
+**관심 단백질에서 확인할 것:**
+
+-   **Unique peptide**가 몇 개나 뒷받침하나? 하나는 약함, 두 개가 흔히 쓰는 최소 기준
+-   Group의 일부로 보고되었나? 그렇다면 구성원은?
+-   다른 group 구성원이 실제 단백질이어도 생물학적 설명이 유지되나?
+:::
+
+### ④ 단백질 정량 {#w6-s2-2-4}
+
+-   단백질 하나는 여러 peptide를 통해 관찰 → peptide intensity를 **시료당 값 하나**로 요약해야 함
+-   Peptide마다 이온화 효율이 크게 다름 → 같은 단백질 안에서도 원래 높이가 100배까지 차이 → 원래 값의 합이 아니라 **시료 간 pattern**을 요약
+-   흔히 쓰는 방법 — **MaxLFQ**(label-free, 시료 간 peptide 비율로 계산), **Tukey median polish**(MSstats). TMT: peptide별 reporter ion intensity를 단백질별로 합산
+-   ✅ Protein group에 고유한 peptide만 사용 — shared peptide는 여러 단백질의 신호를 섞음([③](#w6-s2-2-3))
+
+![(a) 한 단백질의 peptide 다섯 개. 이온화 효율이 달라 높이는 다르지만 처리군에서 함께 올라감. Peptide 5는 대조군 두 개에서 너무 약해 보이지 않음. (b) Median polish로 peptide 효과를 빼면 시료당 값 하나가 남음 — peptide 하나가 빠진 시료도 추정 가능 (시뮬레이션)](/assets/img/w6/peptide_to_protein.png){fig-align="center"}
+
+### ⑤ 정규화 {#w6-s2-2-5}
+
+-   원래 intensity는 극도로 치우친 분포 → **log₂ 변환**: 분포가 대략 대칭이 되고, 2배 차이는 척도 어디에서나 +1
+-   시료마다 넣은 양이 다름 → 한 시료의 모든 단백질이 함께 이동 → log intensity의 **median centering**으로 시료를 맞춤 (더 강한 대안 = quantile normalization)
+-   Intensity는 **count가 아니라 연속형** → RNA-seq의 negative binomial 방법(🔗 [W4 §4.3](w4_transcriptomics.qmd#w4-s4-3))은 적용 x
+-   ⚠️ TMM·RLE와 같은 가정 — **대부분의 단백질은 변하지 않음**. 한 단백질이 지배적이거나 시료 종류가 크게 다르면 모든 값이 왜곡 (🔗 [W4 §3.3②](w4_transcriptomics.qmd#w4-s3-3-2))
+-   TMT — set 안에서 정규화한 뒤, 공통 reference channel로 set 사이를 정렬([§4.3](#w6-s4-3))
+
+![(a) 원래 intensity: 소수의 풍부한 단백질이 축을 늘려 나머지가 0 근처에 몰림. (b) log₂ 척도에서는 분포가 대략 대칭. (c) 넣은 양이 다른 시료는 통째로 이동, median centering으로 맞춤 (시뮬레이션)](/assets/img/w6/prot_norm.png){fig-align="center"}
+
+### ⑥ 결측값 {#w6-s2-2-6}
+
+-   단백체 matrix에는 흔히 **20–50%의 결측값** — RNA-seq 분석가는 놀라지만 단백체 분석가에게는 정상
+-   **차이** — sequencing은 0을 셈, MS는 아무것도 기록하지 못함
+-   💡 결측값 = 대개 "너무 적어서 검출 못 함" → 결측값을 함부로 채우면 fold change가 부풀려지고 위양성이 만들어짐
+
+![왼쪽: 결측 여부는 존재량에 따라 달라짐. 오른쪽: 이를 무시하고 결측값을 채웠을 때의 결과 (시뮬레이션)](/assets/img/w6/missing_values.png){fig-align="center"}
+
+**두 종류의 결측**
+
+-   **MNAR**(missing not at random) — 단백질이 검출한계 아래라서 빠짐 → 결측 자체가 존재량이 낮았음을 알려주는 **정보**
+-   **MAR / MCAR**(missing at random) — 우연히 빠짐: DDA가 선택하지 않았거나 그 run에서 peptide의 retention time이 좋지 않았음 → 정보 없음
+-   ⚠️ 실제 자료 = 두 종류가 섞여 있음. 그 비율은 존재량에 크게 좌우 — 왼쪽 패널이 바로 이것
+
+**⚠️ Imputation**
+
+-   **Imputation** = 결측값을 추정값으로 채워 넣기
+-   ⚠️ 작은 상수로 채우면 → 검출한계 부근 단백질의 **fold change가 모두 부풀려짐**: 작은 실제 변화는 크게 보이고, 변화가 전혀 없는 단백질 일부는 "매우 유의한" hit가 됨 = **위양성**
+-   ✅ 먼저 filtering, 결측 종류에 맞는 방법 선택, imputation **없이도** 최상위 hit가 유지되는지 확인
+
+![위 그림과 같은 시뮬레이션 자료](/assets/img/w6/imputation.png){fig-align="center"}
+
+::: {.callout-warning collapse="true"}
+## 단백체학 위양성을 만들어 내는 가장 흔한 방법
+
+**과정:**
+
+-   결측값을 작은 상수 또는 관측된 최소값으로 대체
+-   → 모든 대조군에서 검출되고 환자군에서는 전혀 검출되지 않은 단백질 → 매우 크고 극도로 유의한 fold change
+-   → 그 fold change의 크기를 정하는 것은 자료가 아니라 내가 고른 상수
+-   → **검출한계 부근의 모든 단백질에서** 같은 현상
+
+**특징적인 양상** — volcano plot에 큰 fold change와 높은 유의성을 보이는 의심스러운 hit 구름. 대부분 실제 측정값이 아니라 imputation된 값이 만든 것
+
+**더 나은 방법:**
+
+-   ✅ **먼저 filtering** — 예: 검정 전에 적어도 한 집단에서 시료의 70% 이상에서 검출된 단백질만 남김
+-   ✅ **결측 기전에 맞는 방법 선택** — MNAR에는 left-censored imputation(QRILC, MinProb), MAR에는 kNN 같은 방법. Perseus의 "정규분포에서 결측값 대체" = **MNAR** 방법 → 구분 없이 적용 x
+-   ✅ **또는 imputation 안 함** — MSstats, `limma`는 값을 채우는 대신 model 안에서 결측을 처리
+-   ✅ 결측 비율, filtering 방법, imputation 대상을 **항상 보고** → 그다음 imputation **없이도** 최상위 hit가 유지되는지 확인
+:::
+
+------------------------------------------------------------------------
+
+# 3. Affinity assay: Olink와 SomaScan 🩸 {#w6-s3}
+
+> 🔑 **핵심** — Affinity assay는 peptide를 재지 않고, 표적에 붙는 reagent(항체, aptamer)의 **결합**을 측정함. 따라서 본인의 연구에 맞게 MS와 affinity assay의 장단점을 고려하여 결정해야 함!
+
+## 1) 원리 {#w6-s3-1}
+
+### ① Dynamic range 문제 {#w6-s3-1-1}
 
 ![혈장의 농도 범위는 10자릿수를 넘음. 이를 모두 측정하는 단일 방법은 없음](/assets/img/w6/dynamic_range.png){fig-align="center"}
 
 -   혈장 = 임상적으로 가장 매력적인 시료이자 분석하기 가장 어려운 시료
 -   상위 20개 단백질 ≈ 전체 단백질 질량의 **99%** (albumin 하나가 약 절반)
 -   찾고 싶은 biomarker(cytokine, 조직 유출 단백질, 종양 유래 단백질)는 **10자릿수 이상 아래**
--   → Fractionation하지 않은 MS의 포괄 범위 ≈ 5–6자릿수 → 풍부한 단백질 제거(depletion), fractionation, enrichment 필요. 모두 변이와 비용을 늘림
 
-### ② Affinity platform {#w6-s2-5-2}
+→ Fractionation하지 않은 MS가 한 번에 잴 수 있는 범위는 약 5–6자릿수. 그래서 풍부한 단백질 제거(depletion), fractionation, enrichment가 필요하지만, 단계가 늘수록 시료 사이의 편차(variability)와 비용이 커짐 → 혈장에서 affinity assay를 많이 쓰는 이유
+
+### ② Olink와 SomaScan {#w6-s3-1-2}
 
 대규모 cohort 혈장 단백체학의 주류 기술 두 가지 — **둘 다 mass spectrometry를 쓰지 않음**:
 
 -   **Olink(PEA)** — 항체 한 쌍, **둘 다** 결합해야 신호 → 높은 특이도
--   **SomaScan** — 변형 DNA aptamer(SOMAmer)가 표적에 결합
+-   **SomaScan** — 변형 DNA **aptamer**(SOMAmer)가 표적에 결합. Aptamer = 특정 단백질에 단단히 붙도록 골라 낸 짧은 DNA·RNA 가닥, 항체 대신 쓰는 결합 reagent
 -   ✅ 수천 개(최대 약 11,000개) 단백질, pg/mL까지, 수 µL 시료로, biobank 규모. ❌ 미리 정의한 panel만
 -   ⚠️ 측정하는 것 = peptide 서열이 아니라 reagent에 대한 **결합**
 
@@ -279,166 +424,47 @@ Olink·SomaScan의 출력 = **결합 신호** → 농도 이외의 요인도 결
 | Isoform과 PTM | 검출 가능 | 일반적으로 구분 x |
 :::
 
-## 6) ⚠️ 시료 처리 {#w6-s2-6}
+## 2) Pre-processing {#w6-s3-2}
 
-단백체학의 많은 오류는 software가 아니라 실험실 단계에서 시작:
+![Affinity 분석 작업 흐름. Olink와 SomaScan은 신호를 읽는 방식이 다르지만 같은 log₂ 단백질 × 시료 행렬로 모임 → ① QC → ② 통계 검정. Spectrum, FDR, protein inference 단계는 없음](/assets/img/w6/affinity_pipeline.png){fig-align="center"}
 
--   **Keratin 오염** — 피부·머리카락의 keratin = 단백체학의 고전적인 오염물. 최상위 hit에 keratin → 실험실 단계의 문제 (QC: [§3.1](#w6-s3-1))
--   **Dynamic range** — 혈장에서 depletion 또는 fractionation을 안 했다면 → **albumin을 측정한 것** ([①](#w6-s2-5-1))
--   **보관과 freeze–thaw** — 혈장 proteome은 채혈관, 냉동까지 걸린 시간, freeze–thaw 횟수 같은 전처리 조건에 민감. ⚠️ Biobank 연구에서 집단 간 채취 protocol이 다르면 → **체계적인 교란요인**
--   **Digestion** — 불완전한 tryptic digestion은 시료마다 다름 → 실제 정량 잡음의 원인 (QC: missed cleavage, [§3.1](#w6-s3-1))
+-   MS와 다른 점: 측정할 단백질이 panel로 처음부터 정해져 있음 → spectrum 해석, target–decoy FDR, protein inference가 **없음**
+-   대신 할 일: 신호를 시료와 plate 사이에서 비교할 수 있게 맞추고, 검출한계 아래 값을 표시
+-   대부분 제조사 software가 처리 → 받는 값 = Olink **NPX**, SomaScan **RFU**
 
-![](/assets/img/w6/pitfalls.png){fig-align="center"}
+### ① QC {#w6-s3-2-1}
 
-------------------------------------------------------------------------
+-   **내부 대조군** — 시료마다 넣은 대조군(Olink: incubation·extension·detection control, SomaScan: hybridization control)이 기대에서 벗어나면 → 그 시료에 경고(flag)
+-   **검출한계 아래 비율** — 단백질마다 LOD 아래인 시료가 몇 %인지 ([③](#w6-s3-2-3))
+-   **Plate effect** — plate별 중앙값과 PCA → 시료가 plate별로 모이면 보정 필요 ([②](#w6-s3-2-2))
+-   **Bridge 시료** — 두 batch에 같이 넣은 시료의 값이 서로 맞는지
+-   MS처럼 절대 기준보다 같은 실험의 다른 시료와 비교 (🔗 [§2.2①](#w6-s2-2-1))
 
-# 3. Pre-processing: spectrum에서 단백질 행렬까지 🔢 {#w6-s3}
+### ② 정규화: NPX와 RFU {#w6-s3-2-2}
 
-> 🔑 **핵심** — 오류율을 아는 상태로 spectrum을 peptide에 대응 → peptide를 단백질로 묶음 → 시료마다 단백질당 값 하나 → 정규화된 행렬. 단계마다 QC를 확인하고, 빈칸을 어떻게 다룰지 결정
+-   **Olink NPX**(normalized protein expression) — 시료마다 extension control로 보정 → inter-plate control로 plate 사이를 맞춤 → log₂ 척도. **NPX가 1 크면 약 2배**
+-   **SomaScan RFU**(relative fluorescence unit) — hybridization control 보정 → plate 안 중앙값 보정 → calibrator 시료로 plate 사이 보정 → ANML(기준 집단에 맞춘 정규화) → 분석 전에 log₂ 변환
+-   시료를 plate에 무작위로 배치했다면 plate 중앙값을 맞추는 정규화도 가능 (아래 그림 a)
+-   ⚠️ 두 값 모두 **상대 단위** → 같은 단백질을 집단 사이에서 비교할 때만 의미. 단백질끼리 비교 x (아래 그림 c)
+-   ⚠️ Batch나 project가 다르면 값을 그대로 합칠 수 없음 → 양쪽에 같이 넣은 **bridge 시료**로 맞춤(bridge normalization)
 
-![단백체 분석 작업 흐름. Spectrum을 단백질 database에서 검색하고, 오류율을 관리하고, peptide를 단백질로 묶어 정량(pre-processing) → ① QC → ② 통계 검정](/assets/img/w6/proteomics_pipeline.png){fig-align="center"}
+![(a) Plate마다 값이 통째로 이동 → plate 사이 정규화로 맞춤. (b) 저존재량 단백질은 시료의 3분의 1 이상이 LOD 아래 — 숫자는 있지만 대부분 배경 잡음. (c) NPX는 assay마다 척도가 달라 단백질끼리 비교할 수 없음: 9와 3의 차이가 64배를 뜻하지 않음 (시뮬레이션)](/assets/img/w6/affinity_qc.png){fig-align="center"}
 
--   검색 software(MaxQuant, FragPipe, DIA-NN, Spectronaut)가 2–5단계를 한 번에 수행 → 출력 = **단백질 × 시료 intensity 행렬**
--   ⚠️ 모든 행렬에는 그 과정에서 내린 결정이 담김: FDR 기준([§3.2](#w6-s3-2)), 공유 peptide 처리([§3.3](#w6-s3-3)), peptide 요약 방식([§3.4](#w6-s3-4)), 시료 정규화([§3.5](#w6-s3-5)), 빈칸 처리([§3.6](#w6-s3-6))
+### ③ 검출한계(LOD) {#w6-s3-2-3}
 
-## 1) QC {#w6-s3-1}
-
-단계마다 그 단계의 지표로 확인:
-
--   **LC–MS run** — total ion current(TIC)와 retention time: 모든 run에서 chromatography와 장비가 똑같이 작동했나? Mass error: 장비 보정이 유지되나?
--   **식별(identification)** — run당 PSM(peptide–spectrum match), peptide, 단백질 수 → 다른 run보다 크게 낮은 run = 문제 run. **Missed cleavage** — trypsin이 K/R를 자르지 못한 peptide의 비율 → digestion 효율
--   **오염물** — keratin, trypsin 자체, 조직 시료 속 혈액 단백질. 한 시료에서만 높음 → 생물학이 아니라 시료 처리 문제
--   **정량** — 시료별 결측 비율, **pooled QC 시료**(모든 시료를 섞어 batch 내내 반복 주입)의 CV → 기술적 잡음은 생물학적 변이보다 충분히 작아야 함
--   **시료 전체 보기** — intensity 분포, 시료 간 상관, PCA (🔗 [W4 §3.4](w4_transcriptomics.qmd#w4-s3-4)) → 이상 시료, batch, run 순서에 따른 drift
-
-![(a) 한 run만 다른 run의 절반 정도 단백질을 식별 → 쓰기 전에 원인부터 찾기. (b) 한 시료만 keratin이 많음 → 생물학이 아니라 시료 처리 문제. (c) 반복 주입한 pooled QC 시료 = 기술적 잡음. 반복 시료 사이의 변이보다 충분히 작아야 함 (예시 수치)](/assets/img/w6/prot_qc.png){fig-align="center"}
-
-::: {.callout-note collapse="true" icon=false}
-## 🔍 더 알아보기 — QC 지표 자세히
-
-| 단계 | 지표 | 알려주는 것 | 경고 신호 |
-|------------------|------------------|------------------|------------------|
-| **LC–MS run** | TIC, retention time | Chromatography가 안정적이었나 | 한 run의 곡선이 밀리거나 크게 낮음 |
-| **LC–MS run** | Mass error (ppm) | 장비 보정 | Batch가 진행되며 0에서 멀어짐 |
-| **식별** | Run당 PSM / peptide / 단백질 수 | Run과 검색이 제대로 되었나 | 다른 run보다 확연히 적음 |
-| **식별** | Missed cleavage | Digestion이 완전했나 | 다른 시료보다 높음 |
-| **오염물** | Keratin, trypsin 비율 | 시료 처리 | 한 시료에서만 높음 |
-| **정량** | 시료별 결측 비율 | 검출 깊이 | 다른 시료보다 훨씬 높음 |
-| **정량** | Pooled QC 시료의 CV | 기술적 재현성 | 반복 시료 사이 CV에 가까움 |
-| **시료 전체 보기** | 상관, PCA | 이상 시료, batch effect | 시료가 run 날짜나 TMT set별로 모임 |
-
--   어떤 절대 기준보다 **같은 실험의 다른 run과의 비교**가 더 중요
--   도구: 검색 software 자체의 report(MaxQuant, DIA-NN), MaxQuant 결과용 PTXQC
-:::
-
-## 2) Target–decoy FDR {#w6-s3-2}
-
--   **질문** — peptide–spectrum match가 진짜인지 어떻게 아나?
--   **방법** — 같은 spectrum을 역순 또는 뒤섞은 서열로 만든 **decoy** database에도 검색 → decoy match는 정의상 거짓 → decoy hit 비율로 FDR(false discovery rate) 추정
--   관례: **1% FDR**
--   ⚠️ *Peptide* 수준 1% FDR ≠ *단백질* 수준 1% FDR
-
-![시뮬레이션한 자료](/assets/img/w6/target_decoy.png){fig-align="center"}
-
-::: {.callout-note collapse="true" icon=false}
-## 🔍 더 알아보기 — 단백질 수준 오류가 더 큰 이유
-
--   Target hit의 FDR = 특정 score threshold **이상**에서 나온 decoy hit의 비율로 추정
--   단백질 수준에서는 오류가 **누적**
--   ⚠️ Peptide 하나만으로 식별한 단백질 = 신뢰도 가장 낮음
-:::
-
-## 3) ⚠️ 단백질 추론 {#w6-s3-3}
-
-![Peptide는 단백질에 일대일로 대응하지 않음](/assets/img/w6/protein_inference.png){fig-align="center"}
-
--   관련 단백질(paralogue, isoform, family 구성원) 사이에 **공유되는** peptide가 많음
--   공유 peptide만 검출 → 여러 단백질이 자료와 똑같이 잘 맞음
--   Software는 **protein group**으로 보고 — 구분할 수 없는 단백질 집합 + 대표 이름 하나
--   ✅ 관심 단백질 → 단백질 특이적인 **unique peptide**가 몇 개나 뒷받침하는지 확인
-
-::: {.callout-warning collapse="true"}
-## 공유 peptide와 protein group
-
-⚠️ Group의 대표 accession 하나만 결과표, 그림, 초록에 전달되는 경우가 많음
-
-**관심 단백질에서 확인할 것:**
-
--   **Unique peptide**가 몇 개나 뒷받침하나? 하나는 약함, 두 개가 흔히 쓰는 최소 기준
--   Group의 일부로 보고되었나? 그렇다면 구성원은?
--   다른 group 구성원이 실제 단백질이어도 생물학적 설명이 유지되나?
-:::
-
-## 4) 단백질 정량 {#w6-s3-4}
-
--   단백질 하나는 여러 peptide를 통해 관찰 → peptide intensity를 **시료당 값 하나**로 요약해야 함
--   Peptide마다 이온화 효율이 크게 다름 → 같은 단백질 안에서도 원래 높이가 100배까지 차이 → 원래 값의 합이 아니라 **시료 간 pattern**을 요약
--   흔히 쓰는 방법 — **MaxLFQ**(label-free, 시료 간 peptide 비율로 계산), **Tukey median polish**(MSstats). TMT: peptide별 reporter ion intensity를 단백질별로 합산
--   ✅ Protein group에 고유한 peptide만 사용 — 공유 peptide는 여러 단백질의 신호를 섞음([§3.3](#w6-s3-3))
-
-![(a) 한 단백질의 peptide 다섯 개. 이온화 효율이 달라 높이는 다르지만 처리군에서 함께 올라감. Peptide 5는 대조군 두 개에서 너무 약해 보이지 않음. (b) Median polish로 peptide 효과를 빼면 시료당 값 하나가 남음 — peptide 하나가 빠진 시료도 추정 가능 (시뮬레이션)](/assets/img/w6/peptide_to_protein.png){fig-align="center"}
-
-## 5) 정규화 {#w6-s3-5}
-
--   원래 intensity는 극도로 치우친 분포 → **log₂ 변환**: 분포가 대략 대칭이 되고, 2배 차이는 척도 어디에서나 +1
--   시료마다 넣은 양이 다름 → 한 시료의 모든 단백질이 함께 이동 → log intensity의 **median centering**으로 시료를 맞춤 (더 강한 대안 = quantile normalization)
--   Intensity는 **count가 아니라 연속형** → RNA-seq의 negative binomial 방법(🔗 [W4 §4.3](w4_transcriptomics.qmd#w4-s4-3))은 적용 x
--   ⚠️ TMM·RLE와 같은 가정 — **대부분의 단백질은 변하지 않음**. 한 단백질이 지배적이거나 시료 종류가 크게 다르면 모든 값이 왜곡 (🔗 [W4 §3.3②](w4_transcriptomics.qmd#w4-s3-3-2))
--   TMT — set 안에서 정규화한 뒤, 공통 reference channel로 set 사이를 정렬([§4.3](#w6-s4-3))
-
-![(a) 원래 intensity: 소수의 풍부한 단백질이 축을 늘려 나머지가 0 근처에 몰림. (b) log₂ 척도에서는 분포가 대략 대칭. (c) 넣은 양이 다른 시료는 통째로 이동, median centering으로 맞춤 (시뮬레이션)](/assets/img/w6/prot_norm.png){fig-align="center"}
-
-## 6) 결측값 {#w6-s3-6}
-
--   단백체 matrix에는 흔히 **20–50%의 결측값** — RNA-seq 분석가는 놀라지만 단백체 분석가에게는 정상
--   **차이** — sequencing은 0을 셈, MS는 아무것도 기록하지 못함
--   💡 빈칸 = 대개 "너무 적어서 검출 못 함" → 빈칸을 함부로 채우면 fold change가 부풀려지고 위양성이 만들어짐
-
-![왼쪽: 결측 여부는 존재량에 따라 달라짐. 오른쪽: 이를 무시하고 빈칸을 채웠을 때의 결과 (시뮬레이션)](/assets/img/w6/missing_values.png){fig-align="center"}
-
-### ① 두 종류의 결측 {#w6-s3-6-1}
-
--   **MNAR**(missing not at random) — 단백질이 검출한계 아래라서 빠짐 → 결측 자체가 존재량이 낮았음을 알려주는 **정보**
--   **MAR / MCAR**(missing at random) — 우연히 빠짐: DDA가 선택하지 않았거나 그 run에서 peptide의 retention time이 좋지 않았음 → 정보 없음
--   ⚠️ 실제 자료 = 두 종류가 섞여 있음. 그 비율은 존재량에 크게 좌우 — 왼쪽 패널이 바로 이것
-
-### ② ⚠️ Imputation {#w6-s3-6-2}
-
--   **Imputation** = 결측값을 추정값으로 채워 넣기
--   ⚠️ 작은 상수로 채우면 → 검출한계 부근 단백질의 **fold change가 모두 부풀려짐**: 작은 실제 변화는 크게 보이고, 변화가 전혀 없는 단백질 일부는 "매우 유의한" hit가 됨 = **위양성**
--   ✅ 먼저 filtering, 결측 종류에 맞는 방법 선택, imputation **없이도** 최상위 hit가 유지되는지 확인
-
-![위 그림과 같은 시뮬레이션 자료](/assets/img/w6/imputation.png){fig-align="center"}
-
-::: {.callout-warning collapse="true"}
-## 단백체학 위양성을 만들어 내는 가장 흔한 방법
-
-**과정:**
-
--   결측값을 작은 상수 또는 관측된 최소값으로 대체
--   → 모든 대조군에서 검출되고 환자군에서는 전혀 검출되지 않은 단백질 → 매우 크고 극도로 유의한 fold change
--   → 그 fold change의 크기를 정하는 것은 자료가 아니라 내가 고른 상수
--   → **검출한계 부근의 모든 단백질에서** 같은 현상
-
-**특징적인 양상** — volcano plot에 큰 fold change와 높은 유의성을 보이는 의심스러운 hit 구름. 대부분 실제 측정값이 아니라 imputation된 값이 만든 것
-
-**더 나은 방법:**
-
--   ✅ **먼저 filtering** — 예: 검정 전에 적어도 한 집단에서 시료의 70% 이상에서 검출된 단백질만 남김
--   ✅ **결측 기전에 맞는 방법 선택** — MNAR에는 left-censored imputation(QRILC, MinProb), MAR에는 kNN 같은 방법. Perseus의 "정규분포에서 결측값 대체" = **MNAR** 방법 → 구분 없이 적용 x
--   ✅ **또는 imputation 안 함** — MSstats, `limma`는 값을 채우는 대신 model 안에서 결측을 처리
--   ✅ 결측 비율, filtering 방법, imputation 대상을 **항상 보고** → 그다음 imputation **없이도** 최상위 hit가 유지되는지 확인
-:::
+-   **LOD**(limit of detection) = 배경 신호(negative control)와 구분할 수 있는 가장 낮은 값. Assay마다, plate마다 다름
+-   ⚠️ MS의 결측값(🔗 [§2.2⑥](#w6-s2-2-6))과 다름: affinity assay는 LOD 아래에서도 **숫자를 냄** → 값은 있지만 대부분 배경 잡음 (위 그림 b)
+-   ✅ 단백질마다 LOD 아래 비율 확인 → 대부분이 LOD 아래인 단백질은 빼거나 따로 해석. 남긴다면 LOD 처리 방식에 따라 결과가 바뀌는지 확인
 
 ------------------------------------------------------------------------
 
 # 4. 통계 분석: 차등 존재량 검정 📊 {#w6-s4}
 
-> 🔑 **핵심** — RNA-seq 차등발현(🔗 [W4 §4](w4_transcriptomics.qmd#w4-s4))과 같은 논리를 연속형 log intensity, 더 적은 단백질 수, 작은 n에 적용 → 단백질마다 선형 model, 분산은 단백질 사이에서 빌려 옴
+> 🔑 **핵심** — RNA-seq 차등발현(🔗 [W4 §4](w4_transcriptomics.qmd#w4-s4))과 같은 논리를 연속형 log 값(MS intensity, NPX, log₂ RFU), 더 적은 단백질 수, 작은 n에 적용 → 단백질마다 선형 model, 분산은 단백질 사이에서 빌려 옴
 
 ## 1) RNA-seq과의 차이 {#w6-s4-1}
 
--   **① 연속형 intensity** — log₂ intensity는 대략 정규분포 → negative binomial이 아니라 선형 model(t-test 계열) ([§3.5](#w6-s3-5))
+-   **① 연속형 값** — log₂ intensity(MS)와 NPX·log₂ RFU(affinity)는 대략 정규분포 → negative binomial이 아니라 선형 model(t-test 계열) ([§2.2⑤](#w6-s2-2-5))
 -   **② 더 적은 feature** — 보통 유전자 20,000개가 아니라 **단백질 3,000–9,000개** → FDR 보정은 여전히 필수, 다중검정 부담은 더 작음
 -   **③ 작은 n과 큰 변이** → `limma`(moderated t-statistic)와 **MSstats**가 표준 도구
 
@@ -454,13 +480,13 @@ Olink·SomaScan의 출력 = **결합 신호** → 농도 이외의 요인도 결
 -   **`limma`** — 단백질마다 log intensity에 선형 model을 맞춘 뒤, 각 단백질의 분산을 전체 단백질의 전형적인 값 쪽으로 당김 = **moderated t-statistic**
 -   DESeq2의 dispersion shrinkage와 같은, feature 사이에서 정보를 빌리는 방법 (🔗 [W4 §4.3④](w4_transcriptomics.qmd#w4-s4-3-4))
 -   ✅ 우연히 작게 보이는 분산을 끌어올림 → 가짜 hit는 줄고 진짜 hit는 늘어남
--   **MSstats** — **peptide 수준** intensity에서 시작: peptide를 요약하고([§3.4](#w6-s3-4)) peptide → 단백질 구조를 명시적으로 model
+-   **MSstats** — **peptide 수준** intensity에서 시작: peptide를 요약하고([§2.2④](#w6-s2-2-4)) peptide → 단백질 구조를 명시적으로 model
 
 ![(a) 3 vs 3 시료에서는 단백질마다 따로 구한 SD가 실제값 주위로 넓게 흩어짐. limma는 극단값을 전형적인 값 쪽으로 당김. (b) 그 결과 5% FDR에서 찾아낸 변화 (시뮬레이션)](/assets/img/w6/prot_stats.png){fig-align="center"}
 
 ## 3) Batch와 설계 {#w6-s4-3}
 
--   90개 시료를 분석하는 18-plex TMT 실험 → **5개 set**(batch) 필요. DIA cohort는 몇 주에 걸쳐 측정 → run 순서에 따른 drift
+-   90개 시료를 분석하는 18-plex TMT 실험 → **5개 set**(batch) 필요. DIA cohort는 몇 주에 걸쳐 측정 → run 순서에 따른 drift. Olink·SomaScan은 96-well plate 단위로 측정 → plate가 batch
 -   ⚠️ 환자군과 대조군이 batch에 불균형하게 분배 → 🔗 [W1 §4.3](w1_intro.qmd#w1-s4-3)의 교란 문제가 그대로 재현
 -   ✅ **실험 전에** — 시료를 set과 run 순서에 무작위 배치. 모든 TMT set에 **공통 reference channel**, run 내내 pooled QC 시료 포함
 -   ✅ **Model 안에서** — RNA-seq처럼 batch를 설계에 포함(`~ batch + group`) (🔗 [W4 §4.4](w4_transcriptomics.qmd#w4-s4-4))
@@ -489,6 +515,7 @@ Olink·SomaScan의 출력 = **결합 신호** → 농도 이외의 요인도 결
 -   ⚠️ MS는 **풍부한 단백질부터** 봄 — ribosome, 대사 효소, proteasome. 수용체와 전사인자는 거의 검출되지 않음
 -   → 유전체 전체와 비교하면 검출된 단백질로 만든 *어떤* 목록이든 ribosome과 glycolysis에 "농축"된 것처럼 보임
 -   ✅ **Background = 이 실험에서 정량된 모든 단백질**, 유전체 전체가 아님
+-   ✅ Olink·SomaScan이라면 background = **panel에 있는 단백질** — panel 자체가 이미 골라 놓은 목록
 -   💡 한 복합체의 단백질은 함께 변하는 경우가 많음 → 복합체 수준(CORUM), 상호작용 network(STRING) 관점이 단백체학에 잘 맞음
 
 ![(a) 각 gene set 중 MS가 검출하는 비율. (b) 검출된 단백질에서 무작위로 고른 300개 — 생물학적 의미는 전혀 없음 — 가 유전체 전체를 background로 하면 ribosome과 glycolysis에 농축된 것처럼 보이고, 검출된 단백질을 background로 하면 아무것도 나오지 않음 (시뮬레이션)](/assets/img/w6/prot_background.png){fig-align="center"}
@@ -537,7 +564,7 @@ Mendelian rand. (W2) → 그 단백질이 질병에 인과적으로 영향을 �
 
 ⚠️ 구분할 것:
 
--   ***cis*****-pQTL** — 단백질 자체의 유전자 근처에 있는 변이. 강한 근거, 하지만 **epitope effect 확인 필요** ([§2.5②](#w6-s2-5-2))
+-   ***cis*****-pQTL** — 단백질 자체의 유전자 근처에 있는 변이. 강한 근거, 하지만 **epitope effect 확인 필요** ([§3.1②](#w6-s3-1-2))
 -   ***trans*****-pQTL** — 다른 위치의 변이. 조절자 또는 제거 기전처럼 생물학적으로 흥미롭지만 해석은 더 어려움
 :::
 
@@ -566,7 +593,7 @@ Mendelian rand. (W2) → 그 단백질이 질병에 인과적으로 영향을 �
 -   **단일세포 MS**(SCoPE2, plexDIA) — 세포당 수백~수천 개 단백질. Run당 세포 수는 단일세포 RNA-seq보다 훨씬 적음 (🔗 [W5](w5_singlecell.qmd))
 -   **항체 기반, 세포 단위** — flow cytometry와 mass cytometry(CyTOF): 수백만 세포에서 수십 개 단백질. CITE-seq: DNA barcode를 붙인 항체를 RNA와 함께 읽음
 -   **공간** — imaging mass cytometry, CODEX: 조직 절편에서 40개 이상 단백질을 세포 해상도로. MALDI imaging MS: 비표적, 해상도는 더 낮음
--   ⚠️ 항체 기반 방법 = **결합**을 측정하는 **미리 정의한 panel** — affinity assay와 같은 주의점 ([§2.5](#w6-s2-5))
+-   ⚠️ 항체 기반 방법 = **결합**을 측정하는 **미리 정의한 panel** — affinity assay와 같은 주의점 ([§3](#w6-s3))
 
 ------------------------------------------------------------------------
 
@@ -575,13 +602,14 @@ Mendelian rand. (W2) → 그 단백질이 질병에 인과적으로 영향을 �
 -   유전자 전체에서 mRNA가 설명하는 것 = 단백질 존재량의 약 5분의 1 → **단백질에 관한 주장이라면 단백질을 측정**
 -   Bottom-up MS = **peptide를 측정**하고 단백질을 추론. MS1 = 온전한 peptide의 질량과 양, MS2 = 절편의 질량으로 읽는 서열
 -   DDA = 가장 강한 precursor만 MS2로 → 확률적으로 일부를 놓침. DIA = 모든 peptide를 MS2로 → 결측 훨씬 적음. Targeted MS = 검증용
--   LFQ, TMT, SILAC = 시료를 *언제* 합치는지가 다름. ⚠️ TMT는 ratio를 압축, batch는 무작위화 필요
--   혈장의 dynamic range는 10자릿수보다 넓음, 상위 20개 단백질이 질량의 약 99%. ⚠️ Affinity platform(Olink, SomaScan)은 **결합**을 측정 → 교차반응, epitope 변이가 중요
--   Pre-processing = database search → target–decoy FDR → protein group → 단백질 값 → log₂와 정규화. QC는 **단계별로**, 다른 run과 비교해 확인
+-   LFQ, TMT, SILAC = 시료를 구분하는 방법과 *언제* 합치는지가 다름. ⚠️ TMT는 ratio를 압축, batch는 무작위화 필요
+-   MS pre-processing = database search → target–decoy FDR → protein group → 단백질 값 → log₂와 정규화. QC는 **단계별로**, 다른 run과 비교해 확인
 -   ⚠️ **단백질 추론은 실제로 모호함** → unique peptide 수, 관심 단백질이 group으로 보고되었는지 확인
--   ⚠️ 결측값은 대부분 MNAR → imputation 전에 filtering, imputation 없이도 hit가 유지되는지 확인
--   통계 = RNA-seq과 같은 논리, 연속형 intensity와 작은 n에 맞춰 조정 → `limma`, MSstats. Batch는 설계에 포함
--   ⚠️ 유전체 전체를 background로 한 enrichment는 풍부한 housekeeping 단백질에 유리 → **검출된 단백질**을 background로
+-   ⚠️ MS의 결측값은 대부분 MNAR → imputation 전에 filtering, imputation 없이도 hit가 유지되는지 확인
+-   혈장의 dynamic range는 10자릿수보다 넓음, 상위 20개 단백질이 질량의 약 99%. ⚠️ Affinity platform(Olink, SomaScan)은 **결합**을 측정 → 교차반응, epitope 변이가 중요
+-   Affinity pre-processing = 대조군 보정 → plate 정렬 → NPX 또는 log₂ RFU. Inference는 없지만 LOD 아래 값과 plate·batch 차이를 확인. NPX는 상대 단위
+-   통계 = RNA-seq과 같은 논리, 연속형 값과 작은 n에 맞춰 조정 → `limma`, MSstats. Batch(TMT set, plate)는 설계에 포함
+-   ⚠️ Enrichment의 background = 검출된 단백질(MS) 또는 panel(affinity), 유전체 전체가 아님
 -   pQTL = GWAS hit에서 유전적으로 검증된 약물 표적으로 이어지는 사슬의 완성
 
 ------------------------------------------------------------------------
@@ -591,21 +619,27 @@ Mendelian rand. (W2) → 그 단백질이 질병에 인과적으로 영향을 �
 | 용어 | 한 줄 설명 |
 |-------------------------|------------------------------------------------|
 | Bottom-up proteomics | 단백질을 peptide로 분해한 뒤 측정하는 방법 |
-| Tryptic peptide | K/R 뒤에서 절단되어 만들어진 절편 |
-| MS1 / MS2 | Precursor survey scan / fragment scan |
+| Tryptic peptide | Trypsin이 K/R 뒤를 잘라 만든 peptide |
+| Spectrum | 가로 m/z, 세로 신호 세기로 그린 질량 측정 결과 |
+| MS1 / MS2 | 온전한 peptide의 질량을 재는 scan / 절편의 질량을 재는 scan |
 | Precursor | MS1에서 본 온전한 peptide 이온, MS2로 보낼 후보 |
 | Fragmentation | MS2에서 절편의 질량을 재려고 peptide를 충돌로 깨뜨리는 과정 |
 | PSM | Peptide–spectrum match: spectrum 하나를 peptide 하나에 대응한 것 |
 | Protein inference | Peptide가 어느 단백질에서 왔는지 결정하는 과정 |
 | Protein group | 구분할 수 없어 함께 보고되는 단백질 집합 |
-| DDA / DIA | Data-dependent / data-independent acquisition |
+| DDA / DIA | 신호가 강한 peptide만 MS2로 보내는 방식 / m/z 구간 안의 peptide를 모두 MS2로 보내는 방식 |
 | PRM / MRM | 미리 정의한 목록을 측정하는 targeted acquisition |
-| LFQ | Label-free quantification |
-| TMT / iTRAQ | 하나의 run에서 multiplex하는 isobaric chemical label |
-| SILAC | Heavy amino acid를 이용한 metabolic labelling |
+| LFQ | Label-free quantification: 표지 없이 시료마다 따로 측정해, 같은 peptide의 MS1 봉우리 면적을 비교 |
+| TMT / iTRAQ | 시료마다 총질량이 같은 tag를 붙여 한 run에서 측정, MS2의 reporter ion 높이로 시료별 양을 구분 |
+| Reporter ion | TMT tag가 MS2에서 떨어져 나온 작은 이온, 시료마다 질량이 다름 |
+| SILAC | 보통/무거운 동위원소 아미노산으로 키운 세포를 섞어, MS1의 질량 차이로 시료를 구분 |
 | Pooled QC 시료 | 모든 시료를 섞어 반복 측정하는 시료, 기술적 잡음 측정용 |
 | MNAR / MAR | 낮은 존재량 때문에 결측 / 우연에 의한 결측 |
 | Dynamic range | 가장 많은 단백질과 가장 적은 단백질 사이의 범위 |
+| Aptamer | 특정 단백질에 단단히 붙도록 골라 낸 짧은 DNA·RNA 가닥 (SomaScan의 SOMAmer) |
+| NPX | Olink의 log₂ 상대 단위, 1 크면 약 2배 |
+| RFU | SomaScan의 형광 신호 단위, 보통 log₂로 변환해 분석 |
+| LOD | 검출한계: 배경 신호와 구분할 수 있는 가장 낮은 값 |
 | pQTL | 단백질 양과 연관된 변이 |
 | Phosphoproteomics | Phosphopeptide를 농축하여 측정하는 분석 |
 
@@ -620,6 +654,7 @@ Mendelian rand. (W2) → 그 단백질이 질병에 인과적으로 영향을 �
 | MaxLFQ | 시료 간 peptide 비율로 계산하는 label-free 단백질 값 |
 | Ratio compression | Co-isolation 때문에 TMT ratio가 1 방향으로 당겨지는 현상 |
 | PEA | Olink의 dual-antibody DNA readout |
+| Bridge 시료 | 두 batch에 함께 넣어 batch 사이 값을 맞추는 시료 |
 :::
 
 ------------------------------------------------------------------------
@@ -650,7 +685,9 @@ Nesvizhskii AI, Aebersold R. [*Interpretation of shotgun proteomic data: the pro
 
 Geyer PE, et al. [*Revisiting biomarker discovery by plasma proteomics.*](https://pubmed.ncbi.nlm.nih.gov/?term=Revisiting+biomarker+discovery+by+plasma+proteomics) Mol Syst Biol. 2017.\
 Sun BB, et al. [*Plasma proteomic associations with genetics and health in the UK Biobank.*](https://doi.org/10.1038/s41586-023-06592-6) Nature. 2023.\
-Katz DH, et al. [*Proteomic profiling platforms head to head: comparison of Olink and SomaScan.*](https://pubmed.ncbi.nlm.nih.gov/?term=Proteomic+profiling+platforms+head+to+head%3A+comparison+of+Olink+and+SomaScan) Cell Rep Med. 2022.
+Katz DH, et al. [*Proteomic profiling platforms head to head: comparison of Olink and SomaScan.*](https://pubmed.ncbi.nlm.nih.gov/?term=Proteomic+profiling+platforms+head+to+head%3A+comparison+of+Olink+and+SomaScan) Cell Rep Med. 2022.\
+Wik L, et al. [*Proximity extension assay in combination with next-generation sequencing for high-throughput proteome-wide analysis.*](https://pubmed.ncbi.nlm.nih.gov/?term=Proximity+extension+assay+in+combination+with+next-generation+sequencing+for+high-throughput+proteome-wide+analysis) Mol Cell Proteomics. 2021.\
+Gold L, et al. [*Aptamer-based multiplexed proteomic technology for biomarker discovery.*](https://pubmed.ncbi.nlm.nih.gov/?term=Aptamer-based+multiplexed+proteomic+technology+for+biomarker+discovery) PLoS One. 2010.
 
 ### 단일세포 단백체학
 

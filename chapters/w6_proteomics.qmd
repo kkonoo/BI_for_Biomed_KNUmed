@@ -14,13 +14,13 @@ execute:
 By the end of this chapter you should be able to:
 
 -   Explain why mRNA is not a proxy for protein
--   Describe the bottom-up MS workflow — measure peptides, infer proteins
--   Tell DDA, DIA and targeted acquisition apart, and LFQ, TMT and SILAC
--   Say when to use mass spectrometry and when to use an affinity platform
--   Follow the pipeline from spectra to a protein matrix, and spot a problem run from its QC metrics
+-   Describe the bottom-up MS workflow, and what MS1 and MS2 each measure
+-   Tell DDA, DIA and targeted acquisition apart, and how LFQ, TMT and SILAC tell samples apart
+-   Follow the MS pipeline from spectra to a protein matrix, and spot a problem run from its QC metrics
 -   ⚠️ Explain the protein inference problem and what a "protein group" means
--   ⚠️ Explain why proteomics data has missing values, and why naive imputation is dangerous
--   Explain how differential abundance is tested (`limma`, MSstats), and why enrichment needs the detected proteome as its background
+-   ⚠️ Explain why MS data has missing values, and why naive imputation is dangerous
+-   Say when to use an affinity platform, and how its data (NPX, RFU, LOD) are processed
+-   Explain how differential abundance is tested (`limma`, MSstats), and why enrichment needs the detected proteins as its background
 :::
 
 > 🤔 **Motivating question**\
@@ -63,7 +63,7 @@ Steps between mRNA and protein that change the amount — or the activity:
 -   **Protein half-life** — minutes to days → a stable protein accumulates from a modest transcript
 -   **Post-translational control** — modification (phosphorylation and others), cleavage, localisation → changes activity with no change in abundance at all
 
-![Three steps after the mRNA. More ribosomes make more protein, faster decay leaves less, and phosphorylation changes activity at the same amount (🔗 the same figure as W4 §1.3).](/assets/img/w6/mrna_to_protein.png){fig-align="center"}
+![Three steps after the mRNA. More ribosomes make more protein, faster decay leaves less, and phosphorylation changes activity at the same amount.](/assets/img/w6/mrna_to_protein.png){fig-align="center"}
 
 ::: {.callout-note collapse="true" icon=false}
 ## 🔍 Going further — localisation and complex stoichiometry
@@ -72,31 +72,22 @@ Steps between mRNA and protein that change the amount — or the activity:
 -   **Complex stoichiometry** — unassembled subunits are degraded → abundance set by the limiting partner
 :::
 
-::: {.callout-important collapse="true"}
-## The practical rule
-
-Whenever a conclusion is *about protein* — a drug target, a biomarker, a signalling event —
-
-→ **mRNA evidence is a hypothesis, not a result**
-:::
-
 ------------------------------------------------------------------------
 
-# 2. Techniques: Mass Spectrometry and Affinity Assays ⚗️ {#w6-s2}
+# 2. Mass Spectrometry ⚗️ {#w6-s2}
 
-> 🔑 **Core idea** — MS does not measure whole proteins directly. It cuts them into peptides, weighs the peptides and their fragments, and **infers** the proteins. Affinity assays measure **binding** to a reagent. So weigh the strengths and weaknesses of each technique against your own study before you choose!
+> 🔑 **Core idea** — MS does not measure whole proteins directly. It cuts them into peptides, weighs the peptides and their fragments, and **infers** the proteins
 
--   **Mass spectrometry** — how it works ([§2.1](#w6-s2-1)–[§2.2](#w6-s2-2)), which peptides go to MS2 ([§2.3](#w6-s2-3)), how samples are compared ([§2.4](#w6-s2-4))
--   **Affinity assays** — when the sample is plasma and the cohort is a biobank ([§2.5](#w6-s2-5))
--   **Sample handling** — what goes wrong before any instrument runs ([§2.6](#w6-s2-6))
+## 1) Principle {#w6-s2-1}
 
-## 1) Bottom-up mass spectrometry {#w6-s2-1}
+### ① Bottom-up mass spectrometry {#w6-s2-1-1}
 
 ![What is actually measured: the masses of peptides and their fragments. Software infers the proteins.](/assets/img/w6/bottomup_msms.png){fig-align="center"}
 
 -   Intact proteins are too large and heterogeneous to measure well → cut them into **peptides** with trypsin (cuts after lysine and arginine) = **bottom-up** proteomics
 -   Peptides separated by liquid chromatography → weighed (**MS1**) → broken into fragments, and the fragments weighed (**MS2**)
 -   The pattern of fragment masses matched to a peptide sequence in a database → proteins **inferred** from the peptides
+-   So the instrument weighs twice: MS1 → which masses are there, and how much ([②](#w6-s2-1-2)); MS2 → which sequence it is ([③](#w6-s2-1-3))
 
 ::: {.callout-note collapse="true" icon=false}
 ## 🔍 Going further — the seven steps
@@ -117,30 +108,27 @@ Every step from ④ onwards is **inference**
 
 -   You observe the masses of peptides and their fragments
 -   The protein identity is a **conclusion drawn from them**
--   → [§3.3](#w6-s3-3) explains why that conclusion is sometimes ambiguous
+-   → [§2.2③](#w6-s2-2-3) explains why that conclusion is sometimes ambiguous
 :::
 
-## 2) MS1 and MS2 {#w6-s2-2}
+### ② MS1 {#w6-s2-1-2}
 
--   The instrument weighs twice: the intact peptide (**MS1**), then the fragments after breaking it (**MS2**)
--   MS1 → which masses are there, and how much. MS2 → which sequence it is
-
-### ① MS1 {#w6-s2-2-1}
-
--   An **MS1 scan** weighs everything eluting from the LC at that moment, as m/z (mass ÷ charge)
+-   An **MS1 scan** weighs everything eluting from the LC at that moment
+-   The result is a graph of m/z (mass ÷ charge) against signal intensity = a **spectrum**
 -   One peak = one intact peptide (the **precursor**). Peak height = how much is eluting right now
--   MS1 repeats every few seconds → the same peptide traces a peak over retention time → its area = the amount of that peptide → the basis of label-free quantification (LFQ, [§2.4](#w6-s2-4))
+-   MS1 repeats every few seconds → the same peptide traces a peak over retention time → its area = the amount of that peptide → the basis of label-free quantification (LFQ, [⑤](#w6-s2-1-5))
 -   ⚠️ Mass alone does not give the sequence: the same amino acids in a different order weigh the same → MS2 is needed
 
-![(a) One MS1 scan. One peak = one intact peptide; its height = how much is eluting at that moment. The red peptide is picked and sent to MS2 (②). (b) Measured scan after scan, the same peptide traces a peak; its area is the amount of that peptide (illustrative numbers).](/assets/img/w6/ms1_scan.png){fig-align="center"}
+![(a) One MS1 scan. One peak = one intact peptide; its height = how much is eluting at that moment. The red peptide is picked and sent to MS2 (③). (b) Measured scan after scan, the same peptide traces a peak; its area is the amount of that peptide (illustrative numbers).](/assets/img/w6/ms1_scan.png){fig-align="center"}
 
-### ② MS2 {#w6-s2-2-2}
+### ③ MS2 {#w6-s2-1-3}
 
 -   One peptide picked from MS1 is isolated and collided with gas molecules → bonds along its backbone break, giving **fragments** = **fragmentation**
 -   There are many copies of the peptide, and each copy breaks at a different place → fragments that differ in length one amino acid at a time
 -   **The mass difference between two fragments one residue apart = the mass of that amino acid** → reading these differences in turn gives the sequence
+-   💡 The same idea as Sanger sequencing (🔗 [W1 §2.1①](w1_intro.qmd#w1-s2-1-1)): make pieces that differ in length one unit at a time, and read one letter from each neighbouring pair. The difference — in Sanger the fluorescent label at the end of a piece names the base; in MS2 the mass difference itself names the amino acid
 
-![MS2 of LVNEVTEFAK, the peptide picked in ① (a tryptic peptide of albumin). m/z values are calculated; peak heights are illustrative.](/assets/img/w6/ms2_ladder.png){fig-align="center"}
+![MS2 spectrum of LVNEVTEFAK, the peptide picked in ② (a tryptic peptide of albumin). m/z values are calculated; peak heights are illustrative.](/assets/img/w6/ms2_ladder.png){fig-align="center"}
 
 ::: {.callout-note collapse="true" icon=false}
 ## 🔍 Going further — b and y ions, and how search engines read spectra
@@ -151,13 +139,13 @@ Every step from ④ onwards is **inference**
 -   💡 In practice a search engine does not read sequences *de novo* → it generates theoretical spectra for every peptide in a database and scores the match
 :::
 
-## 3) Acquisition: DDA, DIA and targeted {#w6-s2-3}
+### ④ Acquisition: DDA, DIA and targeted {#w6-s2-1-4}
 
 ![Top: how the instrument decides which peptides from MS1 go to MS2. Bottom: the missing values this leaves across runs (simulated).](/assets/img/w6/dda_vs_dia.png){fig-align="center"}
 
 -   Every few seconds the instrument runs one MS1 scan, then several MS2 scans. There is no time to send every peptide in the MS1 to MS2 one by one
 -   → the rule for **which peptides go to MS2** = the **acquisition** mode (the A in DDA and DIA)
--   **DDA** — only the few most intense at that moment (top-N) → the picks differ run to run → many missing values ([§3.6](#w6-s3-6))
+-   **DDA** — only the few most intense at that moment (top-N) → the picks differ run to run → many missing values ([§2.2⑥](#w6-s2-2-6))
 -   **DIA** — steps through m/z windows and breaks every peptide in a window together → far fewer missing values. Now the default for large cohorts
 -   **Targeted (PRM/MRM)** — a predefined list only → for validating a specific panel
 
@@ -180,7 +168,7 @@ Every step from ④ onwards is **inference**
 **DDA's weakness — the selection is stochastic:**
 
 -   A low-abundance peptide picked in run 1 may be skipped in run 2, simply because something else was momentarily more intense
--   → across 100 clinical samples, a matrix full of holes ([§3.6](#w6-s3-6))
+-   → across 100 clinical samples, a matrix full of holes ([§2.2⑥](#w6-s2-2-6))
 
 **DIA's fix** — send every peptide to MS2. Cost: far more complex spectra
 
@@ -188,15 +176,15 @@ Every step from ④ onwards is **inference**
 -   → what made DIA practical, and now the default for large cohort studies
 :::
 
-## 4) Quantification: LFQ, TMT and SILAC {#w6-s2-4}
+### ⑤ Quantification: LFQ, TMT and SILAC {#w6-s2-1-5}
 
-![Top: when the samples are combined determines how much technical variation they share. Bottom: the artifact specific to TMT.](/assets/img/w6/quantification.png){fig-align="center"}
+![The three methods tell samples apart in different ways. (a) LFQ: each sample is run separately, and the MS1 peak areas of the same peptide are compared. (b) TMT: each sample gets a tag of the same total mass and the samples are mixed → one peak in MS1; in MS2 the tags break off, and each reporter ion's height is that sample's amount. (c) SILAC: cells grown with normal or heavy amino acids are mixed → in MS1 the same peptide appears as a pair of slightly different masses, and the height ratio is the amount ratio (illustrative numbers).](/assets/img/w6/quant_methods.png){fig-align="center"}
 
-Three ways to compare protein amounts between samples — they differ in **when samples are combined**:
+Three ways to compare protein amounts between samples — they differ in **how samples are told apart, and when they are combined**:
 
--   **LFQ** (label-free) — separate runs, intensities compared → applicable to anything, including tissue and plasma
--   **TMT** — isobaric chemical tags → up to 18 samples in one run. ⚠️ Ratios pulled toward 1, and batches must be randomised ([§4.3](#w6-s4-3))
--   **SILAC** — heavy amino acids fed to cells → cultured cells only
+-   **LFQ** (label-free quantification) — no label; each sample in its own run → the MS1 peak areas of the same peptide are compared across runs. Applicable to anything, including tissue and plasma. ❌ Run-to-run drift, more missing values
+-   **TMT** (tandem mass tag) — each sample gets a different tag, but all tags have the same total mass (isobaric) → mixed into one run, up to 18 samples. In MS2 the tags break off and give **reporter ions** of different masses → their heights = each sample's amount. ⚠️ Ratios pulled toward 1, and batches must be randomised ([§4.3](#w6-s4-3))
+-   **SILAC** — cells grown with normal or heavy-isotope (¹³C, ¹⁵N) lysine and arginine, then mixed into one run → in MS1 the same peptide appears as a pair of slightly different masses → height ratio = amount ratio. Cultured cells only
 
 ::: {.callout-note collapse="true" icon=false}
 ## 🔍 Going further — LFQ vs. TMT vs. SILAC
@@ -223,25 +211,182 @@ Three ways to compare protein amounts between samples — they differ in **when 
 **The magnitude** — a genuine 8-fold change can be reported as 3-fold
 
 **The fix** — SPS-MS3 acquisition largely corrects it, at the cost of speed and sensitivity
+
+![(a) When the samples are combined → the more steps they go through together, the more technical variation they share. (b, c) TMT ratio compression: background peptides add the same signal to every channel, pulling ratios toward 1.](/assets/img/w6/quantification.png){fig-align="center"}
 :::
 
-## 5) Affinity assays: Olink and SomaScan {#w6-s2-5}
+### ⑥ ⚠️ Sample handling {#w6-s2-1-6}
 
-### ① The dynamic range problem {#w6-s2-5-1}
+Many proteomics errors start at the bench, not in the software:
+
+-   **Keratin contamination** — skin and hair keratins are the classic proteomics contaminant. Keratins in your top hits → the problem is at the bench (QC: [§2.2①](#w6-s2-2-1))
+-   **Dynamic range** — failing to deplete or fractionate plasma means **you measured albumin** ([§3.1①](#w6-s3-1-1))
+-   **Storage and freeze–thaw** — plasma proteomes are sensitive to pre-analytical handling: collection tube, time to freezing, freeze–thaw cycles. ⚠️ In biobank studies, collection protocols that differed between groups → a **systematic confounder** (for affinity assays too)
+-   **Digestion** — incomplete tryptic digestion varies between samples → a real source of quantitative noise (QC: missed cleavages, [§2.2①](#w6-s2-2-1))
+
+![](/assets/img/w6/pitfalls.png){fig-align="center"}
+
+## 2) Pre-processing {#w6-s2-2}
+
+![The proteomics workflow. The search engine matches MS2 spectra against a protein database, control the error rate, group peptides into proteins and quantify them (pre-processing) → ① QC → ② statistical test.](/assets/img/w6/proteomics_pipeline.png){fig-align="center"}
+
+-   The flow: match MS2 spectra to peptides in a database → group peptides into proteins → one value per protein per sample → normalise so that samples can be compared
+-   The search engine (MaxQuant, FragPipe, DIA-NN, Spectronaut) runs steps 2–5 in one go → its output is a **protein × sample intensity matrix**
+-   ⚠️ Every matrix carries the decisions made along the way: the FDR threshold ([②](#w6-s2-2-2)), how shared peptides were assigned ([③](#w6-s2-2-3)), how peptides were summarised ([④](#w6-s2-2-4)), how samples were normalised ([⑤](#w6-s2-2-5)) and how missing values were handled ([⑥](#w6-s2-2-6))
+
+### ① QC {#w6-s2-2-1}
+
+Check each step with its own metrics:
+
+-   **LC–MS run** — total ion current (TIC) and retention time: did the chromatography and the instrument behave the same in every run? Mass error: is the instrument still calibrated?
+-   **Identification** — PSMs (peptide–spectrum matches), peptides and proteins per run → a run far below the rest is a problem run. **Missed cleavages** — the share of peptides where trypsin skipped a K/R → digestion efficiency
+-   **Contaminants** — keratins, trypsin itself; blood proteins in a tissue sample. High in one sample → a handling problem, not biology
+-   **Quantification** — % missing per sample; the CV of a **pooled QC sample** (a mix of all samples, injected again and again through the batch) → technical noise must sit well below the biological spread
+-   **Sample overview** — intensity distributions, sample correlation, PCA (🔗 [W4 §3.4](w4_transcriptomics.qmd#w4-s3-4)) → outliers, batches, run-order drift
+
+![(a) One run identified half as many proteins as the others → find the cause before using it. (b) One sample with a lot of keratin → a handling problem, not biology. (c) A pooled QC sample injected again and again shows the technical noise; it should sit well below the variation between replicates (illustrative numbers).](/assets/img/w6/prot_qc.png){fig-align="center"}
+
+::: {.callout-note collapse="true" icon=false}
+## 🔍 Going further — the QC metrics in detail
+
+| Step | Metric | What it shows | Warning sign |
+|------------------|------------------|------------------|------------------|
+| **LC–MS run** | TIC, retention time | Whether chromatography was stable | One run's trace shifted or much lower |
+| **LC–MS run** | Mass error (ppm) | Instrument calibration | Drifts away from 0 over the batch |
+| **Identification** | PSMs / peptides / proteins per run | Whether the run and search worked | Clearly fewer than other runs |
+| **Identification** | Missed cleavages | Whether digestion was complete | Higher than other samples |
+| **Contaminants** | Keratin, trypsin share | Sample handling | High in one sample |
+| **Quantification** | % missing per sample | Depth of detection | Much higher than the others |
+| **Quantification** | CV of a pooled QC sample | Technical reproducibility | Close to the CV between replicates |
+| **Sample overview** | Correlation, PCA | Outliers, batch effects | Samples cluster by run date or TMT set |
+
+-   **Comparison with the other runs in the same experiment** matters more than any absolute cut-off
+-   Tools: the search engine's own report (MaxQuant, DIA-NN), PTXQC for MaxQuant output
+:::
+
+### ② Target–decoy FDR {#w6-s2-2-2}
+
+-   **The question** — how do you know a peptide–spectrum match is real?
+-   **The trick** — also search the spectra against a **decoy** database of reversed or shuffled sequences → any decoy match is false by definition → the decoy hit rate estimates the false discovery rate (FDR)
+-   Convention: **1% FDR**
+-   ⚠️ 1% FDR at the *peptide* level ≠ 1% FDR at the *protein* level
+
+![Simulated data](/assets/img/w6/target_decoy.png){fig-align="center"}
+
+::: {.callout-note collapse="true" icon=false}
+## 🔍 Going further — why protein-level error is larger
+
+-   The FDR among target hits is estimated from the rate of decoy hits **above a score threshold**
+-   Protein-level error **accumulates**
+-   ⚠️ Single-peptide identifications are the least reliable
+:::
+
+### ③ ⚠️ Protein inference {#w6-s2-2-3}
+
+![Peptides do not map cleanly onto proteins.](/assets/img/w6/protein_inference.png){fig-align="center"}
+
+-   Many peptides are **shared** between related proteins — paralogues, isoforms, family members
+-   Detect only a shared peptide → several proteins are equally consistent with the data
+-   Software reports a **protein group** — a set of indistinguishable proteins under one representative name
+-   ✅ For any protein you care about → check how many **unique** (protein-specific) peptides support it
+
+::: {.callout-warning collapse="true"}
+## Shared peptides and protein groups
+
+⚠️ The group's representative accession is often the only name that reaches your results table, your figure, and your abstract
+
+**What to check on any protein of interest:**
+
+-   How many **unique** peptides support it? One is weak; two is a common minimum
+-   Is it reported as part of a group? If so, which members?
+-   Would the biological story change if a different group member were the real one?
+:::
+
+### ④ Protein quantification {#w6-s2-2-4}
+
+-   One protein is seen through several peptides → their intensities must be summarised into **one value per sample**
+-   Peptides ionise very differently → within one protein, raw heights can differ a hundred-fold → summarise the **pattern across samples**, not the raw sum
+-   Common methods — **MaxLFQ** (label-free; built from peptide ratios between samples), **Tukey median polish** (MSstats). TMT: reporter-ion intensities per peptide, summed per protein
+-   ✅ Use peptides unique to the protein group — shared ones mix the signal of several proteins ([③](#w6-s2-2-3))
+
+![(a) Five peptides of one protein. They sit at different heights because peptides ionise differently, but they rise together in the treated samples; peptide 5 is too faint to see in two controls. (b) Median polish removes the peptide effect and leaves one value per sample — including the samples where a peptide is missing (simulated).](/assets/img/w6/peptide_to_protein.png){fig-align="center"}
+
+### ⑤ Normalization {#w6-s2-2-5}
+
+-   Raw intensities are extremely skewed → **log₂-transform**: the distribution becomes roughly symmetric, and a doubling is +1 anywhere on the scale
+-   Samples differ in how much material was loaded → every protein in a sample shifts together → **median centring** of log intensities lines the samples up (quantile normalisation is the stronger alternative)
+-   Intensities are **continuous, not counts** → the negative binomial machinery of RNA-seq (🔗 [W4 §4.3](w4_transcriptomics.qmd#w4-s4-3)) does not apply
+-   ⚠️ The same assumption as TMM and RLE — **most proteins do not change**. One dominant protein, or very different sample types, distorts everything (🔗 [W4 §3.3②](w4_transcriptomics.qmd#w4-s3-3-2))
+-   TMT — normalise within each set, then align sets through a common reference channel ([§4.3](#w6-s4-3))
+
+![(a) Raw intensities: a few abundant proteins stretch the axis and squash the rest near zero. (b) On the log₂ scale the distribution is roughly symmetric. (c) Samples loaded with different amounts shift as a whole; median centring lines them up (simulated).](/assets/img/w6/prot_norm.png){fig-align="center"}
+
+### ⑥ Missing values {#w6-s2-2-6}
+
+-   A proteomics matrix commonly has **20–50% missing entries** — shocking to RNA-seq analysts, normal to proteomics analysts
+-   **The difference** — sequencing counts a zero; MS simply fails to record anything
+-   💡 Usually a missing value means "too little to detect" → filling them in carelessly inflates fold changes and manufactures false positives
+
+![Left: missingness depends on abundance. Right: what happens when you ignore that and fill in the missing values (simulated).](/assets/img/w6/missing_values.png){fig-align="center"}
+
+**Two kinds of missing**
+
+-   **MNAR** (missing not at random) — the protein was below the limit of detection → the gap itself is **informative**: the abundance was low
+-   **MAR / MCAR** (missing at random) — missed by chance: DDA happened not to select it, or the peptide had a poor retention time that run → uninformative
+-   ⚠️ Real data = a mixture, and the proportion depends heavily on abundance — exactly what the left panel shows
+
+**⚠️ Imputation**
+
+-   **Imputation** = filling in missing values with estimated numbers
+-   ⚠️ Fill them with a small constant → every protein near the detection limit gets an **inflated fold change**: a small real change looks large, and some proteins with no change at all become "highly significant" hits = **false positives**
+-   ✅ Filter first, match the method to the kind of missingness, and check that top hits survive **without** imputation
+
+![The same simulated data as the figure above](/assets/img/w6/imputation.png){fig-align="center"}
+
+::: {.callout-warning collapse="true"}
+## The commonest way to manufacture a proteomics false positive
+
+**The recipe:**
+
+-   Replace missing values with a small constant, or the minimum observed value
+-   → a protein detected in all controls and none of the cases now has a large, extremely significant fold change
+-   → the size of that fold change is set by the constant you chose, not by the data
+-   → **for every protein sitting near the detection limit**
+
+**The signature** — a volcano plot with a suspicious cloud of "highly significant" hits, all at large fold changes, mostly driven by imputed values rather than measurements
+
+**Better practice:**
+
+-   ✅ **Filter first** — require detection in, say, ≥70% of samples in at least one group before testing
+-   ✅ **Match the method to the mechanism** — MNAR needs left-censored imputation (QRILC, MinProb); MAR needs something like kNN. Perseus's "replace missing from normal distribution" is a **MNAR** method → do not apply it indiscriminately
+-   ✅ **Or do not impute** — MSstats and `limma` handle missingness in the model rather than filling it in
+-   ✅ **Always report** how much was missing, how you filtered, what you imputed → then check whether your top hits survive **without** imputation
+:::
+
+------------------------------------------------------------------------
+
+# 3. Affinity Assays: Olink and SomaScan 🩸 {#w6-s3}
+
+> 🔑 **Core idea** — affinity assays do not weigh peptides; they measure the **binding** of a reagent (an antibody or an aptamer) to its target. So weigh the strengths and weaknesses of MS and affinity assays against your own study before you choose!
+
+## 1) Principle {#w6-s3-1}
+
+### ① The dynamic range problem {#w6-s3-1-1}
 
 ![Plasma spans more than ten orders of magnitude. No single method covers it.](/assets/img/w6/dynamic_range.png){fig-align="center"}
 
 -   Plasma — the most clinically desirable sample, and the hardest to analyse
 -   The top 20 proteins ≈ **99%** of the protein mass (albumin alone ≈ half)
 -   The biomarkers you want (cytokines, tissue leakage proteins, tumour-derived proteins) sit **ten orders of magnitude below**
--   → Unfractionated MS covers perhaps five to six orders → hence depletion of abundant proteins, fractionation or enrichment — all of which add variability and cost
 
-### ② Affinity platforms {#w6-s2-5-2}
+→ Unfractionated MS covers perhaps five to six orders of magnitude at once. So abundant proteins are depleted, or samples are fractionated or enriched — but every extra step adds variability between samples, and cost → which is why affinity assays are widely used for plasma
+
+### ② Olink and SomaScan {#w6-s3-1-2}
 
 Two technologies dominate large-cohort plasma proteomics — **neither uses mass spectrometry**:
 
 -   **Olink (PEA)** — a pair of antibodies; signal only when **both** bind → high specificity
--   **SomaScan** — modified DNA aptamers (SOMAmers) bind the targets
+-   **SomaScan** — modified DNA **aptamers** (SOMAmers) bind the targets. An aptamer = a short DNA or RNA strand selected to bind one protein tightly, used in place of an antibody
 -   ✅ Thousands of proteins (up to \~11,000), down to pg/mL, from a few µL, at biobank scale. ❌ Predefined panel only
 -   ⚠️ What is measured = **binding** to a reagent, not the peptide sequence
 
@@ -279,166 +424,47 @@ An Olink or SomaScan readout is a **binding signal** → binding can be affected
 | Isoforms and PTMs | Detectable | Generally not distinguished |
 :::
 
-## 6) ⚠️ Sample handling {#w6-s2-6}
+## 2) Pre-processing {#w6-s3-2}
 
-Many proteomics errors start at the bench, not in the software:
+![The affinity workflow. Olink and SomaScan read their signal differently but end in the same log₂ protein × sample matrix → ① QC → ② statistical test. There is no spectrum, FDR or protein inference step.](/assets/img/w6/affinity_pipeline.png){fig-align="center"}
 
--   **Keratin contamination** — skin and hair keratins are the classic proteomics contaminant. Keratins in your top hits → the problem is at the bench (QC: [§3.1](#w6-s3-1))
--   **Dynamic range** — failing to deplete or fractionate plasma means **you measured albumin** ([①](#w6-s2-5-1))
--   **Storage and freeze–thaw** — plasma proteomes are sensitive to pre-analytical handling: collection tube, time to freezing, freeze–thaw cycles. ⚠️ In biobank studies, collection protocols that differed between groups → a **systematic confounder**
--   **Digestion** — incomplete tryptic digestion varies between samples → a real source of quantitative noise (QC: missed cleavages, [§3.1](#w6-s3-1))
+-   The difference from MS: the proteins to be measured are fixed in advance by the panel → **no** spectrum matching, target–decoy FDR or protein inference
+-   What is left: make the signal comparable between samples and plates, and flag values below the detection limit
+-   The manufacturer's software does most of it → you receive Olink **NPX** or SomaScan **RFU**
 
-![](/assets/img/w6/pitfalls.png){fig-align="center"}
+### ① QC {#w6-s3-2-1}
 
-------------------------------------------------------------------------
+-   **Internal controls** — controls added to every sample (Olink: incubation, extension and detection controls; SomaScan: hybridisation controls) that fall outside their expected range → that sample is flagged
+-   **Share below the LOD** — for each protein, the percentage of samples below its detection limit ([③](#w6-s3-2-3))
+-   **Plate effect** — medians and PCA by plate → samples clustering by plate need correcting ([②](#w6-s3-2-2))
+-   **Bridge samples** — do the samples run in two batches give the same values?
+-   As with MS, compare with the other samples in the same experiment rather than with a fixed cut-off (🔗 [§2.2①](#w6-s2-2-1))
 
-# 3. Pre-processing: From Spectra to a Protein Matrix 🔢 {#w6-s3}
+### ② Normalization: NPX and RFU {#w6-s3-2-2}
 
-> 🔑 **Core idea** — match spectra to peptides with a known error rate → group peptides into proteins → one value per protein per sample → a normalised matrix. Check QC at every step, and decide what to do with the gaps
+-   **Olink NPX** (normalized protein expression) — each sample corrected by its extension control → plates lined up with an inter-plate control → a log₂ scale. **1 NPX higher ≈ twice as much**
+-   **SomaScan RFU** (relative fluorescence units) — hybridisation-control correction → median correction within each plate → calibrator samples line up the plates → ANML (normalisation to a reference population) → log₂-transform before analysis
+-   If samples were randomised across plates, the plate medians can also be lined up directly (figure below, a)
+-   ⚠️ Both are **relative units** → meaningful only when comparing the same protein between groups, not one protein with another (figure below, c)
+-   ⚠️ Values from different batches or projects cannot simply be pooled → line them up with **bridge samples** run in both (bridge normalisation)
 
-![The proteomics workflow. Search spectra against a protein database, control the error rate, group peptides into proteins and quantify them (pre-processing) → ① QC → ② statistical test.](/assets/img/w6/proteomics_pipeline.png){fig-align="center"}
+![(a) Each plate shifts as a whole → normalising between plates lines them up. (b) For a low-abundance protein, over a third of samples sit below the LOD — they still get a number, but it is mostly background noise. (c) Each assay has its own NPX scale, so proteins cannot be compared with each other: a difference of 9 vs. 3 does not mean 64-fold (simulated).](/assets/img/w6/affinity_qc.png){fig-align="center"}
 
--   The search software (MaxQuant, FragPipe, DIA-NN, Spectronaut) runs steps 2–5 in one go → its output is a **protein × sample intensity matrix**
--   ⚠️ Every matrix carries the decisions made along the way: the FDR threshold ([§3.2](#w6-s3-2)), how shared peptides were assigned ([§3.3](#w6-s3-3)), how peptides were summarised ([§3.4](#w6-s3-4)), how samples were normalised ([§3.5](#w6-s3-5)) and how gaps were handled ([§3.6](#w6-s3-6))
+### ③ Limit of detection (LOD) {#w6-s3-2-3}
 
-## 1) QC {#w6-s3-1}
-
-Check each step with its own metrics:
-
--   **LC–MS run** — total ion current (TIC) and retention time: did the chromatography and the instrument behave the same in every run? Mass error: is the instrument still calibrated?
--   **Identification** — PSMs (peptide–spectrum matches), peptides and proteins per run → a run far below the rest is a problem run. **Missed cleavages** — the share of peptides where trypsin skipped a K/R → digestion efficiency
--   **Contaminants** — keratins, trypsin itself; blood proteins in a tissue sample. High in one sample → a handling problem, not biology
--   **Quantification** — % missing per sample; the CV of a **pooled QC sample** (a mix of all samples, injected again and again through the batch) → technical noise must sit well below the biological spread
--   **Sample overview** — intensity distributions, sample correlation, PCA (🔗 [W4 §3.4](w4_transcriptomics.qmd#w4-s3-4)) → outliers, batches, run-order drift
-
-![(a) One run identified half as many proteins as the others → find the cause before using it. (b) One sample with a lot of keratin → a handling problem, not biology. (c) A pooled QC sample injected again and again shows the technical noise; it should sit well below the variation between replicates (illustrative numbers).](/assets/img/w6/prot_qc.png){fig-align="center"}
-
-::: {.callout-note collapse="true" icon=false}
-## 🔍 Going further — the QC metrics in detail
-
-| Step | Metric | What it shows | Warning sign |
-|------------------|------------------|------------------|------------------|
-| **LC–MS run** | TIC, retention time | Whether chromatography was stable | One run's trace shifted or much lower |
-| **LC–MS run** | Mass error (ppm) | Instrument calibration | Drifts away from 0 over the batch |
-| **Identification** | PSMs / peptides / proteins per run | Whether the run and search worked | Clearly fewer than other runs |
-| **Identification** | Missed cleavages | Whether digestion was complete | Higher than other samples |
-| **Contaminants** | Keratin, trypsin share | Sample handling | High in one sample |
-| **Quantification** | % missing per sample | Depth of detection | Much higher than the others |
-| **Quantification** | CV of a pooled QC sample | Technical reproducibility | Close to the CV between replicates |
-| **Sample overview** | Correlation, PCA | Outliers, batch effects | Samples cluster by run date or TMT set |
-
--   **Comparison with the other runs in the same experiment** matters more than any absolute cut-off
--   Tools: the search software's own report (MaxQuant, DIA-NN), PTXQC for MaxQuant output
-:::
-
-## 2) Target–decoy FDR {#w6-s3-2}
-
--   **The question** — how do you know a peptide–spectrum match is real?
--   **The trick** — also search the spectra against a **decoy** database of reversed or shuffled sequences → any decoy match is false by definition → the decoy hit rate estimates the false discovery rate (FDR)
--   Convention: **1% FDR**
--   ⚠️ 1% FDR at the *peptide* level ≠ 1% FDR at the *protein* level
-
-![Simulated data](/assets/img/w6/target_decoy.png){fig-align="center"}
-
-::: {.callout-note collapse="true" icon=false}
-## 🔍 Going further — why protein-level error is larger
-
--   The FDR among target hits is estimated from the rate of decoy hits **above a score threshold**
--   Protein-level error **accumulates**
--   ⚠️ Single-peptide identifications are the least reliable
-:::
-
-## 3) ⚠️ Protein inference {#w6-s3-3}
-
-![Peptides do not map cleanly onto proteins.](/assets/img/w6/protein_inference.png){fig-align="center"}
-
--   Many peptides are **shared** between related proteins — paralogues, isoforms, family members
--   Detect only a shared peptide → several proteins are equally consistent with the data
--   Software reports a **protein group** — a set of indistinguishable proteins under one representative name
--   ✅ For any protein you care about → check how many **unique** (protein-specific) peptides support it
-
-::: {.callout-warning collapse="true"}
-## Shared peptides and protein groups
-
-⚠️ The group's representative accession is often the only name that reaches your results table, your figure, and your abstract
-
-**What to check on any protein of interest:**
-
--   How many **unique** peptides support it? One is weak; two is a common minimum
--   Is it reported as part of a group? If so, which members?
--   Would the biological story change if a different group member were the real one?
-:::
-
-## 4) Protein quantification {#w6-s3-4}
-
--   One protein is seen through several peptides → their intensities must be summarised into **one value per sample**
--   Peptides ionise very differently → within one protein, raw heights can differ a hundred-fold → summarise the **pattern across samples**, not the raw sum
--   Common methods — **MaxLFQ** (label-free; built from peptide ratios between samples), **Tukey median polish** (MSstats). TMT: reporter-ion intensities per peptide, summed per protein
--   ✅ Use peptides unique to the protein group — shared ones mix the signal of several proteins ([§3.3](#w6-s3-3))
-
-![(a) Five peptides of one protein. They sit at different heights because peptides ionise differently, but they rise together in the treated samples; peptide 5 is too faint to see in two controls. (b) Median polish removes the peptide effect and leaves one value per sample — including the samples where a peptide is missing (simulated).](/assets/img/w6/peptide_to_protein.png){fig-align="center"}
-
-## 5) Normalization {#w6-s3-5}
-
--   Raw intensities are extremely skewed → **log₂-transform**: the distribution becomes roughly symmetric, and a doubling is +1 anywhere on the scale
--   Samples differ in how much material was loaded → every protein in a sample shifts together → **median centring** of log intensities lines the samples up (quantile normalisation is the stronger alternative)
--   Intensities are **continuous, not counts** → the negative binomial machinery of RNA-seq (🔗 [W4 §4.3](w4_transcriptomics.qmd#w4-s4-3)) does not apply
--   ⚠️ The same assumption as TMM and RLE — **most proteins do not change**. One dominant protein, or very different sample types, distorts everything (🔗 [W4 §3.3②](w4_transcriptomics.qmd#w4-s3-3-2))
--   TMT — normalise within each set, then align sets through a common reference channel ([§4.3](#w6-s4-3))
-
-![(a) Raw intensities: a few abundant proteins stretch the axis and squash the rest near zero. (b) On the log₂ scale the distribution is roughly symmetric. (c) Samples loaded with different amounts shift as a whole; median centring lines them up (simulated).](/assets/img/w6/prot_norm.png){fig-align="center"}
-
-## 6) Missing values {#w6-s3-6}
-
--   A proteomics matrix commonly has **20–50% missing entries** — shocking to RNA-seq analysts, normal to proteomics analysts
--   **The difference** — sequencing counts a zero; MS simply fails to record anything
--   💡 Usually a gap means "too little to detect" → filling the gaps carelessly inflates fold changes and manufactures false positives
-
-![Left: missingness depends on abundance. Right: what happens when you ignore that and fill the blanks (simulated).](/assets/img/w6/missing_values.png){fig-align="center"}
-
-### ① Two kinds of missing {#w6-s3-6-1}
-
--   **MNAR** (missing not at random) — the protein was below the limit of detection → the gap itself is **informative**: the abundance was low
--   **MAR / MCAR** (missing at random) — missed by chance: DDA happened not to select it, or the peptide had a poor retention time that run → uninformative
--   ⚠️ Real data = a mixture, and the proportion depends heavily on abundance — exactly what the left panel shows
-
-### ② ⚠️ Imputation {#w6-s3-6-2}
-
--   **Imputation** = filling in missing values with estimated numbers
--   ⚠️ Fill them with a small constant → every protein near the detection limit gets an **inflated fold change**: a small real change looks large, and some proteins with no change at all become "highly significant" hits = **false positives**
--   ✅ Filter first, match the method to the kind of missingness, and check that top hits survive **without** imputation
-
-![The same simulated data as the figure above](/assets/img/w6/imputation.png){fig-align="center"}
-
-::: {.callout-warning collapse="true"}
-## The commonest way to manufacture a proteomics false positive
-
-**The recipe:**
-
--   Replace missing values with a small constant, or the minimum observed value
--   → a protein detected in all controls and none of the cases now has a large, extremely significant fold change
--   → the size of that fold change is set by the constant you chose, not by the data
--   → **for every protein sitting near the detection limit**
-
-**The signature** — a volcano plot with a suspicious cloud of "highly significant" hits, all at large fold changes, mostly driven by imputed values rather than measurements
-
-**Better practice:**
-
--   ✅ **Filter first** — require detection in, say, ≥70% of samples in at least one group before testing
--   ✅ **Match the method to the mechanism** — MNAR needs left-censored imputation (QRILC, MinProb); MAR needs something like kNN. Perseus's "replace missing from normal distribution" is a **MNAR** method → do not apply it indiscriminately
--   ✅ **Or do not impute** — MSstats and `limma` handle missingness in the model rather than filling it in
--   ✅ **Always report** how much was missing, how you filtered, what you imputed → then check whether your top hits survive **without** imputation
-:::
+-   **LOD** (limit of detection) = the lowest value that can be told apart from background (negative controls). It differs between assays and between plates
+-   ⚠️ Not like a missing value in MS (🔗 [§2.2⑥](#w6-s2-2-6)): an affinity assay **still reports a number** below the LOD → there is a value, but it is mostly background noise (figure above, b)
+-   ✅ Check the share below the LOD for each protein → drop proteins that are mostly below it, or interpret them separately. If you keep them, check whether results change with how values below the LOD are handled
 
 ------------------------------------------------------------------------
 
 # 4. Statistical Analysis: Differential Abundance 📊 {#w6-s4}
 
-> 🔑 **Core idea** — the same logic as RNA-seq differential expression (🔗 [W4 §4](w4_transcriptomics.qmd#w4-s4)), on continuous log intensities, with fewer proteins and small n → a linear model per protein, with variance borrowed across proteins
+> 🔑 **Core idea** — the same logic as RNA-seq differential expression (🔗 [W4 §4](w4_transcriptomics.qmd#w4-s4)), on continuous log values (MS intensities, NPX, log₂ RFU), with fewer proteins and small n → a linear model per protein, with variance borrowed across proteins
 
 ## 1) Differences from RNA-seq {#w6-s4-1}
 
--   **① Continuous intensities** — log₂ intensities are roughly normal → a linear model (t-test family), not the negative binomial ([§3.5](#w6-s3-5))
+-   **① Continuous values** — log₂ intensities (MS) and NPX or log₂ RFU (affinity) are roughly normal → a linear model (t-test family), not the negative binomial ([§2.2⑤](#w6-s2-2-5))
 -   **② Fewer features** — typically **3,000–9,000 proteins**, not 20,000 genes → FDR correction still essential, but the burden is lighter
 -   **③ Small n, high variability** → `limma` (moderated t-statistic) and **MSstats** are the standard tools
 
@@ -454,13 +480,13 @@ Check each step with its own metrics:
 -   **`limma`** — fits a linear model to each protein's log intensities, then shrinks each protein's variance toward the typical value across all proteins = the **moderated t-statistic**
 -   The same borrowing-across-features idea as DESeq2's dispersion shrinkage (🔗 [W4 §4.3④](w4_transcriptomics.qmd#w4-s4-3-4))
 -   ✅ Variances that look tiny by chance are pulled up → fewer spurious hits and more real ones
--   **MSstats** — starts from **peptide-level** intensities: summarises them ([§3.4](#w6-s3-4)) and models the peptide-to-protein structure explicitly
+-   **MSstats** — starts from **peptide-level** intensities: summarises them ([§2.2④](#w6-s2-2-4)) and models the peptide-to-protein structure explicitly
 
 ![(a) With 3 vs. 3 samples, each protein's own SD scatters widely around the truth; limma pulls the extremes toward the typical value. (b) What that buys at 5% FDR (simulated).](/assets/img/w6/prot_stats.png){fig-align="center"}
 
 ## 3) Batches and design {#w6-s4-3}
 
--   An 18-plex TMT experiment analysing 90 samples requires **5 sets** (batches); a DIA cohort runs over weeks → drift with run order
+-   An 18-plex TMT experiment analysing 90 samples requires **5 sets** (batches); a DIA cohort runs over weeks → drift with run order. Olink and SomaScan measure in 96-well plates → the plate is a batch
 -   ⚠️ Cases and controls unevenly distributed across batches → 🔗 [W1 §4.3](w1_intro.qmd#w1-s4-3)'s confounding problem, reproduced exactly
 -   ✅ **Before** the experiment — randomise samples across sets and run order; include a **common reference channel** in every TMT set and a pooled QC sample through the run
 -   ✅ **In the model** — put batch in the design (`~ batch + group`), as in RNA-seq (🔗 [W4 §4.4](w4_transcriptomics.qmd#w4-s4-4))
@@ -489,6 +515,7 @@ Check each step with its own metrics:
 -   ⚠️ MS sees **abundant proteins first** — ribosomes, metabolism, the proteasome. Receptors and transcription factors are rarely detected
 -   → against the whole genome, *any* list of detected proteins looks "enriched" for ribosomes and glycolysis
 -   ✅ **Background = all proteins quantified in this experiment**, not the genome
+-   ✅ For Olink or SomaScan, background = **the proteins on the panel** — the panel is already a chosen list
 -   💡 Proteins in one complex often change together → complex-level (CORUM) and interaction-network (STRING) views suit proteomics well
 
 ![(a) The share of each gene set that MS detects. (b) A list of 300 proteins picked at random from the detected ones — no biology in it — looks enriched for ribosomes and glycolysis against the whole genome, and shows nothing against the detected proteins (simulated).](/assets/img/w6/prot_background.png){fig-align="center"}
@@ -537,7 +564,7 @@ a genetically validated, druggable target (🔗 W2 §6.3)
 
 ⚠️ Distinguish:
 
--   ***cis*****-pQTL** — variant near the protein's own gene. Strong evidence, **but check for epitope effects** ([§2.5②](#w6-s2-5-2))
+-   ***cis*****-pQTL** — variant near the protein's own gene. Strong evidence, **but check for epitope effects** ([§3.1②](#w6-s3-1-2))
 -   ***trans*****-pQTL** — variant elsewhere. Biologically interesting (a regulator, a clearance mechanism), harder to interpret
 :::
 
@@ -566,7 +593,7 @@ a genetically validated, druggable target (🔗 W2 §6.3)
 -   **Single-cell MS** (SCoPE2, plexDIA) — hundreds to a few thousand proteins per cell. Far fewer cells per run than single-cell RNA-seq (🔗 [W5](w5_singlecell.qmd))
 -   **Antibody-based, per cell** — flow and mass cytometry (CyTOF): tens of proteins in millions of cells. CITE-seq: DNA-barcoded antibodies read alongside RNA
 -   **Spatial** — imaging mass cytometry and CODEX: 40+ proteins on a tissue section at cellular resolution. MALDI imaging MS: untargeted, coarser resolution
--   ⚠️ Antibody-based methods = a **predefined panel** that measures **binding** — the same caveat as affinity assays ([§2.5](#w6-s2-5))
+-   ⚠️ Antibody-based methods = a **predefined panel** that measures **binding** — the same caveat as affinity assays ([§3](#w6-s3))
 
 ------------------------------------------------------------------------
 
@@ -575,13 +602,14 @@ a genetically validated, druggable target (🔗 W2 §6.3)
 -   Across genes, mRNA explains roughly a fifth of protein abundance → **if the claim is about protein, measure protein**
 -   Bottom-up MS measures **peptides** and infers proteins. MS1 gives each intact peptide's mass and amount; MS2 gives its sequence from the fragment masses
 -   DDA sends only the most intense peptides to MS2 → misses things stochastically. DIA sends every peptide → far less missingness. Targeted MS is for validation
--   LFQ, TMT and SILAC differ in *when* samples are combined. ⚠️ TMT compresses ratios, and its batches must be randomised
--   Plasma spans \>10 orders of magnitude; the top 20 proteins are \~99% of the mass. ⚠️ Affinity platforms (Olink, SomaScan) measure **binding** → cross-reactivity and epitope-altering variants matter
--   Pre-processing = database search → target–decoy FDR → protein groups → protein values → log₂ and normalisation. Check QC **step by step**, against the other runs
+-   LFQ, TMT and SILAC differ in how samples are told apart and *when* they are combined. ⚠️ TMT compresses ratios, and its batches must be randomised
+-   MS pre-processing = database search → target–decoy FDR → protein groups → protein values → log₂ and normalisation. Check QC **step by step**, against the other runs
 -   ⚠️ **Protein inference is genuinely ambiguous** → check unique peptide counts and whether your protein is a group
--   ⚠️ Missing values are mostly MNAR → filter before you impute, and check that hits survive without imputation
--   Statistics = RNA-seq logic, adapted to continuous intensities and small n → `limma`, MSstats. Put batch in the design
--   ⚠️ Enrichment against the whole genome favours abundant housekeeping proteins → use the **detected proteome** as background
+-   ⚠️ Missing values in MS are mostly MNAR → filter before you impute, and check that hits survive without imputation
+-   Plasma spans \>10 orders of magnitude; the top 20 proteins are \~99% of the mass. ⚠️ Affinity platforms (Olink, SomaScan) measure **binding** → cross-reactivity and epitope-altering variants matter
+-   Affinity pre-processing = control correction → aligning plates → NPX or log₂ RFU. No inference, but check values below the LOD and differences between plates and batches. NPX is a relative unit
+-   Statistics = RNA-seq logic, adapted to continuous values and small n → `limma`, MSstats. Put batch (TMT set, plate) in the design
+-   ⚠️ The enrichment background = the detected proteins (MS) or the panel (affinity), not the whole genome
 -   pQTLs complete the chain from GWAS hit to genetically validated drug target
 
 ------------------------------------------------------------------------
@@ -591,21 +619,27 @@ a genetically validated, druggable target (🔗 W2 §6.3)
 | Term | One-line meaning |
 |-------------------------|------------------------------------------------|
 | Bottom-up proteomics | Digest to peptides, then measure |
-| Tryptic peptide | Fragment produced by cutting after K/R |
-| MS1 / MS2 | Precursor survey scan / fragment scan |
+| Tryptic peptide | A peptide made by trypsin cutting after K/R |
+| Spectrum | A mass measurement drawn as m/z against signal intensity |
+| MS1 / MS2 | Scan that weighs intact peptides / scan that weighs their fragments |
 | Precursor | The intact peptide ion seen in MS1, a candidate for MS2 |
 | Fragmentation | Breaking a peptide by collision so that MS2 can weigh its fragments |
 | PSM | Peptide–spectrum match: one spectrum matched to one peptide |
 | Protein inference | Deciding which proteins the peptides came from |
 | Protein group | Indistinguishable proteins reported together |
-| DDA / DIA | Data-dependent / data-independent acquisition |
+| DDA / DIA | Sends only the most intense peptides to MS2 / sends every peptide in an m/z window to MS2 |
 | PRM / MRM | Targeted acquisition of a predefined list |
-| LFQ | Label-free quantification |
-| TMT / iTRAQ | Isobaric chemical labels, multiplexed in one run |
-| SILAC | Metabolic labelling with heavy amino acids |
+| LFQ | Label-free quantification: each sample run separately; the MS1 peak areas of the same peptide are compared |
+| TMT / iTRAQ | Same-mass tags on each sample, run together; reporter ion heights in MS2 give each sample's amount |
+| Reporter ion | The small ion a TMT tag releases in MS2; its mass differs from sample to sample |
+| SILAC | Cells grown with normal or heavy amino acids, mixed, and told apart by mass in MS1 |
 | Pooled QC sample | A mix of all samples, run repeatedly to measure technical noise |
 | MNAR / MAR | Missing because low abundance / missing by chance |
 | Dynamic range | Span between most and least abundant protein |
+| Aptamer | A short DNA or RNA strand selected to bind one protein tightly (SomaScan's SOMAmers) |
+| NPX | Olink's relative log₂ unit; 1 higher ≈ twice as much |
+| RFU | SomaScan's fluorescence unit, usually log₂-transformed for analysis |
+| LOD | Limit of detection: the lowest value that can be told apart from background |
 | pQTL | Variant associated with a protein's level |
 | Phosphoproteomics | Enrichment and measurement of phosphopeptides |
 
@@ -620,6 +654,7 @@ a genetically validated, druggable target (🔗 W2 §6.3)
 | MaxLFQ | Label-free protein values built from peptide ratios between samples |
 | Ratio compression | Co-isolation pulling TMT ratios toward 1 |
 | PEA | Olink's dual-antibody DNA readout |
+| Bridge sample | A sample run in two batches so their values can be lined up |
 :::
 
 ------------------------------------------------------------------------
@@ -650,7 +685,9 @@ Nesvizhskii AI, Aebersold R. [*Interpretation of shotgun proteomic data: the pro
 
 Geyer PE, et al. [*Revisiting biomarker discovery by plasma proteomics.*](https://pubmed.ncbi.nlm.nih.gov/?term=Revisiting+biomarker+discovery+by+plasma+proteomics) Mol Syst Biol. 2017.\
 Sun BB, et al. [*Plasma proteomic associations with genetics and health in the UK Biobank.*](https://doi.org/10.1038/s41586-023-06592-6) Nature. 2023.\
-Katz DH, et al. [*Proteomic profiling platforms head to head: comparison of Olink and SomaScan.*](https://pubmed.ncbi.nlm.nih.gov/?term=Proteomic+profiling+platforms+head+to+head%3A+comparison+of+Olink+and+SomaScan) Cell Rep Med. 2022.
+Katz DH, et al. [*Proteomic profiling platforms head to head: comparison of Olink and SomaScan.*](https://pubmed.ncbi.nlm.nih.gov/?term=Proteomic+profiling+platforms+head+to+head%3A+comparison+of+Olink+and+SomaScan) Cell Rep Med. 2022.\
+Wik L, et al. [*Proximity extension assay in combination with next-generation sequencing for high-throughput proteome-wide analysis.*](https://pubmed.ncbi.nlm.nih.gov/?term=Proximity+extension+assay+in+combination+with+next-generation+sequencing+for+high-throughput+proteome-wide+analysis) Mol Cell Proteomics. 2021.\
+Gold L, et al. [*Aptamer-based multiplexed proteomic technology for biomarker discovery.*](https://pubmed.ncbi.nlm.nih.gov/?term=Aptamer-based+multiplexed+proteomic+technology+for+biomarker+discovery) PLoS One. 2010.
 
 ### Single-cell proteomics
 

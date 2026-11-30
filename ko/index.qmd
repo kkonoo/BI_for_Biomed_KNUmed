@@ -135,8 +135,8 @@ editor: visual
 > **mRNA와 단백질의 상관은 약 r = 0.4. 그렇다면 RNA-seq가 알려준 것은?**
 
 1.  단백질을 측정해야 하는 이유 💪 — 단백질 변이의 나머지 80%는 어디에서 오는가
-2.  측정 기술 ⚗️ — bottom-up MS, MS2 spectrum, DDA·DIA·targeted, LFQ/TMT/SILAC, Olink/SomaScan, 시료 처리
-3.  Pre-processing 🔢 — pipeline, 단계별 QC, target–decoy FDR, protein inference, 정규화, 결측값
+2.  Mass spectrometry ⚗️ — 원리(MS1, MS2, DDA·DIA, LFQ/TMT/SILAC, 시료 처리), pre-processing(pipeline, 단계별 QC, FDR, protein inference, 정규화, 결측값)
+3.  Affinity assay 🩸 — 원리(dynamic range, Olink/SomaScan), pre-processing(NPX·RFU, plate, LOD)
 4.  통계 분석 📊 — limma와 MSstats, batch와 설계
 5.  Downstream analysis 🧠 — enrichment background, phosphorylation과 신호전달, pQTL과 약물 표적
 6.  존재량을 넘어서 🔭 — AlphaFold, 단일세포·공간 단백체학

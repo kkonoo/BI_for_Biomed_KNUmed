@@ -25,7 +25,7 @@ PREC, PH = 575.31, 1.0
 a.plot([PREC, PREC], [0, PH], color=CRIMSON, lw=2.4, solid_capstyle="butt")
 a.text(PREC - 10, PH, "LVNEVTEFAK (2+)\nm/z 575.3", fontsize=8.6, color=CRIMSON, fontweight="semibold",
        va="top", ha="right")
-a.text(PREC + 10, PH, "picked → broken into\nfragments → MS2 (②)", fontsize=8.4, color=CRIMSON, va="top", ha="left")
+a.text(PREC + 10, PH, "picked → broken into\nfragments → MS2 (③)", fontsize=8.4, color=CRIMSON, va="top", ha="left")
 a.annotate("one peak = one intact peptide\nheight = how much is eluting now", (815.5, 0.62), (870, 0.86),
            fontsize=8.4, color=TEXT2, ha="left", va="center",
            arrowprops=dict(arrowstyle="-", color=TEXT2, lw=0.7))

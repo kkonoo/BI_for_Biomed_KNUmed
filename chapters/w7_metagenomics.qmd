@@ -574,7 +574,7 @@ The course closes here, because everything in this chapter generalises
 -   How was the data normalised, and does that method's **assumption hold**? ([W4 §3.3](w4_transcriptomics.qmd#w4-s3-3), [W7 §4.3](#w7-s4-3))
 -   Multiple testing: corrected how, at what threshold? ([W1 §4.2](w1_intro.qmd#w1-s4-2))
 -   Would a **different reasonable tool** give the same answer? ([W4 §4.3](w4_transcriptomics.qmd#w4-s4-3), [W7 §4.5](#w7-s4-5))
--   How were missing values or zeros handled? ([W5 §3.4](w5_singlecell.qmd#w5-s3-4), [W6 §3.6](w6_proteomics.qmd#w6-s3-6))
+-   How were missing values or zeros handled? ([W5 §3.4](w5_singlecell.qmd#w5-s3-4), [W6 §2.2⑥](w6_proteomics.qmd#w6-s2-2-6))
 
 **Interpretation**
 

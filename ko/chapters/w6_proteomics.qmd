@@ -136,7 +136,11 @@ mRNA와 단백질 사이에서 양 — 또는 활성 — 을 바꾸는 단계:
 -   **b ion** — N-terminus 유지
 -   **y ion** — C-terminus 유지
 -   서열은 **한 series 안에서** 이웃한 ion끼리 비교해 읽음
--   💡 실제 search engine은 서열을 *de novo*로 읽지 않음 → database의 모든 peptide에 대해 이론적 spectrum을 생성하고 관측 spectrum과의 일치도를 점수화
+-   💡 실제 search engine은 서열을 *de novo*로 읽지 않음 → 후보 peptide 목록을 만들어 놓고 관측 spectrum과 맞춰 봄
+    -   준비물 = peptide 표가 아니라 **단백질 서열 database**(FASTA. 예: UniProt 사람 proteome, 약 2만 개 단백질)
+    -   Software가 실험에 쓴 효소의 규칙대로 단백질을 컴퓨터 안에서 자름(*in silico* digestion). Trypsin은 K·R 바로 뒤를 자름(다음이 P면 예외) → peptide의 시작과 끝 = 자르는 자리. 예: albumin `…DHVK | LVNEVTEFAK | TCVADE…` → ③ 그림의 peptide
+    -   길이는 정하는 게 아니라 자르는 자리 사이 간격으로 정해짐 → 그중 보통 **약 7–30개 아미노산**만 후보로 남김(software 설정). 더 짧으면 여러 단백질에 똑같이 있어 어느 단백질인지 알려 주지 못하고, 더 길면 이온화와 fragmentation이 잘 안 됨. Trypsin이 자리를 놓친 경우(missed cleavage, 보통 2개까지)도 후보에 넣음
+    -   MS1에서 잰 precursor 질량과 맞는 후보(오차 보통 10–20 ppm 이내)만 골라 → 후보마다 b/y ion의 이론 질량을 계산해 관측 MS2와 얼마나 맞는지 점수화
 :::
 
 ### ④ Acquisition: DDA, DIA, targeted {#w6-s2-1-4}
@@ -145,9 +149,10 @@ mRNA와 단백질 사이에서 양 — 또는 활성 — 을 바꾸는 단계:
 
 -   장비는 몇 초마다 MS1 한 번 → MS2 여러 번을 반복. 그 짧은 시간에 MS1의 모든 peptide를 하나씩 MS2로 보낼 수는 없음
 -   → **어떤 peptide를 MS2로 보낼지** 정하는 규칙 = **acquisition 방식** (DDA·DIA의 A = acquisition, 자료 수집)
--   **DDA** — MS1에서 그 순간 신호가 가장 강한 몇 개(top-N)만 → run마다 선택이 달라짐 → 결측값 많음([§2.2⑥](#w6-s2-2-6))
--   **DIA** — m/z 구간(window)을 차례로 옮기며 구간 안의 peptide를 전부 함께 깨뜨림 → 결측값 훨씬 적음. 대규모 cohort의 기본 방법이 되는 중
--   **Targeted (PRM/MRM)** — 미리 정한 목록만 → 특정 panel 검증용
+-   **DDA**(data-dependent acquisition) — MS1에서 그 순간 신호가 가장 강한 몇 개(top-N)만 → run마다 선택이 달라짐 → 결측값 많음([§2.2⑥](#w6-s2-2-6))
+-   **DIA**(data-independent acquisition) — m/z 구간(window)을 차례로 옮기며 구간 안의 peptide를 전부 함께 깨뜨림 → 결측값 훨씬 적음. 대규모 cohort의 기본 방법이 되는 중
+-   **Targeted: PRM**(parallel reaction monitoring)**·MRM**(multiple reaction monitoring) — 미리 정한 목록만 → 특정 panel 검증용
+    -   MRM = 정한 precursor마다 정한 절편 몇 개만 잼(triple quadrupole 장비). PRM = 정한 precursor의 MS2를 고해상도로 통째 기록
 
 ::: {.callout-note collapse="true" icon=false}
 ## 🔍 더 알아보기 — 세 전략 비교
@@ -431,6 +436,7 @@ Olink·SomaScan의 출력 = **결합 신호** → 농도 이외의 요인도 결
 -   MS와 다른 점: 측정할 단백질이 panel로 처음부터 정해져 있음 → spectrum 해석, target–decoy FDR, protein inference가 **없음**
 -   대신 할 일: 신호를 시료와 plate 사이에서 비교할 수 있게 맞추고, 검출한계 아래 값을 표시
 -   대부분 제조사 software가 처리 → 받는 값 = Olink **NPX**, SomaScan **RFU**
+-   💡 Olink Explore·Reveal은 DNA tag를 sequencing으로 읽음 → raw data는 **FASTQ**. 하지만 read에는 시료 barcode와 assay barcode만 있음 → genome alignment 없이 barcode 조합별로 read 수만 셈 → count → NPX. Target 96·Flex는 qPCR로 읽음 → Ct 값
 
 ### ① QC {#w6-s3-2-1}
 
@@ -627,8 +633,8 @@ Mendelian rand. (W2) → 그 단백질이 질병에 인과적으로 영향을 �
 | PSM | Peptide–spectrum match: spectrum 하나를 peptide 하나에 대응한 것 |
 | Protein inference | Peptide가 어느 단백질에서 왔는지 결정하는 과정 |
 | Protein group | 구분할 수 없어 함께 보고되는 단백질 집합 |
-| DDA / DIA | 신호가 강한 peptide만 MS2로 보내는 방식 / m/z 구간 안의 peptide를 모두 MS2로 보내는 방식 |
-| PRM / MRM | 미리 정의한 목록을 측정하는 targeted acquisition |
+| DDA / DIA | Data-dependent / data-independent acquisition: 신호가 강한 peptide만 MS2로 보내는 방식 / m/z 구간 안의 peptide를 모두 MS2로 보내는 방식 |
+| PRM / MRM | Parallel / multiple reaction monitoring: 미리 정의한 목록을 측정하는 targeted acquisition |
 | LFQ | Label-free quantification: 표지 없이 시료마다 따로 측정해, 같은 peptide의 MS1 봉우리 면적을 비교 |
 | TMT / iTRAQ | 시료마다 총질량이 같은 tag를 붙여 한 run에서 측정, MS2의 reporter ion 높이로 시료별 양을 구분 |
 | Reporter ion | TMT tag가 MS2에서 떨어져 나온 작은 이온, 시료마다 질량이 다름 |

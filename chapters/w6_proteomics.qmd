@@ -136,7 +136,11 @@ Every step from ④ onwards is **inference**
 -   **b ions** — retain the N-terminus
 -   **y ions** — retain the C-terminus
 -   The sequence is read from neighbouring ions **within one series**
--   💡 In practice a search engine does not read sequences *de novo* → it generates theoretical spectra for every peptide in a database and scores the match
+-   💡 In practice a search engine does not read sequences *de novo* → it builds a list of candidate peptides and matches them against the observed spectrum
+    -   What it starts from = not a table of peptides but a **protein sequence database** (FASTA, e.g. the UniProt human proteome, \~20,000 proteins)
+    -   The software cuts each protein in the computer by the rule of the enzyme used in the experiment (*in silico* digestion). Trypsin cuts right after K or R (not before P) → a peptide starts and ends at cut sites. E.g. albumin `…DHVK | LVNEVTEFAK | TCVADE…` → the peptide in the ③ figure
+    -   Length is not chosen; it is set by the spacing of the cut sites → usually only peptides of **about 7–30 amino acids** are kept as candidates (a software setting). Shorter ones occur identically in many proteins and say nothing about which protein they came from; longer ones ionise and fragment poorly. Sites trypsin skipped (missed cleavages, usually up to 2) are included too
+    -   Only candidates whose mass matches the precursor measured in MS1 (usually within 10–20 ppm) are kept → for each, the theoretical b/y ion masses are calculated and scored against the observed MS2
 :::
 
 ### ④ Acquisition: DDA, DIA and targeted {#w6-s2-1-4}
@@ -145,9 +149,10 @@ Every step from ④ onwards is **inference**
 
 -   Every few seconds the instrument runs one MS1 scan, then several MS2 scans. There is no time to send every peptide in the MS1 to MS2 one by one
 -   → the rule for **which peptides go to MS2** = the **acquisition** mode (the A in DDA and DIA)
--   **DDA** — only the few most intense at that moment (top-N) → the picks differ run to run → many missing values ([§2.2⑥](#w6-s2-2-6))
--   **DIA** — steps through m/z windows and breaks every peptide in a window together → far fewer missing values. Now the default for large cohorts
--   **Targeted (PRM/MRM)** — a predefined list only → for validating a specific panel
+-   **DDA** (data-dependent acquisition) — only the few most intense at that moment (top-N) → the picks differ run to run → many missing values ([§2.2⑥](#w6-s2-2-6))
+-   **DIA** (data-independent acquisition) — steps through m/z windows and breaks every peptide in a window together → far fewer missing values. Now the default for large cohorts
+-   **Targeted: PRM** (parallel reaction monitoring) **and MRM** (multiple reaction monitoring) — a predefined list only → for validating a specific panel
+    -   MRM = for each chosen precursor, only a few chosen fragments are measured (on a triple quadrupole). PRM = the whole MS2 of each chosen precursor is recorded at high resolution
 
 ::: {.callout-note collapse="true" icon=false}
 ## 🔍 Going further — the three strategies compared
@@ -431,6 +436,7 @@ An Olink or SomaScan readout is a **binding signal** → binding can be affected
 -   The difference from MS: the proteins to be measured are fixed in advance by the panel → **no** spectrum matching, target–decoy FDR or protein inference
 -   What is left: make the signal comparable between samples and plates, and flag values below the detection limit
 -   The manufacturer's software does most of it → you receive Olink **NPX** or SomaScan **RFU**
+-   💡 Olink Explore and Reveal read the DNA tags by sequencing → the raw data are **FASTQ**. But a read carries only a sample barcode and an assay barcode → no genome alignment, just a read count per barcode pair → counts → NPX. Target 96 and Flex read out by qPCR → Ct values
 
 ### ① QC {#w6-s3-2-1}
 
@@ -627,8 +633,8 @@ a genetically validated, druggable target (🔗 W2 §6.3)
 | PSM | Peptide–spectrum match: one spectrum matched to one peptide |
 | Protein inference | Deciding which proteins the peptides came from |
 | Protein group | Indistinguishable proteins reported together |
-| DDA / DIA | Sends only the most intense peptides to MS2 / sends every peptide in an m/z window to MS2 |
-| PRM / MRM | Targeted acquisition of a predefined list |
+| DDA / DIA | Data-dependent / data-independent acquisition: sends only the most intense peptides to MS2 / sends every peptide in an m/z window to MS2 |
+| PRM / MRM | Parallel / multiple reaction monitoring: targeted acquisition of a predefined list |
 | LFQ | Label-free quantification: each sample run separately; the MS1 peak areas of the same peptide are compared |
 | TMT / iTRAQ | Same-mass tags on each sample, run together; reporter ion heights in MS2 give each sample's amount |
 | Reporter ion | The small ion a TMT tag releases in MS2; its mass differs from sample to sample |

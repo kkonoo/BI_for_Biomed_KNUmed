@@ -59,11 +59,11 @@ execute:
 
 mRNA와 단백질 사이에서 양 — 또는 활성 — 을 바꾸는 단계:
 
--   **번역 효율** — transcript 사이에서 100배 이상 차이
+-   **번역 효율** — mRNA 하나에서 만들어지는 단백질 수. Transcript 사이에서 100배 이상 차이
 -   **단백질 반감기** — 수분~수일 → 안정한 단백질은 적당한 transcript에서도 축적
--   **번역 후 변형** — 단백질 양 변화 없이도 활성이 달라짐
+-   **번역 후 조절** — 변형(phosphorylation 등), 절단, 세포 내 위치 → 단백질 양 변화 없이도 활성이 달라짐
 
-![](/assets/img/w6/mrna_protein_steps.png){fig-align="center"}
+![mRNA 다음에 오는 세 단계. ribosome이 많이 붙으면 단백질이 많이 생기고, 빨리 분해되면 적게 남고, 인산화되면 같은 양이라도 활성이 바뀜 (🔗 W4 §1.3과 같은 그림)](/assets/img/w6/mrna_to_protein.png){fig-align="center"}
 
 ::: {.callout-note collapse="true" icon=false}
 ## 🔍 더 알아보기 — 세포 내 위치와 복합체 화학양론
@@ -84,19 +84,19 @@ mRNA와 단백질 사이에서 양 — 또는 활성 — 을 바꾸는 단계:
 
 # 2. 측정 기술: mass spectrometry와 affinity assay ⚗️ {#w6-s2}
 
-> 🔑 **핵심** — MS는 단백질 전체를 직접 재지 않음. 단백질을 peptide로 자르고, peptide와 그 절편의 질량을 잰 뒤, 단백질을 **추론**. Affinity assay는 reagent에 대한 **결합**을 셈. 어떤 기술을 고르느냐가 볼 수 있는 것과 따라오는 artifact를 정함
+> 🔑 **핵심** — MS는 단백질 전체를 직접 측정하지 않음. 단백질을 peptide로 자르고, peptide와 그 절편의 질량을 잰 뒤, 단백질을 **추론**. Affinity assay는 reagent에 대한 **결합**을 측정함. 따라서 본인의 연구에 맞게 각 기술의 장단점을 고려하여 결정해야 함!
 
--   **Mass spectrometry** — 작동 원리(①–②), 어떤 peptide를 고르나(③), 시료를 어떻게 비교하나(④)
--   **Affinity assay** — 시료가 혈장이고 cohort가 biobank 규모일 때(⑤)
--   **시료 처리** — 장비를 돌리기 전에 생기는 문제(⑥)
+-   **Mass spectrometry** — 작동 원리([§2.1](#w6-s2-1)–[§2.2](#w6-s2-2)), 어떤 peptide를 MS2로 보내나([§2.3](#w6-s2-3)), 시료를 어떻게 비교하나([§2.4](#w6-s2-4))
+-   **Affinity assay** — 시료가 혈장이고 cohort가 biobank 규모일 때([§2.5](#w6-s2-5))
+-   **시료 처리** — 장비를 돌리기 전에 생기는 문제([§2.6](#w6-s2-6))
 
 ## 1) Bottom-up mass spectrometry {#w6-s2-1}
 
-![장비가 기록하는 것은 peptide와 절편의 질량. 단백질은 software가 내린 결론](/assets/img/w6/bottomup_msms.png){fig-align="center"}
+![실제 측정값은 peptide와 절편의 질량. Software로 단백질 추론](/assets/img/w6/bottomup_msms.png){fig-align="center"}
 
 -   온전한 단백질은 너무 크고 이질적이라 제대로 측정하기 어려움 → trypsin(lysine·arginine 뒤를 자름)으로 **peptide**로 분해 = **bottom-up** proteomics
--   Liquid chromatography로 peptide 분리 → 질량 측정(**MS1**) → 절편으로 깨뜨려 다시 질량 측정(**MS2**)
--   절편 pattern을 database의 peptide 서열과 대응 → peptide로부터 단백질 **추론**
+-   Liquid chromatography로 peptide 분리 → 질량 측정(**MS1**) → 깨뜨려 생긴 절편(fragment, 조각)의 질량 측정(**MS2**)
+-   절편 질량의 pattern을 database의 peptide 서열과 대응 → peptide로부터 단백질 **추론**
 
 ::: {.callout-note collapse="true" icon=false}
 ## 🔍 더 알아보기 — 7단계 전체
@@ -104,7 +104,7 @@ mRNA와 단백질 사이에서 양 — 또는 활성 — 을 바꾸는 단계:
 1.  단백질 혼합물을 peptide로 **분해** (거의 항상 trypsin)
 2.  30–120분 동안 liquid chromatography로 **분리**
 3.  **MS1 survey scan** — 이 순간 용출되는 모든 물질의 m/z 측정
-4.  선택한 peptide를 충돌(HCD/CID)로 **절편화**
+4.  고른 peptide를 기체 분자와 충돌(HCD/CID)시켜 **절편으로 깨뜨림**(fragmentation)
 5.  **MS2 spectrum** — 절편 질량 측정
 6.  **Database search** — spectrum을 peptide 서열과 대응
 7.  Peptide가 어느 단백질에서 왔는지 **추론**
@@ -115,35 +115,50 @@ mRNA와 단백질 사이에서 양 — 또는 활성 — 을 바꾸는 단계:
 
 ④ 이후의 모든 단계 = **추론**
 
--   관찰하는 것 = peptide 절편의 질량
+-   관찰하는 것 = peptide와 절편의 질량
 -   단백질 정체성 = 이들로부터 도출한 **결론**
 -   → 이 결론이 모호할 수 있는 이유는 [§3.3](#w6-s3-3)에서
 :::
 
-## 2) MS2 spectrum {#w6-s2-2}
+## 2) MS1과 MS2 {#w6-s2-2}
 
--   절편화 = peptide backbone을 서로 다른 위치에서 끊음 → 절편의 **사다리**
--   **이웃한 칸 사이의 질량 차이 = amino acid 하나** → 이 원리로 서열을 읽음
+-   장비는 질량을 두 번 잼: 깨뜨리기 전의 온전한 peptide(**MS1**), 깨뜨린 뒤의 절편(**MS2**)
+-   MS1 → 어떤 질량의 peptide가 얼마나 있나. MS2 → 그 peptide의 서열은 무엇인가
 
-![Albumin의 tryptic peptide LVNEVTEFAK. m/z는 계산값, peak 높이는 예시](/assets/img/w6/ms2_ladder.png){fig-align="center"}
+### ① MS1 {#w6-s2-2-1}
+
+-   LC에서 그 순간 흘러나오는 peptide를 한꺼번에 잼 = **MS1 scan**. 단위는 m/z(질량 ÷ 전하)
+-   Peak 하나 = 온전한 peptide 하나(**precursor**). Peak 높이 = 그 순간 흘러나오는 양
+-   몇 초마다 MS1을 반복 → 같은 peptide가 retention time을 따라 봉우리를 그림 → 봉우리 면적 = 그 peptide의 양 → label-free 정량(LFQ, [§2.4](#w6-s2-4))의 바탕
+-   ⚠️ 질량만으로는 서열을 모름: 아미노산 구성이 같으면 순서가 달라도 질량이 같음 → MS2가 필요
+
+![(a) 한 순간의 MS1 scan. Peak 하나 = 온전한 peptide 하나, 높이 = 그 순간 흘러나오는 양. 빨간 peptide를 골라 MS2로 보냄(②). (b) 같은 peptide를 MS1로 계속 재면 봉우리가 생기고, 그 면적이 peptide의 양 (예시 수치)](/assets/img/w6/ms1_scan.png){fig-align="center"}
+
+### ② MS2 {#w6-s2-2-2}
+
+-   MS1에서 고른 peptide 하나만 걸러 내서(isolation) 기체 분자와 충돌시킴 → peptide 결합이 끊어지며 **절편**(fragment, 조각)이 생김 = **fragmentation**
+-   같은 peptide 분자가 많음 → 분자마다 다른 자리에서 한 번씩 끊어짐 → 길이가 아미노산 하나씩 다른 절편들이 생김
+-   **길이가 하나 차이 나는 두 절편의 질량 차이 = 그 아미노산 하나의 질량** → 이 차이를 차례로 이어 서열을 읽음
+
+![①에서 고른 peptide LVNEVTEFAK(albumin의 tryptic peptide)의 MS2. m/z는 계산값, peak 높이는 예시](/assets/img/w6/ms2_ladder.png){fig-align="center"}
 
 ::: {.callout-note collapse="true" icon=false}
 ## 🔍 더 알아보기 — b ion·y ion, search engine이 spectrum을 읽는 방식
 
 -   **b ion** — N-terminus 유지
 -   **y ion** — C-terminus 유지
--   사다리는 **한 series 안에서** 연속한 ion끼리 비교해 읽음
+-   서열은 **한 series 안에서** 이웃한 ion끼리 비교해 읽음
 -   💡 실제 search engine은 서열을 *de novo*로 읽지 않음 → database의 모든 peptide에 대해 이론적 spectrum을 생성하고 관측 spectrum과의 일치도를 점수화
 :::
 
 ## 3) Acquisition: DDA, DIA, targeted {#w6-s2-3}
 
-![위: 장비가 무엇을 절편화할지 정하는 방법. 아래: 그 결과 run마다 생기는 결측 (시뮬레이션)](/assets/img/w6/dda_vs_dia.png){fig-align="center"}
+![위: MS1에서 어떤 peptide를 MS2로 보낼지 정하는 방법. 아래: 그 결과 run마다 생기는 결측 (시뮬레이션)](/assets/img/w6/dda_vs_dia.png){fig-align="center"}
 
-**어떤 peptide를 절편화할지** 정하는 세 가지 방식:
-
--   **DDA** — 그 순간 신호가 가장 강한 것만 → run마다 선택이 달라짐 → 결측값 많음([§3.6](#w6-s3-6))
--   **DIA** — 정해진 구간(window)별로 전부 → 결측값 훨씬 적음. 대규모 cohort의 기본 방법이 되는 중
+-   장비는 몇 초마다 MS1 한 번 → MS2 여러 번을 반복. 그 짧은 시간에 MS1의 모든 peptide를 하나씩 MS2로 보낼 수는 없음
+-   → **어떤 peptide를 MS2로 보낼지** 정하는 규칙 = **acquisition 방식** (DDA·DIA의 A = acquisition, 자료 수집)
+-   **DDA** — MS1에서 그 순간 신호가 가장 강한 몇 개(top-N)만 → run마다 선택이 달라짐 → 결측값 많음([§3.6](#w6-s3-6))
+-   **DIA** — m/z 구간(window)을 차례로 옮기며 구간 안의 peptide를 전부 함께 깨뜨림 → 결측값 훨씬 적음. 대규모 cohort의 기본 방법이 되는 중
 -   **Targeted (PRM/MRM)** — 미리 정한 목록만 → 특정 panel 검증용
 
 ::: {.callout-note collapse="true" icon=false}
@@ -151,7 +166,7 @@ mRNA와 단백질 사이에서 양 — 또는 활성 — 을 바꾸는 단계:
 
 |   | **DDA** | **DIA** | **Targeted (PRM/MRM)** |
 |------------------|------------------|------------------|------------------|
-| 절편화 대상 | 신호가 가장 강한 Top-N precursor | 고정된 m/z window 안의 모든 것 | 미리 정의한 목록만 |
+| MS2로 보내는 것 | 신호가 가장 강한 Top-N precursor | 고정된 m/z window 안의 모든 것 | 미리 정의한 목록만 |
 | Run당 단백질 수 | 수천 개 | 수천 개, 더 일관됨 | 수십 개 |
 | Run 간 결측값 | ⚠️ 많음 | 적음 | 매우 적음 |
 | Spectrum | 깨끗함, 각각 peptide 하나 | 복잡함, deconvolution 필요 | 깨끗함 |
@@ -167,7 +182,7 @@ mRNA와 단백질 사이에서 양 — 또는 활성 — 을 바꾸는 단계:
 -   Run 1에서 선택된 저존재량 peptide → run 2에서는 그 순간 더 강한 다른 물질 때문에 선택되지 않을 수 있음
 -   → 임상 시료 100개를 분석하면 구멍이 가득한 matrix ([§3.6](#w6-s3-6))
 
-**DIA의 해결책** = 모든 것을 절편화. 대가: spectrum이 훨씬 복잡
+**DIA의 해결책** = 모든 peptide를 MS2로 보냄. 대가: spectrum이 훨씬 복잡
 
 -   DIA-NN, Spectronaut — 실험으로 얻은 spectral library 대신 machine learning으로 예측한 library를 점점 더 많이 사용
 -   → 이 발전으로 DIA가 실용화, 이제 대규모 cohort 연구의 기본 방법이 되는 중
@@ -284,7 +299,7 @@ Olink·SomaScan의 출력 = **결합 신호** → 농도 이외의 요인도 결
 ![단백체 분석 작업 흐름. Spectrum을 단백질 database에서 검색하고, 오류율을 관리하고, peptide를 단백질로 묶어 정량(pre-processing) → ① QC → ② 통계 검정](/assets/img/w6/proteomics_pipeline.png){fig-align="center"}
 
 -   검색 software(MaxQuant, FragPipe, DIA-NN, Spectronaut)가 2–5단계를 한 번에 수행 → 출력 = **단백질 × 시료 intensity 행렬**
--   ⚠️ 모든 행렬에는 그 과정에서 내린 결정이 담김: FDR 기준([②](#w6-s3-2)), 공유 peptide 처리([③](#w6-s3-3)), peptide 요약 방식([④](#w6-s3-4)), 시료 정규화([⑤](#w6-s3-5)), 빈칸 처리([⑥](#w6-s3-6))
+-   ⚠️ 모든 행렬에는 그 과정에서 내린 결정이 담김: FDR 기준([§3.2](#w6-s3-2)), 공유 peptide 처리([§3.3](#w6-s3-3)), peptide 요약 방식([§3.4](#w6-s3-4)), 시료 정규화([§3.5](#w6-s3-5)), 빈칸 처리([§3.6](#w6-s3-6))
 
 ## 1) QC {#w6-s3-1}
 
@@ -359,7 +374,7 @@ Olink·SomaScan의 출력 = **결합 신호** → 농도 이외의 요인도 결
 -   단백질 하나는 여러 peptide를 통해 관찰 → peptide intensity를 **시료당 값 하나**로 요약해야 함
 -   Peptide마다 이온화 효율이 크게 다름 → 같은 단백질 안에서도 원래 높이가 100배까지 차이 → 원래 값의 합이 아니라 **시료 간 pattern**을 요약
 -   흔히 쓰는 방법 — **MaxLFQ**(label-free, 시료 간 peptide 비율로 계산), **Tukey median polish**(MSstats). TMT: peptide별 reporter ion intensity를 단백질별로 합산
--   ✅ Protein group에 고유한 peptide만 사용 — 공유 peptide는 여러 단백질의 신호를 섞음([③](#w6-s3-3))
+-   ✅ Protein group에 고유한 peptide만 사용 — 공유 peptide는 여러 단백질의 신호를 섞음([§3.3](#w6-s3-3))
 
 ![(a) 한 단백질의 peptide 다섯 개. 이온화 효율이 달라 높이는 다르지만 처리군에서 함께 올라감. Peptide 5는 대조군 두 개에서 너무 약해 보이지 않음. (b) Median polish로 peptide 효과를 빼면 시료당 값 하나가 남음 — peptide 하나가 빠진 시료도 추정 가능 (시뮬레이션)](/assets/img/w6/peptide_to_protein.png){fig-align="center"}
 
@@ -558,8 +573,8 @@ Mendelian rand. (W2) → 그 단백질이 질병에 인과적으로 영향을 �
 # 📝 요약
 
 -   유전자 전체에서 mRNA가 설명하는 것 = 단백질 존재량의 약 5분의 1 → **단백질에 관한 주장이라면 단백질을 측정**
--   Bottom-up MS = **peptide를 측정**하고 단백질을 추론. 서열 정보는 MS2 절편 사다리에 담김
--   DDA = 가장 강한 precursor 선택 → 확률적으로 일부를 놓침. DIA = 모든 것을 절편화 → 결측 훨씬 적음. Targeted MS = 검증용
+-   Bottom-up MS = **peptide를 측정**하고 단백질을 추론. MS1 = 온전한 peptide의 질량과 양, MS2 = 절편의 질량으로 읽는 서열
+-   DDA = 가장 강한 precursor만 MS2로 → 확률적으로 일부를 놓침. DIA = 모든 peptide를 MS2로 → 결측 훨씬 적음. Targeted MS = 검증용
 -   LFQ, TMT, SILAC = 시료를 *언제* 합치는지가 다름. ⚠️ TMT는 ratio를 압축, batch는 무작위화 필요
 -   혈장의 dynamic range는 10자릿수보다 넓음, 상위 20개 단백질이 질량의 약 99%. ⚠️ Affinity platform(Olink, SomaScan)은 **결합**을 측정 → 교차반응, epitope 변이가 중요
 -   Pre-processing = database search → target–decoy FDR → protein group → 단백질 값 → log₂와 정규화. QC는 **단계별로**, 다른 run과 비교해 확인
@@ -578,6 +593,8 @@ Mendelian rand. (W2) → 그 단백질이 질병에 인과적으로 영향을 �
 | Bottom-up proteomics | 단백질을 peptide로 분해한 뒤 측정하는 방법 |
 | Tryptic peptide | K/R 뒤에서 절단되어 만들어진 절편 |
 | MS1 / MS2 | Precursor survey scan / fragment scan |
+| Precursor | MS1에서 본 온전한 peptide 이온, MS2로 보낼 후보 |
+| Fragmentation | MS2에서 절편의 질량을 재려고 peptide를 충돌로 깨뜨리는 과정 |
 | PSM | Peptide–spectrum match: spectrum 하나를 peptide 하나에 대응한 것 |
 | Protein inference | Peptide가 어느 단백질에서 왔는지 결정하는 과정 |
 | Protein group | 구분할 수 없어 함께 보고되는 단백질 집합 |

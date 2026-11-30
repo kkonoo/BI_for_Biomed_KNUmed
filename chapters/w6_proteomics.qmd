@@ -59,11 +59,11 @@ By the end of this chapter you should be able to:
 
 Steps between mRNA and protein that change the amount — or the activity:
 
--   **Translation efficiency** — varies more than a hundred-fold between transcripts
+-   **Translation efficiency** — proteins made per mRNA. Varies more than a hundred-fold between transcripts
 -   **Protein half-life** — minutes to days → a stable protein accumulates from a modest transcript
--   **Post-translational modification** — changes activity with no change in abundance at all
+-   **Post-translational control** — modification (phosphorylation and others), cleavage, localisation → changes activity with no change in abundance at all
 
-![](/assets/img/w6/mrna_protein_steps.png){fig-align="center"}
+![Three steps after the mRNA. More ribosomes make more protein, faster decay leaves less, and phosphorylation changes activity at the same amount (🔗 the same figure as W4 §1.3).](/assets/img/w6/mrna_to_protein.png){fig-align="center"}
 
 ::: {.callout-note collapse="true" icon=false}
 ## 🔍 Going further — localisation and complex stoichiometry
@@ -84,19 +84,19 @@ Whenever a conclusion is *about protein* — a drug target, a biomarker, a signa
 
 # 2. Techniques: Mass Spectrometry and Affinity Assays ⚗️ {#w6-s2}
 
-> 🔑 **Core idea** — MS does not measure whole proteins. It cuts them into peptides, weighs the peptides and their fragments, and **infers** the proteins. Affinity assays instead count **binding** to a reagent. Each choice decides what you can see — and which artifact you inherit
+> 🔑 **Core idea** — MS does not measure whole proteins directly. It cuts them into peptides, weighs the peptides and their fragments, and **infers** the proteins. Affinity assays measure **binding** to a reagent. So weigh the strengths and weaknesses of each technique against your own study before you choose!
 
--   **Mass spectrometry** — how it works (①–②), which peptides it picks (③), how samples are compared (④)
--   **Affinity assays** — when the sample is plasma and the cohort is a biobank (⑤)
--   **Sample handling** — what goes wrong before any instrument runs (⑥)
+-   **Mass spectrometry** — how it works ([§2.1](#w6-s2-1)–[§2.2](#w6-s2-2)), which peptides go to MS2 ([§2.3](#w6-s2-3)), how samples are compared ([§2.4](#w6-s2-4))
+-   **Affinity assays** — when the sample is plasma and the cohort is a biobank ([§2.5](#w6-s2-5))
+-   **Sample handling** — what goes wrong before any instrument runs ([§2.6](#w6-s2-6))
 
 ## 1) Bottom-up mass spectrometry {#w6-s2-1}
 
-![The instrument records peptide and fragment masses; the protein is a conclusion drawn by software.](/assets/img/w6/bottomup_msms.png){fig-align="center"}
+![What is actually measured: the masses of peptides and their fragments. Software infers the proteins.](/assets/img/w6/bottomup_msms.png){fig-align="center"}
 
 -   Intact proteins are too large and heterogeneous to measure well → cut them into **peptides** with trypsin (cuts after lysine and arginine) = **bottom-up** proteomics
--   Peptides separated by liquid chromatography → weighed (**MS1**) → broken into fragments and weighed again (**MS2**)
--   Fragment pattern matched to a peptide sequence in a database → proteins **inferred** from the peptides
+-   Peptides separated by liquid chromatography → weighed (**MS1**) → broken into fragments, and the fragments weighed (**MS2**)
+-   The pattern of fragment masses matched to a peptide sequence in a database → proteins **inferred** from the peptides
 
 ::: {.callout-note collapse="true" icon=false}
 ## 🔍 Going further — the seven steps
@@ -104,7 +104,7 @@ Whenever a conclusion is *about protein* — a drug target, a biomarker, a signa
 1.  **Digest** the protein mixture into peptides (almost always with trypsin)
 2.  **Separate** by liquid chromatography over 30–120 minutes
 3.  **MS1 survey scan** — measure the m/z of everything eluting at this moment
-4.  **Fragment** selected peptides by collision (HCD/CID)
+4.  **Break** the selected peptides into fragments by collision with gas molecules (HCD/CID) = fragmentation
 5.  **MS2 spectrum** — measure the fragment masses
 6.  **Database search** — match the spectrum to a peptide sequence
 7.  **Infer** which proteins those peptides came from
@@ -115,35 +115,50 @@ Whenever a conclusion is *about protein* — a drug target, a biomarker, a signa
 
 Every step from ④ onwards is **inference**
 
--   You observe peptide fragment masses
+-   You observe the masses of peptides and their fragments
 -   The protein identity is a **conclusion drawn from them**
 -   → [§3.3](#w6-s3-3) explains why that conclusion is sometimes ambiguous
 :::
 
-## 2) The MS2 spectrum {#w6-s2-2}
+## 2) MS1 and MS2 {#w6-s2-2}
 
--   Fragmentation breaks the peptide backbone at different positions → a **ladder** of fragments
--   **Mass difference between neighbouring rungs = one amino acid** → this is how the sequence is read
+-   The instrument weighs twice: the intact peptide (**MS1**), then the fragments after breaking it (**MS2**)
+-   MS1 → which masses are there, and how much. MS2 → which sequence it is
 
-![LVNEVTEFAK, a tryptic peptide of albumin. m/z values are calculated; peak heights are illustrative.](/assets/img/w6/ms2_ladder.png){fig-align="center"}
+### ① MS1 {#w6-s2-2-1}
+
+-   An **MS1 scan** weighs everything eluting from the LC at that moment, as m/z (mass ÷ charge)
+-   One peak = one intact peptide (the **precursor**). Peak height = how much is eluting right now
+-   MS1 repeats every few seconds → the same peptide traces a peak over retention time → its area = the amount of that peptide → the basis of label-free quantification (LFQ, [§2.4](#w6-s2-4))
+-   ⚠️ Mass alone does not give the sequence: the same amino acids in a different order weigh the same → MS2 is needed
+
+![(a) One MS1 scan. One peak = one intact peptide; its height = how much is eluting at that moment. The red peptide is picked and sent to MS2 (②). (b) Measured scan after scan, the same peptide traces a peak; its area is the amount of that peptide (illustrative numbers).](/assets/img/w6/ms1_scan.png){fig-align="center"}
+
+### ② MS2 {#w6-s2-2-2}
+
+-   One peptide picked from MS1 is isolated and collided with gas molecules → bonds along its backbone break, giving **fragments** = **fragmentation**
+-   There are many copies of the peptide, and each copy breaks at a different place → fragments that differ in length one amino acid at a time
+-   **The mass difference between two fragments one residue apart = the mass of that amino acid** → reading these differences in turn gives the sequence
+
+![MS2 of LVNEVTEFAK, the peptide picked in ① (a tryptic peptide of albumin). m/z values are calculated; peak heights are illustrative.](/assets/img/w6/ms2_ladder.png){fig-align="center"}
 
 ::: {.callout-note collapse="true" icon=false}
 ## 🔍 Going further — b and y ions, and how search engines read spectra
 
 -   **b ions** — retain the N-terminus
 -   **y ions** — retain the C-terminus
--   The ladder is read from consecutive ions **within one series**
+-   The sequence is read from neighbouring ions **within one series**
 -   💡 In practice a search engine does not read sequences *de novo* → it generates theoretical spectra for every peptide in a database and scores the match
 :::
 
 ## 3) Acquisition: DDA, DIA and targeted {#w6-s2-3}
 
-![Top: how the instrument decides what to fragment. Bottom: the missing values this leaves across runs (simulated).](/assets/img/w6/dda_vs_dia.png){fig-align="center"}
+![Top: how the instrument decides which peptides from MS1 go to MS2. Bottom: the missing values this leaves across runs (simulated).](/assets/img/w6/dda_vs_dia.png){fig-align="center"}
 
-Three rules for **which peptides to fragment**:
-
--   **DDA** — only the most intense at each moment → the picks differ run to run → many missing values ([§3.6](#w6-s3-6))
--   **DIA** — everything, window by window → far fewer missing values. Now the default for large cohorts
+-   Every few seconds the instrument runs one MS1 scan, then several MS2 scans. There is no time to send every peptide in the MS1 to MS2 one by one
+-   → the rule for **which peptides go to MS2** = the **acquisition** mode (the A in DDA and DIA)
+-   **DDA** — only the few most intense at that moment (top-N) → the picks differ run to run → many missing values ([§3.6](#w6-s3-6))
+-   **DIA** — steps through m/z windows and breaks every peptide in a window together → far fewer missing values. Now the default for large cohorts
 -   **Targeted (PRM/MRM)** — a predefined list only → for validating a specific panel
 
 ::: {.callout-note collapse="true" icon=false}
@@ -151,7 +166,7 @@ Three rules for **which peptides to fragment**:
 
 |   | **DDA** | **DIA** | **Targeted (PRM/MRM)** |
 |------------------|------------------|------------------|------------------|
-| What is fragmented | Top-N most intense precursors | Everything, in fixed m/z windows | A predefined list only |
+| What goes to MS2 | Top-N most intense precursors | Everything, in fixed m/z windows | A predefined list only |
 | Proteins per run | Thousands | Thousands, more consistently | Tens |
 | Missing values across runs | ⚠️ High | Low | Very low |
 | Spectra | Clean, one peptide each | Complex, must be deconvoluted | Clean |
@@ -167,7 +182,7 @@ Three rules for **which peptides to fragment**:
 -   A low-abundance peptide picked in run 1 may be skipped in run 2, simply because something else was momentarily more intense
 -   → across 100 clinical samples, a matrix full of holes ([§3.6](#w6-s3-6))
 
-**DIA's fix** — fragment everything. Cost: far more complex spectra
+**DIA's fix** — send every peptide to MS2. Cost: far more complex spectra
 
 -   DIA-NN and Spectronaut — increasingly using machine-learning-predicted spectral libraries rather than experimental ones
 -   → what made DIA practical, and now the default for large cohort studies
@@ -284,7 +299,7 @@ Many proteomics errors start at the bench, not in the software:
 ![The proteomics workflow. Search spectra against a protein database, control the error rate, group peptides into proteins and quantify them (pre-processing) → ① QC → ② statistical test.](/assets/img/w6/proteomics_pipeline.png){fig-align="center"}
 
 -   The search software (MaxQuant, FragPipe, DIA-NN, Spectronaut) runs steps 2–5 in one go → its output is a **protein × sample intensity matrix**
--   ⚠️ Every matrix carries the decisions made along the way: the FDR threshold ([②](#w6-s3-2)), how shared peptides were assigned ([③](#w6-s3-3)), how peptides were summarised ([④](#w6-s3-4)), how samples were normalised ([⑤](#w6-s3-5)) and how gaps were handled ([⑥](#w6-s3-6))
+-   ⚠️ Every matrix carries the decisions made along the way: the FDR threshold ([§3.2](#w6-s3-2)), how shared peptides were assigned ([§3.3](#w6-s3-3)), how peptides were summarised ([§3.4](#w6-s3-4)), how samples were normalised ([§3.5](#w6-s3-5)) and how gaps were handled ([§3.6](#w6-s3-6))
 
 ## 1) QC {#w6-s3-1}
 
@@ -359,7 +374,7 @@ Check each step with its own metrics:
 -   One protein is seen through several peptides → their intensities must be summarised into **one value per sample**
 -   Peptides ionise very differently → within one protein, raw heights can differ a hundred-fold → summarise the **pattern across samples**, not the raw sum
 -   Common methods — **MaxLFQ** (label-free; built from peptide ratios between samples), **Tukey median polish** (MSstats). TMT: reporter-ion intensities per peptide, summed per protein
--   ✅ Use peptides unique to the protein group — shared ones mix the signal of several proteins ([③](#w6-s3-3))
+-   ✅ Use peptides unique to the protein group — shared ones mix the signal of several proteins ([§3.3](#w6-s3-3))
 
 ![(a) Five peptides of one protein. They sit at different heights because peptides ionise differently, but they rise together in the treated samples; peptide 5 is too faint to see in two controls. (b) Median polish removes the peptide effect and leaves one value per sample — including the samples where a peptide is missing (simulated).](/assets/img/w6/peptide_to_protein.png){fig-align="center"}
 
@@ -558,8 +573,8 @@ a genetically validated, druggable target (🔗 W2 §6.3)
 # 📝 Summary
 
 -   Across genes, mRNA explains roughly a fifth of protein abundance → **if the claim is about protein, measure protein**
--   Bottom-up MS measures **peptides** and infers proteins; the MS2 fragment ladder encodes the sequence
--   DDA picks the most intense peptides → misses things stochastically. DIA fragments everything → far less missingness. Targeted MS is for validation
+-   Bottom-up MS measures **peptides** and infers proteins. MS1 gives each intact peptide's mass and amount; MS2 gives its sequence from the fragment masses
+-   DDA sends only the most intense peptides to MS2 → misses things stochastically. DIA sends every peptide → far less missingness. Targeted MS is for validation
 -   LFQ, TMT and SILAC differ in *when* samples are combined. ⚠️ TMT compresses ratios, and its batches must be randomised
 -   Plasma spans \>10 orders of magnitude; the top 20 proteins are \~99% of the mass. ⚠️ Affinity platforms (Olink, SomaScan) measure **binding** → cross-reactivity and epitope-altering variants matter
 -   Pre-processing = database search → target–decoy FDR → protein groups → protein values → log₂ and normalisation. Check QC **step by step**, against the other runs
@@ -578,6 +593,8 @@ a genetically validated, druggable target (🔗 W2 §6.3)
 | Bottom-up proteomics | Digest to peptides, then measure |
 | Tryptic peptide | Fragment produced by cutting after K/R |
 | MS1 / MS2 | Precursor survey scan / fragment scan |
+| Precursor | The intact peptide ion seen in MS1, a candidate for MS2 |
+| Fragmentation | Breaking a peptide by collision so that MS2 can weigh its fragments |
 | PSM | Peptide–spectrum match: one spectrum matched to one peptide |
 | Protein inference | Deciding which proteins the peptides came from |
 | Protein group | Indistinguishable proteins reported together |
